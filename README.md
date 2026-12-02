@@ -7,14 +7,12 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | Skill | Use it for |
 |---|---|
 | `communicating` | engineering updates, reports, and handovers |
-| `developing-features` | choosing how to handle a change that needs planning, coordination, or a release decision |
 | `investigating` | diagnosing unexpected behavior with an unknown cause |
+| `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
 | `python-house-style` | writing or reviewing Python |
 | `reviewing-changes` | reviewing a proposed design or diff, or triaging review findings |
 | `rust-house-style` | writing or reviewing Rust |
-| `writing-code` | choosing types, interfaces, and where effects belong |
 | `writing-comments` | adding, revising, or reviewing code comments and docstrings |
-| `writing-design-docs` | recording a consequential design decision or a plan someone else will implement |
 | `writing-docs` | writing documentation, project guidance, commit messages, or PR descriptions |
 | `writing-good-tests` | designing or reviewing assertions, fixtures, regressions, and properties |
 | `writing-naturally` | drafting or revising prose |

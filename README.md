@@ -7,11 +7,13 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | Skill | Use it for |
 |---|---|
 | `communicating` | plain-language answers, explanations, and updates in chat |
+| `grill-me` | working through product or technical requirements with the user |
 | `investigating` | diagnosing unexpected behavior with an unknown cause |
 | `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
 | `python-house-style` | writing or reviewing Python |
 | `reviewing-changes` | reviewing a proposed design or diff, or triaging review findings |
 | `rust-house-style` | writing or reviewing Rust |
+| `technical-diagrams` | showing how a system fits together or how a process changes over time |
 | `writing-comments` | adding, revising, or reviewing code comments and docstrings |
 | `writing-docs` | writing documentation, project guidance, commit messages, or PR descriptions |
 | `writing-good-tests` | designing or reviewing assertions, fixtures, regressions, and properties |

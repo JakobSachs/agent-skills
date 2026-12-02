@@ -6,7 +6,7 @@ Use these when they make a domain decision or dependency boundary easier to veri
 
 Give each state its own record when it has required data others don't. A shipped state should carry its tracking reference, not coexist with a `tracking: str | None` field that every caller has to recheck. Prefer immutable fields too: `frozen=True` doesn't make a nested list or dict immutable. A `NewType` distinguishes values statically; use a validating constructor where the value itself has constraints.
 
-Expected failures belong in the return type. This example uses Python 3.12 syntax:
+Expected failures belong in the return type. This example uses a Python 3.12 type alias. On Python 3.11, write `Reservation = Reserved | Unavailable` instead.
 
 ```python
 from dataclasses import dataclass

@@ -22,5 +22,5 @@ Use PEP 723 inline metadata for scripts that need dependencies. Run a script wit
 ## Checks for new projects
 
 - Use Ruff to format and lint, with a broad rule selection tailored to the project. Run `ruff format --check` and `ruff check` through `uv run`.
-- Run `mypy --strict` against the project's source targets and run `pytest`. PEP 695 syntax requires Python 3.12 or newer; follow the declared minimum version.
+- Set `requires-python` to `>=3.12` or a newer minimum if needed. Run `mypy --strict` against the project's source targets and run `pytest`.
 - Use import-linter (`lint-imports`) to enforce layer direction and public feature interfaces. Gate coverage on changed lines in CI using the project's coverage tooling; don't substitute a global percentage for that gate.

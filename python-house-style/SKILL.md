@@ -10,12 +10,12 @@ Follow the project's established contracts. Apply these defaults to new code; do
 ## Toolchain and dependencies
 
 - Start with the standard library. Prefer a maintained dependency or existing service to hand-rolled infrastructure when it already solves the problem.
-- Use `uv` for projects and standalone scripts. Use Ruff, strict mypy, and pytest; enforce intentional package boundaries with import-linter. See [dependencies and build checks](references/dependencies.md) when choosing tooling or adding dependencies.
+- Target Python 3.12 or newer. Use `uv` for projects and standalone scripts. Use Ruff, strict mypy, and pytest; enforce intentional package boundaries with import-linter. See [dependencies and build checks](references/dependencies.md) when choosing tooling or adding dependencies.
 
 ## Types and errors
 
 - Design the domain types before the functions. Use frozen, slotted dataclasses by default and prefer immutable containers for their fields. Use `NewType` for identities or units that shouldn't be mixed, `Literal` or `StrEnum` for fixed vocabularies, and a union of records for workflow states with different data.
-- Type function signatures and record fields. Avoid `Any` in the core. Use PEP 695 aliases and generics when the project's minimum Python version supports them.
+- Type function signatures and record fields. Avoid `Any` in the core. Use PEP 695 syntax for type aliases and generics.
 - Parse and validate at the boundary, then trust typed values in the core. Keep domain types separate from database rows and wire formats. Use Pydantic for boundary models, not as the default domain record.
 - Return expected failures as typed values. Use plain unions of the success type and small error records; handle them with `match` and `assert_never`. Use `None` for ordinary absence when no reason is needed. Let startup errors and infrastructure faults raise; translate expected outcomes into HTTP responses or exit codes at the outer edge.
 

@@ -14,6 +14,12 @@ Use an enum when an object's current state is determined at runtime. Put state-s
 
 Use typestate when one caller can follow a compile-time sequence. A consuming `Prepared::start(self) -> Result<Running, StartError>` makes starting twice impossible with the same value and reserves running-only methods for `Running`. Separate structs are often enough; add generic state markers only when they earn their keep. Prefer a runtime enum across persistence, heterogeneous collections, or external events unless typestate buys a meaningful guarantee at a narrower boundary.
 
+Combine the two when a legal call can end in different states. A `settle(self)` method available only on `Run<Running>` can return an enum carrying either `Run<Ready>` or `Run<Held>`. Only `Ready` can start new work. Don't erase an unresolved effect by returning the ready type on every path.
+
+## Admission, execution, and settlement
+
+Separate accepting work from running it and recording its outcome. For work that must survive restart, persist its identity and intent before dispatch, and its outcome after settlement. An accepted receipt is not a completion receipt. If dispatch or settlement is uncertain, reconcile under the original identity where possible; don't treat a recorded intent as permission to replay. Test interruption at the boundaries where a restart would otherwise have to guess.
+
 ## Narrow borrows and views
 
 Pass the field a function needs rather than passing all of `&mut self`. Split disjoint borrows when one operation needs independent parts of the same owner. Bundle a narrow view when multiple fields form a stable interface. Use the extra type to limit what callers can inspect or change, not just to shorten a parameter list.

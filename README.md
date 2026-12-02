@@ -1,31 +1,26 @@
 # agent-skills
 
-Skills for coding agents: how to communicate, investigate, design, build, test, review and ship. Open Agent Skills format (`SKILL.md` with `name` and `description`, plus `references/`). The skills refer to capabilities ("if the harness can spawn subagents"), never harness-specific tools.
+Give your agent reusable instructions for debugging, building, reviewing, and writing. Each skill covers one kind of work, so a small fix doesn't need the same process as a migration.
 
 ## Skills
 
-| Skill | Fires when |
+| Skill | Use it for |
 |---|---|
-| `communicating` | engineering updates, reports, handovers, or technical drafts |
-| `investigating` | a bug, an unknown, a research question |
-| `developing-features` | a code change starts; runs it to live |
-| `writing-design-docs` | a feature or refactor needs a design; the doc is also the plan |
-| `reviewing-changes` | before any human sees a change; the review gate |
-| `testing` | writing or fixing tests |
-| `verifying` | before any "done", "fixed" or "live" claim |
-| `writing-code` | writing or changing code |
-| `python-house-style` | writing, modifying, or reviewing Python |
-| `rust-house-style` | writing, modifying, or reviewing Rust |
-| `writing-comments` | comments, and the comment pass before review |
-| `writing-docs` | docs, agent context files, MR text |
-| `writing-skills` | creating, revising, or shortening an agent skill |
-| `writing-naturally` | drafting or revising prose, or checking it for AI writing habits |
+| `communicating` | engineering updates, reports, and handovers |
+| `developing-features` | choosing how to handle a change that needs planning, coordination, or a release decision |
+| `investigating` | diagnosing unexpected behavior with an unknown cause |
+| `python-house-style` | writing or reviewing Python |
+| `reviewing-changes` | reviewing a proposed design or diff, or triaging review findings |
+| `rust-house-style` | writing or reviewing Rust |
+| `writing-code` | choosing types, interfaces, and where effects belong |
+| `writing-comments` | adding, revising, or reviewing code comments and docstrings |
+| `writing-design-docs` | recording a consequential design decision or a plan someone else will implement |
+| `writing-docs` | writing documentation, project guidance, commit messages, or PR descriptions |
+| `writing-good-tests` | designing or reviewing assertions, fixtures, regressions, and properties |
+| `writing-naturally` | drafting or revising prose |
+| `writing-skills` | creating, revising, or shortening a skill |
 
-Flow: `investigating`, one-pager, `writing-design-docs`, build (`writing-code`, `testing`, `verifying`), `writing-comments`, `reviewing-changes`, MR, live. `developing-features` has the checklist.
-
-"MR" means merge request or pull request throughout.
-
-Skills link to each other with relative paths (`../communicating/...`), so install all of them side by side in one directory. Where a harness installs skills one by one (ChatGPT), cross-skill links do not resolve; each linking line also states the rule in short.
+Install the skills side by side so relative links between them resolve. Each follows the Open Agent Skills format.
 
 ## Install
 
@@ -45,13 +40,4 @@ for d in */; do ln -s "$PWD/${d%/}" ~/.agents/skills/; done   # Codex
 
 If one of the two directories is a symlink to the other, run only one loop.
 
-### Project facts
-
-These skills describe ways of working. Environments, CI quirks, deploy order and repo traps belong in the repo's `AGENTS.md` / `CLAUDE.md` and its docs.
-
-## Testing a change to a skill
-
-1. Pick 3 tasks from your work that the skill should change (one per main rule).
-2. Run each on a fresh agent without the skill; note what goes wrong.
-3. Run again with the skill; compare.
-4. Fix the wording where the agent missed or broke a rule. Test with every model you use.
+Keep project-specific instructions in your project's `AGENTS.md`, `CLAUDE.md`, or docs. See [writing-skills](writing-skills/SKILL.md) when adding or changing a skill.

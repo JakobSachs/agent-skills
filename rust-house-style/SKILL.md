@@ -1,11 +1,11 @@
 ---
 name: rust-house-style
-description: "Use when writing, modifying, or reviewing Rust. Covers Cargo defaults, dependency selection, types, error boundaries, ownership, async I/O, and testing."
+description: "Apply the Rust house style when writing or reviewing Rust code. Covers Cargo, safe Rust, typed errors, ownership, async I/O, and proptest."
 ---
 
 # Writing Rust
 
-Follow the project's established contracts. Apply these defaults to new code; don't turn an unrelated change into a style migration.
+Use these defaults for new code where the project has no established convention.
 
 ## Toolchain and dependencies
 
@@ -25,11 +25,11 @@ Follow the project's established contracts. Apply these defaults to new code; do
 - Give mutable state and long-lived work an explicit owner. Keep locks and transactions short, and make durable commits explicit and fallible.
 - When designing identity, access, or lifecycle, see [design patterns](references/design-patterns.md) for typed IDs and generational handles, state enums and typestate, narrow borrows, and resource-owning tasks.
 - Separate decisions from effects. Keep pure work synchronous and keep async at the I/O and coordination boundaries. Pass a timestamp when all a decision needs is the current time. Inject clocks, transports, and other effects where tests need control over them, not by default.
-- Prefer clear names and interfaces over explanatory comments. Don't add comments merely to restate code; discuss new code comments before adding them.
+- Discuss new code comments before adding them.
 
 ## Tests
 
 - Use `proptest` for invariants, round trips, and operation sequences. Keep named examples and regressions for specific behavior. Fuzz parsers and untrusted input paths.
 - Use real components when testing their semantics. Reopen a temporary SQLite store to prove persistence. Use fake time and injected faults to test ordering, retries, and cancellation; synchronize on conditions rather than sleeps. Consider seeded simulation when specific concurrency tests can't exercise enough interleavings.
-- Verify important integrations with a small end-to-end check where authorized. Report blocked or unrun checks separately; never count them as passes.
+- Verify important integrations with a focused end-to-end check where authorized.
 - Follow the project's test layout. For new code, use sibling `tests.rs` for substantial unit suites, `tests/` for integration tests, and `tests/common/` only for helpers actually shared by multiple suites.

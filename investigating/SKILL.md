@@ -1,35 +1,17 @@
 ---
 name: investigating
-description: "Use before proposing any fix or design, and for research questions: bugs, failing tests, incidents, how X works, whether X exists. Finds and proves root causes. Building the fix: developing-features."
+description: "Trace unexpected behavior when the cause is unknown, such as a bug, failing test, or incident. A straightforward code lookup does not need this workflow."
 ---
 
 # Investigating
 
-No fix and no design before the cause is known and proven.
+Reproduce the failure or observe it in existing evidence. Trace where actual behavior first diverges from expected behavior before proposing a fix.
 
-## Workflow
+## Evidence
 
-Track this checklist in your plan or todo tool, not in the reply:
+- Read relevant design records and local code first; search history, remote refs, running systems, or external sources only when they can resolve a live uncertainty.
+- State what you checked and distinguish observation from inference. A local checkout does not establish what is on a remote default branch; identify the ref before making that claim.
+- For a failure, test one falsifiable hypothesis at a time. Discard disproven causes. If repeated attempts show the model is wrong, return to the symptom and gather new evidence rather than stacking fixes.
+- Reuse an existing implementation when it answers the question; do not propose a new mechanism before checking.
 
-```
-- [ ] 1. Reproduce or observe the symptom yourself
-- [ ] 2. Read what is already written about it
-- [ ] 3. Form one hypothesis, test it, repeat
-- [ ] 4. Explain how it got past code review and tests
-- [ ] 5. Report with evidence
-```
-
-1. Observe. Start from what the user sees: the URL, the error text, the failing job. Then the routes file, then the component or handler. Get the output, not a description of it.
-2. Read records first. Design docs, ADRs, `CONTEXT.md` and similar files often state the bug, the layer to fix it in, and options already rejected. Search them for the mechanism before proposing one. See [references/sources.md](references/sources.md).
-3. Hypothesis loop. One hypothesis at a time, with a check that can prove it wrong. Change one thing per test. See [references/debugging.md](references/debugging.md).
-4. How it got past. Why did the existing tests not catch it? The answer often shows a second fix: a missing test, or a fixture no producer emits.
-5. Report in the format of [../communicating/references/long-report.md](../communicating/references/long-report.md): verdict, findings with evidence and basis, cause, options.
-
-## Rules
-
-- Read-only research needs no permission. Do it, then report.
-- Check the remote default branch before claiming something does or does not exist. Say which ref you read.
-- Check the environment and tenant. If the repo does not say which one is the main target, ask.
-- Long searches go to a background subagent if the harness has one. Keep decisions in the main thread.
-- Data access rules: [references/data-access.md](references/data-access.md).
-- Three failed fixes in a row: stop. Your model of the system is wrong. Go back to step 1 and check the assumption nobody has tested.
+Respect access restrictions even for read-only inspection. Don't print secrets or copy restricted customer content into the report. Stop at investigation unless implementation is requested.

@@ -1,11 +1,11 @@
 ---
 name: python-house-style
-description: "Use when writing, modifying, or reviewing Python. Covers uv, typed domain models, expected failures as values, functional architecture, and property-based tests."
+description: "Apply the Python house style when writing or reviewing Python code. Covers uv, typed domain records, expected failures, and Hypothesis."
 ---
 
 # Writing Python
 
-Follow the project's established contracts. Apply these defaults to new code; don't turn an unrelated change into a style or tooling migration.
+Use these defaults for new code where the project has no established convention.
 
 ## Toolchain and dependencies
 
@@ -28,6 +28,4 @@ Follow the project's established contracts. Apply these defaults to new code; do
 ## Tests and changes
 
 - Start with Hypothesis for invariants, round trips, and operation sequences. Use named examples for specific behavior and regressions. Use real database engines for claims about database semantics; use hand-written fakes and builders for controlled failures and inputs.
-- Generate data the real producer can emit. Cross-check with an independent oracle or real producer output when two views could share the same bug. Compare whole values and name tests for the behavior they protect.
-- Treat flakiness as a bug; don't skip or retry a flaky check to make CI green. Report blocked or unrun tests separately.
-- Prefer clear names and interfaces. When a comment is warranted, state the invariant or why it exists. Fix the cause within scope; split unrelated concerns and whitespace changes from behavior changes.
+- Compare whole values and name tests for the behavior they protect. For fixtures, oracles, and flaky checks, see [writing-good-tests](../writing-good-tests/SKILL.md).

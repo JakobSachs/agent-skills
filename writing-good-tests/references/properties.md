@@ -1,0 +1,7 @@
+# Property tests
+
+Use a property when many inputs should obey the same rule. Prefer a strong, independently checkable claim: roundtrip, idempotence, invariant, differential comparison against a reference, or model agreement. Do not compute expected results with a copy of the implementation under test.
+
+Constrain generators instead of filtering heavily; bound sizes, use production-shaped values, and include explicit examples for known edge cases. Keep strategies reusable by domain. A property that rarely reaches its assertion is vacuous.
+
+Use a focused test when no useful general property fits, such as a legacy example, structural synchronization, UI layout, or one integration route. State the reason in the test name or nearby explanation. Keep local runs fast; don't raise deadlines to hide slow behavior.

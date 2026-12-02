@@ -21,6 +21,7 @@ Use these defaults for new code where the project has no established convention.
 
 ## Structure and ownership
 
+- Prefer borrowing. Check `.clone()`, `.to_owned()`, `.to_string()`, `String::from`, and `.to_vec()` for needless copies, and watch for hidden allocations in `.into()`, `format!`, `replace`, `join`, and `collect()`.
 - Keep `main.rs` thin and the normal execution path easy to find. Keep visibility narrow. Use specific module names; split crates when there is a dependency or ownership boundary worth enforcing.
 - Give mutable state and long-lived work an explicit owner. Keep locks and transactions short, and make durable commits explicit and fallible.
 - When designing identity, access, or lifecycle, see [design patterns](references/design-patterns.md) for typed IDs and generational handles, state enums and typestate, narrow borrows, and resource-owning tasks.

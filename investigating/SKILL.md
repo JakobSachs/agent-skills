@@ -14,4 +14,6 @@ Reproduce the failure or observe it in existing evidence. If a write may already
 - For a failure, test one falsifiable hypothesis at a time. Discard disproven causes. If repeated attempts show the model is wrong, return to the symptom and gather new evidence rather than stacking fixes.
 - Reuse an existing implementation when it answers the question; do not propose a new mechanism before checking.
 
+If the same test passes and fails under the same conditions, see [intermittent tests](../writing-good-tests/references/flaky.md). A rerun that passes does not settle the cause.
+
 Respect access restrictions even for read-only inspection. Don't print secrets or copy restricted customer content into the report. Stop at investigation unless implementation is requested.

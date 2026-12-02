@@ -33,3 +33,4 @@ Use these defaults for new code where the project has no established convention.
 - Use real components when testing their semantics. Reopen a temporary SQLite store to prove persistence. Use fake time and injected faults to test ordering, retries, and cancellation; synchronize on conditions rather than sleeps. Consider seeded simulation when specific concurrency tests can't exercise enough interleavings.
 - Verify important integrations with a focused end-to-end check where authorized.
 - Follow the project's test layout. For new code, use sibling `tests.rs` for substantial unit suites, `tests/` for integration tests, and `tests/common/` only for helpers actually shared by multiple suites.
+- When choosing assertions, fixtures, or a regression test, see [writing-good-tests](../writing-good-tests/SKILL.md).

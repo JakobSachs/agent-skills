@@ -22,6 +22,8 @@ Before:
 After:
 > Session tokens rotate in place every 24 hours, and clients refresh transparently.
 
+Keep the warning about losing active sessions if the reader might try restarting the service.
+
 ### Repeat the point for emphasis
 
 Before:

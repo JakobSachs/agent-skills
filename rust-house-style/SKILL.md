@@ -17,7 +17,7 @@ Follow the project's established contracts. Apply these defaults to new code; do
 
 - Parse external input into valid values at the boundary. Use newtypes when mixing IDs or units would be a bug, and enums for mutually exclusive states. Redact secrets in `Debug` and require explicit access to the underlying value.
 - Return structured `thiserror` errors where callers need to distinguish failures. Use `anyhow` at the application boundary and add operation context without losing the source. Keep diagnostics readable and free of secrets; match variants or error codes, not message text.
-- Keep an unknown outcome distinct from a confirmed failure. Don't retry a possibly completed effect unless the operation's contract makes that safe. Reserve `unwrap` and `expect` for tests and provably infallible cases.
+- Keep an unknown outcome distinct from a confirmed failure. Reconcile against the original operation when the protocol supports it; otherwise report the uncertainty. Don't retry a possibly completed effect unless the operation's contract makes that safe. Reserve `unwrap` and `expect` for tests and provably infallible cases.
 
 ## Structure and ownership
 

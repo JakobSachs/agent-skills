@@ -4,26 +4,134 @@ Use these when they remove a real ownership, access, or state invariant from the
 
 ## Typed IDs and generational handles
 
-Use distinct types such as `RunId` and `SessionId` where the wrong ID would otherwise compile. When many parts of the program need to refer to mutable objects, let one store own them and pass IDs instead of distributing mutable shared pointers. Resolve IDs through the store and handle missing entries explicitly.
+Newtypes stop unrelated identifiers from being mixed. A generation prevents a stale handle from resolving to a different object after slot reuse.
 
-An ID and a handle serve different purposes. An ID names an entity; a generational handle refers to a particular occupancy of a reusable slot. If a stale handle could otherwise resolve to a different object, store both slot and generation and validate both on lookup. Test that removing an object and reusing its slot does not revive its old handle. An ordinary borrow or a non-reused ID doesn't need a generation.
+```rust
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct RunId(u64);
 
-## State enums and typestate
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct SessionId(u64);
 
-Use an enum when an object's current state is determined at runtime. Put state-specific data on the variants: `Queued`, `Running { started_at }`, and `Finished { outcome }` are clearer than a status plus several optional fields. Put legal transitions behind methods or a coordinator, and match exhaustively. An enum describes which states can exist; it doesn't by itself enforce which transitions are legal.
+#[derive(Clone, Copy, PartialEq, Eq)]
+struct Handle {
+    slot: usize,
+    generation: u64,
+}
 
-Use typestate when one caller can follow a compile-time sequence. A consuming `Prepared::start(self) -> Result<Running, StartError>` makes starting twice impossible with the same value and reserves running-only methods for `Running`. Separate structs are often enough; add generic state markers only when they earn their keep. Prefer a runtime enum across persistence, heterogeneous collections, or external events unless typestate buys a meaningful guarantee at a narrower boundary.
+struct Entry<T> {
+    generation: u64,
+    value: Option<T>,
+}
 
-Combine the two when a legal call can end in different states. A `settle(self)` method available only on `Run<Running>` can return an enum carrying either `Run<Ready>` or `Run<Held>`. Only `Ready` can start new work. Don't erase an unresolved effect by returning the ready type on every path.
+struct Store<T> {
+    entries: Vec<Entry<T>>,
+}
+
+impl<T> Store<T> {
+    fn get(&self, handle: Handle) -> Option<&T> {
+        let entry = self.entries.get(handle.slot)?;
+        if entry.generation != handle.generation {
+            return None;
+        }
+        entry.value.as_ref()
+    }
+}
+```
+
+Use a store and handles when many parts of the program need to refer to mutable objects without owning them. Include a generation only if slots are reused and stale references could otherwise name a new object. Advance the generation before reusing a slot, and test that the previous handle no longer resolves. A unique, never-reused ID or an ordinary borrow needs no generation.
+
+## Runtime state and typestate
+
+Represent runtime-varying state with an enum. Keep fields valid for each variant together:
+
+```rust
+enum RunState {
+    Queued,
+    Running { started_at: u64 },
+    Finished { outcome: String },
+}
+
+fn can_start(state: &RunState) -> bool {
+    matches!(state, RunState::Queued)
+}
+```
+
+An enum makes impossible field combinations unrepresentable, but does not enforce legal transitions. Put transitions behind methods or a coordinator and match exhaustively.
+
+Use typestate when one caller follows a compile-time sequence:
+
+```rust
+struct Prepared;
+struct Running;
+
+struct Run<State> {
+    state: State,
+}
+
+impl Run<Prepared> {
+    fn start(self) -> Run<Running> {
+        Run { state: Running }
+    }
+}
+
+impl Run<Running> {
+    fn stop(self) {}
+}
+```
+
+Consuming `self` prevents starting the same value twice, and `stop` is unavailable before start. Separate state-specific structs are often enough; generic markers are not automatically an improvement. Prefer runtime enums across persistence, heterogeneous collections, or external events. Combine the approaches when a transition can produce several valid outcomes, and don't map an unresolved effect to a ready state.
+
+## Narrow borrows
+
+Pass only the data an operation needs instead of giving it all of `&mut self`:
+
+```rust
+struct Worker {
+    attempts: u32,
+    last_error: Option<String>,
+}
+
+fn record_attempt(attempts: &mut u32, last_error: &mut Option<String>) {
+    *attempts += 1;
+    *last_error = None;
+}
+
+impl Worker {
+    fn retry(&mut self) {
+        record_attempt(&mut self.attempts, &mut self.last_error);
+    }
+}
+```
+
+Split disjoint borrows when one operation needs independent parts of an owner. Bundle a narrow view when several fields form a stable interface. Use the extra type to limit what callers can inspect or change, not only to shorten a parameter list.
 
 ## Admission, execution, and settlement
 
-Separate accepting work from running it and recording its outcome. For work that must survive restart, persist its identity and intent before dispatch, and its outcome after settlement. An accepted receipt is not a completion receipt. If dispatch or settlement is uncertain, reconcile under the original identity where possible; don't treat a recorded intent as permission to replay. Test interruption at the boundaries where a restart would otherwise have to guess.
+Persist intent before dispatch and outcome after settlement when accepted work must survive restart. An accepted receipt is not a completion receipt; uncertain execution must be reconciled under its original identity, not blindly replayed.
 
-## Narrow borrows and views
+```rust
+#[derive(Clone, Copy)]
+struct OperationId(u64);
 
-Pass the field a function needs rather than passing all of `&mut self`. Split disjoint borrows when one operation needs independent parts of the same owner. Bundle a narrow view when multiple fields form a stable interface. Use the extra type to limit what callers can inspect or change, not just to shorten a parameter list.
+trait Journal {
+    fn record_intent(&mut self, id: OperationId) -> Result<(), String>;
+    fn record_outcome(&mut self, id: OperationId, outcome: &str) -> Result<(), String>;
+}
+
+fn execute(journal: &mut impl Journal, id: OperationId) -> Result<(), String> {
+    journal.record_intent(id)?;
+    let outcome = perform(id)?;
+    journal.record_outcome(id, &outcome)
+}
+
+fn perform(_id: OperationId) -> Result<String, String> {
+    Ok(String::from("finished"))
+}
+```
+
+Test interruption after intent, during execution, and before outcome recording. Those are the points where restart logic must distinguish known completion from uncertainty.
 
 ## Resource-owning tasks
 
-Let one task own a resource when ordering, backpressure, or shutdown needs a single authority. Give callers a narrow command interface with bounded capacity and explicit replies. Separate losing interest in a reply from cancelling the work. On shutdown, distinguish requesting a drain from observing that the work is actually quiescent. Use a direct call or a simple lock when no task lifecycle is needed.
+Give one task ownership of a resource when ordering, backpressure, or shutdown needs a single authority. Callers use a bounded command channel and receive explicit replies; losing interest in a reply should not silently cancel the work. On shutdown, distinguish requesting a drain from observing that work is quiescent. Use a direct call or a simple lock when no task lifecycle is needed.

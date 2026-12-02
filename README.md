@@ -19,7 +19,7 @@ Skills for coding agents: how to communicate, investigate, design, build, test, 
 | `writing-comments` | comments, and the comment pass before review |
 | `writing-docs` | docs, agent context files, MR text |
 | `writing-skills` | creating, revising, or shortening an agent skill |
-| `editing-prose` | checking and fixing AI-sounding wording in existing text |
+| `writing-naturally` | drafting or revising prose, or checking it for AI writing habits |
 
 Flow: `investigating`, one-pager, `writing-design-docs`, build (`writing-code`, `testing`, `verifying`), `writing-comments`, `reviewing-changes`, MR, live. `developing-features` has the checklist.
 

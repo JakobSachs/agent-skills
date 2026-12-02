@@ -5,7 +5,7 @@ description: "Write or revise developer and customer documentation, agent contex
 
 # Writing docs
 
-Update docs that readers rely on when behavior changes. Start with what the reader can do, then give the commands or examples they need. Keep change history in the PR or commit, and design rationale in the decision record. Mention history in living docs only if it explains a current constraint.
+Update docs that readers rely on when behavior changes. If a contract changes, check scoped project instructions and runbooks that describe it. Start with what the reader can do, then give the commands or examples they need. Keep change history in the PR or commit, and design rationale in the decision record. Mention history in living docs only if it explains a current constraint.
 
 ## Conditional references
 

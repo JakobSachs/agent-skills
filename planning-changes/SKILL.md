@@ -5,7 +5,7 @@ description: "Plan a code change when there's a consequential design choice, a c
 
 # Planning changes
 
-Find what needs deciding. Read the relevant code and existing decisions before proposing a new design. Ask only when the answer would change the outcome and the choice belongs to the user.
+Find what needs deciding. Read the relevant code and existing decisions. Before choosing a design, state what observation would show it works. Ask only when the answer would change the outcome and the choice belongs to the user.
 
 Use a short note for a decision that can be resolved in the conversation. Write a design and plan together when someone needs to implement it from a handoff or the project needs a durable record. State what should change, why, who depends on it, and how to check it. Include migration order, rollback, or what happens to in-flight work when those details affect the design.
 

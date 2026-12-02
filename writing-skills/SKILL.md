@@ -10,7 +10,7 @@ description: "Create, revise, or shorten agent skills. Use when turning repeated
 - **Prefer decision rules.** Say what changes the next action. Prescribe steps when order matters or mistakes are costly. Explain why when it helps the agent apply the rule.
 - **Avoid duplication.** Keep task details in the request and repo rules in project guidance. In the skill, link each reference where it's needed. Bundle a script if the agent keeps rewriting it.
 
-Check the draft against both requests. Before handing it over, review the wording with [writing-naturally](../writing-naturally/SKILL.md). Adjust after real use; reserve model comparisons for broad or consequential changes.
+Check the draft against both requests. Before handing it over, review the wording with [writing-naturally](../writing-naturally/SKILL.md). Adjust after real use. Reserve model comparisons for broad or consequential changes. If you run one, include a case where a missing tool or unclear permission prevents the usual workflow.
 
 ## References
 

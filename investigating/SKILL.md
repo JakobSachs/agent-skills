@@ -5,7 +5,7 @@ description: "Trace unexpected behavior when the cause is unknown, such as a bug
 
 # Investigating
 
-Reproduce the failure or observe it in existing evidence. Trace where actual behavior first diverges from expected behavior before proposing a fix.
+Reproduce the failure or observe it in existing evidence. If a write may already have succeeded, check what happened before retrying. Compare the failing path with a working one when there’s a close match. Trace where actual behavior first diverges from expected behavior before proposing a fix.
 
 ## Evidence
 

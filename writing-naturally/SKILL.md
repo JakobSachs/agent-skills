@@ -26,4 +26,4 @@ Keep the author's voice and technical terms. Preserve facts, figures, quotes, ci
 
 Give the reader the finished prose. If asked to edit a file, make the changes there. List findings only if the user asks for an audit or a change needs their judgment.
 
-See [more before-and-after examples](references/dos-and-donts.md) for tricky edits involving evidence, tone, or what the reader already knows.
+See [quoted examples](references/quoted-examples.md) for real passages and rewrites from the source guides, or [our examples](references/dos-and-donts.md) for technical reports and skills.

@@ -23,7 +23,7 @@ Every line must earn its keep. Prefer readability over cleverness. Well-designed
 | Language | Read |
 |---|---|
 | Python | [references/python.md](references/python.md) |
-| Rust | [references/rust.md](references/rust.md) |
+| Rust | [rust-house-style](../rust-house-style/SKILL.md) |
 | TypeScript, frontend | [references/typescript.md](references/typescript.md) |
 
 ## Red flags

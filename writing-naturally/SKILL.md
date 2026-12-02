@@ -1,6 +1,6 @@
 ---
 name: writing-naturally
-description: "Write and edit prose that fits its reader and purpose. Use when drafting or revising docs, skills, posts, messages, or longer replies, and when checking existing text for AI writing habits."
+description: "Draft or revise text someone will read as a deliverable: a document, skill, report, post, or message to send. Also use when explicitly asked to check text for AI writing habits."
 ---
 
 # Writing naturally

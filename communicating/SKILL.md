@@ -1,12 +1,12 @@
 ---
 name: communicating
-description: "Use for engineering progress updates, investigation reports, or handovers. Helps decide what the reader needs to know and when to send it."
+description: "Use for in-chat answers, explanations, progress updates, and handovers. For documents or messages written for someone else to read, use writing-naturally."
 ---
 
 # Communicating
 
-Send an update when there's a result, a meaningful blocker, or a decision the reader needs to make. Skip routine activity. Lead with what changed and give enough context to make sense without reading the work log.
+Start with the answer or what happened. Use words you'd say to a colleague. Keep technical terms that make the point precise; explain the unfamiliar ones. When asked to simplify, explain the same thing. Keep the facts, commands, and uncertainty. Use as much space as clarity needs.
 
-Say what you checked and what it proves. Name failed or skipped checks that limit the result. Passing tests don't show that a change is live; name the running revision and the behavior you observed.
+Say the thing directly. Cut stock openings, made-up contrasts, dramatic closers, and summaries that repeat the answer. Don't force slang or turn a simple reply into a report.
 
-Use the reader's terms, cut stock openings and repeated closers, and keep necessary qualifications. See [writing-naturally](../writing-naturally/SKILL.md) if the wording needs a closer pass. Before posting publicly, check [public text](references/public-text.md).
+Send progress updates for a result, a blocker, or a decision the user needs to make. Skip routine activity. Say what you checked when it affects the claim, and keep uncertainty that matters. Passing tests don't tell you what's running in production.

@@ -6,7 +6,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 
 | Skill | Use it for |
 |---|---|
-| `communicating` | engineering updates, reports, and handovers |
+| `communicating` | plain-language answers, explanations, and updates in chat |
 | `investigating` | diagnosing unexpected behavior with an unknown cause |
 | `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
 | `python-house-style` | writing or reviewing Python |
@@ -15,7 +15,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | `writing-comments` | adding, revising, or reviewing code comments and docstrings |
 | `writing-docs` | writing documentation, project guidance, commit messages, or PR descriptions |
 | `writing-good-tests` | designing or reviewing assertions, fixtures, regressions, and properties |
-| `writing-naturally` | drafting or revising prose |
+| `writing-naturally` | drafting or revising text to read or share outside the chat |
 | `writing-skills` | creating, revising, or shortening a skill |
 
 Install the skills side by side so relative links between them resolve. Each follows the Open Agent Skills format.

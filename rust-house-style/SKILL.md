@@ -22,7 +22,8 @@ Follow the project's established contracts. Apply these defaults to new code; do
 ## Structure and ownership
 
 - Keep `main.rs` thin and the normal execution path easy to find. Keep visibility narrow. Use specific module names; split crates when there is a dependency or ownership boundary worth enforcing.
-- Give mutable state and long-lived work an explicit owner. Use generational handles when stale references to reused slots are a real risk. Keep locks and transactions short, and make durable commits explicit and fallible.
+- Give mutable state and long-lived work an explicit owner. Keep locks and transactions short, and make durable commits explicit and fallible.
+- When designing identity, access, or lifecycle, see [design patterns](references/design-patterns.md) for typed IDs and generational handles, state enums and typestate, narrow borrows, and resource-owning tasks.
 - Separate decisions from effects. Keep pure work synchronous and keep async at the I/O and coordination boundaries. Pass a timestamp when all a decision needs is the current time. Inject clocks, transports, and other effects where tests need control over them, not by default.
 - Prefer clear names and interfaces over explanatory comments. Don't add comments merely to restate code; discuss new code comments before adding them.
 

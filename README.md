@@ -14,6 +14,7 @@ Skills for coding agents: how to communicate, investigate, design, build, test, 
 | `testing` | writing or fixing tests |
 | `verifying` | before any "done", "fixed" or "live" claim |
 | `writing-code` | writing or changing code |
+| `python-house-style` | writing, modifying, or reviewing Python |
 | `rust-house-style` | writing, modifying, or reviewing Rust |
 | `writing-comments` | comments, and the comment pass before review |
 | `writing-docs` | docs, agent context files, MR text |

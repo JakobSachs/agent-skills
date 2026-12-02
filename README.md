@@ -6,7 +6,7 @@ Skills for coding agents: how to communicate, investigate, design, build, test, 
 
 | Skill | Fires when |
 |---|---|
-| `communicating` | every reply (always on) |
+| `communicating` | engineering updates, reports, handovers, or technical drafts |
 | `investigating` | a bug, an unknown, a research question |
 | `developing-features` | a code change starts; runs it to live |
 | `writing-design-docs` | a feature or refactor needs a design; the doc is also the plan |
@@ -18,6 +18,7 @@ Skills for coding agents: how to communicate, investigate, design, build, test, 
 | `rust-house-style` | writing, modifying, or reviewing Rust |
 | `writing-comments` | comments, and the comment pass before review |
 | `writing-docs` | docs, agent context files, MR text |
+| `writing-skills` | creating, revising, or shortening an agent skill |
 
 Flow: `investigating`, one-pager, `writing-design-docs`, build (`writing-code`, `testing`, `verifying`), `writing-comments`, `reviewing-changes`, MR, live. `developing-features` has the checklist.
 
@@ -27,11 +28,11 @@ Skills link to each other with relative paths (`../communicating/...`), so insta
 
 ## Install
 
-| Harness | User scope | Repo scope | Global instructions file |
-|---|---|---|---|
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` | `~/.claude/CLAUDE.md` |
-| Codex | `~/.agents/skills/` | `.agents/skills/` | `~/.codex/AGENTS.md` |
-| Others | see the harness docs | | |
+| Harness | User scope | Repo scope |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex | `~/.agents/skills/` | `.agents/skills/` |
+| Others | see the harness docs | |
 
 Remove any existing skill with the same name first (for example an older `writing-comments`). Then, in sh or bash, from this directory:
 
@@ -42,16 +43,6 @@ for d in */; do ln -s "$PWD/${d%/}" ~/.agents/skills/; done   # Codex
 ```
 
 If one of the two directories is a symlink to the other, run only one loop.
-
-### Always-on `communicating`
-
-Skills load when their description matches. `communicating` must apply to every reply, so add this line to the global instructions file from the table, with the path for your harness:
-
-```
-Before every reply, follow ~/.claude/skills/communicating/SKILL.md (Codex: ~/.agents/skills/communicating/SKILL.md).
-```
-
-Claude Code, stronger: a `SessionStart` hook that prints `communicating/SKILL.md` into the context.
 
 ### Project facts
 

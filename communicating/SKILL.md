@@ -1,11 +1,11 @@
 ---
 name: communicating
-description: "Use for every reply to the user: answers, reports, status updates, questions, and drafts or notes others will read. Sets format, length and tone. Code comments: writing-comments. MR title and body: writing-docs."
+description: "Use for engineering updates, reports, handovers, and technical drafts. Code comments: writing-comments. MR title and body: writing-docs."
 ---
 
 # Communicating
 
-The user reads many agent messages a day, acts on what is on screen and forgets the rest. Every message must be short, correct, and say what to do next.
+Help the reader understand the work, its outcome, and any decision they need to make.
 
 ## Core rules
 

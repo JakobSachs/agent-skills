@@ -5,33 +5,38 @@ description: "Apply the Rust house style when writing or reviewing Rust code. Co
 
 # Writing Rust
 
-Use these defaults for new code where the project has no established convention.
+Use these defaults for new code. Follow the surrounding code when making a local fix; don't turn it into a migration.
 
 ## Toolchain and dependencies
 
-- Use stable Rust, edition 2024, and resolver 3. Share package metadata and dependency versions at the workspace root. Forbid `unsafe` in first-party code; use `nix` or an equivalent safe syscall wrapper.
-- Specify full version requirements and commit `Cargo.lock`. `"1.4.2"` is a caret requirement, not an exact pin. Use `=` only for a deliberate compatibility constraint. Keep features narrow and prefer Rust-native dependencies when practical.
-- Check [the crate list and build gates](references/dependencies.md) when changing dependencies, CI, or release settings. Add crates for work the project actually does, not because they're defaults.
+- Use stable Rust, edition 2024, and resolver 3. Share metadata and versions at the workspace root.
+- Forbid `unsafe` in first-party code. Use `nix` or another safe syscall wrapper.
+- Commit `Cargo.lock`. Specify full versions: `"1.4.2"` is a caret requirement. Use `=` only for a deliberate compatibility pin.
+- Keep features narrow. Prefer Rust-native dependencies when practical. See [dependencies and build checks](references/dependencies.md) when adding crates or changing CI or release settings.
 
 ## Types and errors
 
-- Parse external input into valid values at the boundary. Use newtypes when mixing IDs or units would be a bug, and enums for mutually exclusive states. Redact secrets in `Debug` and require explicit access to the underlying value.
-- Return structured `thiserror` errors where callers need to distinguish failures. Use `anyhow` at the application boundary and add operation context without losing the source. Keep diagnostics readable and free of secrets; match variants or error codes, not message text.
-- Keep an unknown outcome distinct from a confirmed failure. Reconcile against the original operation when the protocol supports it; otherwise report the uncertainty. Don't retry a possibly completed effect unless the operation's contract makes that safe. Reserve `unwrap` and `expect` for tests and provably infallible cases.
+- Parse input at the boundary. Use newtypes for IDs or units that must not mix, and enums for mutually exclusive states.
+- Redact secrets in `Debug`. Require an explicit call to access the raw value.
+- Use `thiserror` when callers need to distinguish failures. Match variants or codes, not message text.
+- Use `anyhow` at the application boundary. Name the failed operation and preserve the source error.
+- If an operation may already have succeeded, reconcile against its original identity. If you can't tell, report the uncertainty. Retry only when the contract makes it safe.
+- Reserve `unwrap` and `expect` for tests and provably infallible cases.
 
 ## Structure and ownership
 
-- Prefer borrowing. Check `.clone()`, `.to_owned()`, `.to_string()`, `String::from`, and `.to_vec()` for needless copies, and watch for hidden allocations in `.into()`, `format!`, `replace`, `join`, and `collect()`.
-- Keep `main.rs` thin and the normal execution path easy to find. Keep visibility narrow. Use specific module names; split crates when there is a dependency or ownership boundary worth enforcing.
-- Give mutable state and long-lived work an explicit owner. Keep locks and transactions short, and make durable commits explicit and fallible.
-- When designing identity, access, or lifecycle, see [design patterns](references/design-patterns.md) for typed IDs and generational handles, state enums and typestate, narrow borrows, and resource-owning tasks.
-- Separate decisions from effects. Keep pure work synchronous and keep async at the I/O and coordination boundaries. Pass a timestamp when all a decision needs is the current time. Inject clocks, transports, and other effects where tests need control over them, not by default.
+- Prefer borrowing. Check `.clone()`, `.to_owned()`, `.to_string()`, `String::from`, and `.to_vec()` for needless copies.
+- Watch for hidden allocations in `.into()`, `format!`, `replace`, `join`, and `collect()`.
+- Keep `main.rs` thin and visibility narrow. Use specific module names. Split crates to enforce a dependency or ownership boundary.
+- Give mutable state and long-lived work an owner. Keep locks and transactions short. Make durable commits explicit and fallible.
+- Keep decisions synchronous. Use async at I/O or coordination boundaries. Pass a timestamp when that's enough. Inject clocks or transports when tests need to control them.
+- For identity, access, or lifecycle decisions, see [design patterns](references/design-patterns.md).
 - Discuss new code comments before adding them.
 
 ## Tests
 
-- Use `proptest` for invariants, round trips, and operation sequences. Keep named examples and regressions for specific behavior. Fuzz parsers and untrusted input paths.
-- Use real components when testing their semantics. Reopen a temporary SQLite store to prove persistence. Use fake time and injected faults to test ordering, retries, and cancellation; synchronize on conditions rather than sleeps. Consider seeded simulation when specific concurrency tests can't exercise enough interleavings.
-- Verify important integrations with a focused end-to-end check where authorized.
-- Follow the project's test layout. For new code, use sibling `tests.rs` for substantial unit suites, `tests/` for integration tests, and `tests/common/` only for helpers actually shared by multiple suites.
-- When choosing assertions, fixtures, or a regression test, see [writing-good-tests](../writing-good-tests/SKILL.md).
+- Use `proptest` for invariants, round trips, and operation sequences. Keep named regressions. Use fuzzing for parsers and untrusted input paths where it fits the risk.
+- Use real components for their semantics. To test persistence, reopen a temporary store; to test retries and cancellation, control time and inject faults. Wait on conditions, not sleeps.
+- Use seeded simulation when separate concurrency tests miss important interleavings. Check important integrations end to end where authorized.
+- Follow the project's test layout. Otherwise use sibling `tests.rs` for substantial unit suites, `tests/` for integration tests, and `tests/common/` for helpers shared across suites.
+- For assertions, fixtures, or regression design, see [writing-good-tests](../writing-good-tests/SKILL.md).

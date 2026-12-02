@@ -82,12 +82,6 @@ Before:
 After:
 > Gallery 825 is LAAA's exhibition space for contemporary art. It has four separate spaces and more than 3,000 square feet.
 
-### Claim significance without evidence
-
-> The Statistical Institute of Catalonia was officially established in 1989, marking a pivotal moment in the evolution of regional statistics in Spain.
-
-The date and the claim about its significance need separate evidence. Keep the date if that’s all you can support.
-
 ## Use the structure the content needs
 
 ### Pad a list
@@ -127,7 +121,7 @@ Keep technical terms when they make the claim more precise. Explain them if the 
 Before:
 > The refactor introduces an idempotent reconciliation layer atop the event-sourced aggregate, thereby mitigating dual-write anomalies during the migration window while preserving backward compatibility with the legacy projection contract.
 
-After:
+Plainer, but loses meaning:
 > Ok so basically: we added a safety layer that makes sure old and new data don't get out of sync while we're switching systems. Nothing breaks for anything still using the old system. That's it.
 
-The rewrite is easier to follow, but it drops idempotence. If callers need to know what happens on retry, explain that too.
+The rewrite drops idempotence and forces a casual voice. Keep the retry guarantee and match the author's register.

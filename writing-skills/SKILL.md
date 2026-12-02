@@ -1,6 +1,6 @@
 ---
 name: writing-skills
-description: "Create, revise, or shorten agent skills. Use when turning repeated instructions into a SKILL.md or fixing when an existing skill activates."
+description: "Create, revise, or shorten agent skills. Use when turning repeated instructions into a SKILL.md or correcting a skill that loads too often or misses relevant requests."
 ---
 
 # Writing skills
@@ -11,7 +11,7 @@ description: "Create, revise, or shorten agent skills. Use when turning repeated
 - **Show the difference with an example.** Use one or two examples when a choice is easy to misread. For instance, use Excalidraw for an editable system map and HTML for a process the reader can step through. Replace prose the example already explains.
 - **Avoid duplication.** Keep task details in the request and repo rules in project guidance. In the skill, link each reference where it's needed. Bundle a script if the agent keeps rewriting it.
 
-Check the draft against both requests. Before handing it over, review the wording with [writing-naturally](../writing-naturally/SKILL.md). Adjust after real use. Reserve model comparisons for broad or consequential changes. If you run one, include a case where a missing tool or unclear permission prevents the usual workflow.
+For new skills and substantial rewrites, review the wording with [writing-naturally](../writing-naturally/SKILL.md). Adjust after real use. Reserve model comparisons for broad or consequential changes. If you run one, include a case where a missing tool or unclear permission prevents the usual workflow.
 
 ## References
 

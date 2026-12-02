@@ -11,7 +11,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | `investigating` | diagnosing unexpected behavior with an unknown cause |
 | `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
 | `python-house-style` | writing or reviewing Python |
-| `reviewing-changes` | reviewing a proposed design or diff, or triaging review findings |
+| `reviewing-changes` | reviewing a diff, design, or public-facing change |
 | `rust-house-style` | writing or reviewing Rust |
 | `technical-diagrams` | showing how a system fits together or how a process changes over time |
 | `writing-comments` | adding, revising, or reviewing code comments and docstrings |
@@ -34,8 +34,8 @@ Remove any existing skill with the same name first (for example an older `writin
 
 ```sh
 mkdir -p ~/.claude/skills ~/.agents/skills
-for d in */; do ln -s "$PWD/${d%/}" ~/.claude/skills/; done   # Claude Code
-for d in */; do ln -s "$PWD/${d%/}" ~/.agents/skills/; done   # Codex
+for d in */; do [ ! -f "$d/SKILL.md" ] || ln -s "$PWD/${d%/}" ~/.claude/skills/; done   # Claude Code
+for d in */; do [ ! -f "$d/SKILL.md" ] || ln -s "$PWD/${d%/}" ~/.agents/skills/; done   # Codex
 ```
 
 If one of the two directories is a symlink to the other, run only one loop.

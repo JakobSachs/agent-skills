@@ -26,17 +26,17 @@ Use these defaults for new code. Follow the surrounding code when making a local
 ## Structure and ownership
 
 - Prefer borrowing. Check `.clone()`, `.to_owned()`, `.to_string()`, `String::from`, and `.to_vec()` for needless copies.
-- Watch for hidden allocations in `.into()`, `format!`, `replace`, `join`, and `collect()`.
+- Watch for hidden allocations in `.into()`, `format!`, `str::replace`, `join`, and `collect()`.
 - Keep `main.rs` thin and visibility narrow. Use specific module names. Split crates to enforce a dependency or ownership boundary.
 - Give mutable state and long-lived work an owner. Keep locks and transactions short. Make durable commits explicit and fallible.
-- Keep decisions synchronous. Use async at I/O or coordination boundaries. Pass a timestamp when that's enough. Inject clocks or transports when tests need to control them.
+- Keep decisions synchronous. Use async at I/O or coordination boundaries. Pass a timestamp when a decision only needs the current time. Inject clocks or transports when tests need to control them.
 - For identity, access, or lifecycle decisions, see [design patterns](references/design-patterns.md).
 - Discuss new code comments before adding them.
 
 ## Tests
 
 - Use `proptest` for invariants, round trips, and operation sequences. Keep named regressions. Use fuzzing for parsers and untrusted input paths where it fits the risk.
-- Use real components for their semantics. To test persistence, reopen a temporary store; to test retries and cancellation, control time and inject faults. Wait on conditions, not sleeps.
+- Use real components for their semantics. To test persistence, reopen a temporary store; to test retries and cancellation, control time and inject faults.
 - Use seeded simulation when separate concurrency tests miss important interleavings. Check important integrations end to end where authorized.
 - Follow the project's test layout. Otherwise use sibling `tests.rs` for substantial unit suites, `tests/` for integration tests, and `tests/common/` for helpers shared across suites.
 - For assertions, fixtures, or regression design, see [writing-good-tests](../writing-good-tests/SKILL.md).

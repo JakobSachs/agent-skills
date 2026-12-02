@@ -62,25 +62,31 @@ An enum makes impossible field combinations unrepresentable, but does not enforc
 Use typestate when one caller follows a compile-time sequence:
 
 ```rust
-struct Prepared;
-struct Running;
+struct Ready;
+struct Held;
 
-struct Run<State> {
+struct Lock<State> {
     state: State,
 }
 
-impl Run<Prepared> {
-    fn start(self) -> Run<Running> {
-        Run { state: Running }
+impl Lock<Ready> {
+    fn acquire(self) -> Lock<Held> {
+        Lock { state: Held }
     }
 }
 
-impl Run<Running> {
-    fn stop(self) {}
+impl Lock<Held> {
+    fn release(self, released: bool) -> Result<Lock<Ready>, Lock<Held>> {
+        if released {
+            Ok(Lock { state: Ready })
+        } else {
+            Err(self)
+        }
+    }
 }
 ```
 
-Consuming `self` prevents starting the same value twice, and `stop` is unavailable before start. Separate state-specific structs are often enough; generic markers are not automatically an improvement. Prefer runtime enums across persistence, heterogeneous collections, or external events. Combine the approaches when a transition can produce several valid outcomes, and don't map an unresolved effect to a ready state.
+Consuming `self` prevents acquiring the same value twice, and release is unavailable before acquire. A failed release keeps the value held instead of claiming the resource is ready. Separate state-specific structs are often enough; generic markers are not automatically an improvement. Prefer runtime enums across persistence, heterogeneous collections, or external events. Combine the approaches when a transition can produce several valid outcomes, and don't map an unresolved effect to a ready state.
 
 ## Narrow borrows
 
@@ -90,6 +96,7 @@ Pass only the data an operation needs instead of giving it all of `&mut self`:
 struct Worker {
     attempts: u32,
     last_error: Option<String>,
+    name: String,
 }
 
 fn record_attempt(attempts: &mut u32, last_error: &mut Option<String>) {
@@ -111,26 +118,59 @@ Split disjoint borrows when one operation needs independent parts of an owner. B
 Persist intent before dispatch and outcome after settlement when accepted work must survive restart. An accepted receipt is not a completion receipt; uncertain execution must be reconciled under its original identity, not blindly replayed.
 
 ```rust
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, PartialEq, Eq)]
 struct OperationId(u64);
 
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Outcome {
+    Succeeded,
+    Failed,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum JournalError {
+    Unavailable,
+}
+
 trait Journal {
-    fn record_intent(&mut self, id: OperationId) -> Result<(), String>;
-    fn record_outcome(&mut self, id: OperationId, outcome: &str) -> Result<(), String>;
+    fn record_intent(&mut self, id: OperationId) -> Result<(), JournalError>;
+    fn record_outcome(&mut self, id: OperationId, outcome: Outcome) -> Result<(), JournalError>;
 }
 
-fn execute(journal: &mut impl Journal, id: OperationId) -> Result<(), String> {
-    journal.record_intent(id)?;
-    let outcome = perform(id)?;
-    journal.record_outcome(id, &outcome)
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Execution {
+    Settled(Outcome),
+    Unknown,
 }
 
-fn perform(_id: OperationId) -> Result<String, String> {
-    Ok(String::from("finished"))
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ExecuteError {
+    IntentRecordingFailed(JournalError),
+    OutcomeRecordingFailed { outcome: Outcome, error: JournalError },
+}
+
+fn execute(
+    journal: &mut impl Journal,
+    id: OperationId,
+    perform: impl FnOnce(OperationId) -> Execution,
+) -> Result<Execution, ExecuteError> {
+    journal
+        .record_intent(id)
+        .map_err(ExecuteError::IntentRecordingFailed)?;
+
+    match perform(id) {
+        Execution::Unknown => Ok(Execution::Unknown),
+        Execution::Settled(outcome) => {
+            journal
+                .record_outcome(id, outcome)
+                .map_err(|error| ExecuteError::OutcomeRecordingFailed { outcome, error })?;
+            Ok(Execution::Settled(outcome))
+        }
+    }
 }
 ```
 
-Test interruption after intent, during execution, and before outcome recording. Those are the points where restart logic must distinguish known completion from uncertainty.
+A known operation failure is a settled `Outcome::Failed`; it is not the same as `Execution::Unknown`. An intent-recording error means dispatch was not attempted by this function, but the journal write itself may still have taken effect. An outcome-recording error preserves the known operation result; the outcome write may likewise have taken effect, so reconcile by operation ID rather than assuming it did not. Test these paths with a journal that can fail each write.
 
 ## Resource-owning tasks
 

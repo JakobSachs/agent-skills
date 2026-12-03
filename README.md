@@ -8,6 +8,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 |---|---|
 | `communicating` | plain-language answers, explanations, and updates in chat |
 | `grill-me` | working through product or technical requirements with the user |
+| `improve-codebase-architecture` | finding and ranking refactoring candidates where coupling makes code hard to change or test |
 | `investigating` | diagnosing unexpected behavior with an unknown cause |
 | `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
 | `python-house-style` | writing or reviewing Python |
@@ -15,8 +16,9 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | `rust-house-style` | writing or reviewing Rust |
 | `technical-diagrams` | showing how a system fits together or how a process changes over time |
 | `writing-comments` | adding, revising, or reviewing code comments and docstrings |
-| `writing-docs` | writing documentation, project guidance, commit messages, or PR descriptions |
+| `writing-docs` | writing documentation, project guidance, or commit messages |
 | `writing-good-tests` | designing or reviewing assertions, fixtures, regressions, and properties |
+| `writing-mrs` | drafting merge request or pull request titles and descriptions, with a diagram or screenshots |
 | `writing-naturally` | drafting or revising text to read or share outside the chat |
 | `writing-skills` | creating, revising, or shortening a skill |
 

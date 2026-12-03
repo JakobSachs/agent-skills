@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="190" viewBox="0 0 720 190">
+  <!-- Template: before/after bars in %. Bar width = value * 4 px (100% = 400 px). One row = 50 px. Values are placeholders: replace metric, values, baseline and method. -->
+  <style>
+    text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .h { font-size: 13px; font-weight: 600; }
+    .l { font-size: 11px; fill: #57606a; }
+    .b { font-size: 11px; }
+    .before { fill: #d0d7de; }
+    .after { fill: #0969da; }
+  </style>
+  <rect width="720" height="190" fill="#ffffff"/>
+  <text class="h" x="20" y="26">SAMPLE: metric, % of base branch</text>
+  <rect class="before" x="560" y="16" width="12" height="10"/><text class="l" x="576" y="25">base</text>
+  <rect class="after" x="620" y="16" width="12" height="10"/><text class="l" x="636" y="25">this MR</text>
+
+  <text class="b" x="20" y="64">input size A</text>
+  <rect class="before" x="160" y="52" width="400" height="12"/><text class="l" x="566" y="62">100%</text>
+  <rect class="after" x="160" y="66" width="12" height="12"/><text class="l" x="178" y="76">3%</text>
+
+  <text class="b" x="20" y="114">input size B</text>
+  <rect class="before" x="160" y="102" width="400" height="12"/><text class="l" x="566" y="112">100%</text>
+  <rect class="after" x="160" y="116" width="2.4" height="12"/><text class="l" x="168" y="126">0.6%</text>
+
+  <text class="l" x="20" y="170">SAMPLE DATA. Replace with the measured values and how they were measured.</text>
+</svg>

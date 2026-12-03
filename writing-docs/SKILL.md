@@ -1,6 +1,6 @@
 ---
 name: writing-docs
-description: "Write or revise developer and customer documentation, agent context files, commit messages, or MR/PR text; also use when a behavior change makes docs stale. Code comments: writing-comments."
+description: "Write or revise developer and customer documentation, agent context files, or commit messages; also use when a behavior change makes docs stale. Code comments: writing-comments. MR/PR text: writing-mrs."
 ---
 
 # Writing docs
@@ -13,4 +13,4 @@ For a prose pass on a substantial reader-facing draft, use [writing-naturally](.
 
 - [Docs](references/docs.md): structure and accuracy checks for guides, runbooks, and standards.
 - [Agent context](references/agent-context.md): what belongs in always-loaded project instructions.
-- [Commits and MRs](references/commits-and-mrs.md): commit conventions and reviewer-oriented MR structure.
+- [Commits](references/commits.md): commit message conventions.

@@ -11,6 +11,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | `improve-codebase-architecture` | finding and ranking refactoring candidates where coupling makes code hard to change or test |
 | `investigating` | diagnosing unexpected behavior with an unknown cause |
 | `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
+| `proptest-praxis` | property-testing campaigns that find correctness bugs with reference models and operation sequences |
 | `python-house-style` | writing or reviewing Python |
 | `reviewing-changes` | reviewing a diff, design, or public-facing change |
 | `rust-house-style` | writing or reviewing Rust |
@@ -43,3 +44,7 @@ for d in */; do [ ! -f "$d/SKILL.md" ] || ln -s "$PWD/${d%/}" ~/.agents/skills/;
 If one of the two directories is a symlink to the other, run only one loop.
 
 Keep project-specific instructions in your project's `AGENTS.md`, `CLAUDE.md`, or docs. See [writing-skills](writing-skills/SKILL.md) when adding or changing a skill.
+
+## Credits
+
+`proptest-praxis` is adapted from [Inanna Malick's skill of the same name](https://github.com/inanna-malick/agent-skills/tree/main/skills/proptest-praxis), MIT licence. Its licence is in `proptest-praxis/LICENSE`.

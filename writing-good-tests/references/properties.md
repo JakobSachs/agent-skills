@@ -4,4 +4,4 @@ Use a property when many inputs should obey the same rule. Prefer a strong, inde
 
 Constrain generators instead of filtering heavily; bound sizes, use production-shaped values, and include explicit examples for known edge cases. Keep strategies reusable by domain. A property that rarely reaches its assertion is vacuous.
 
-Use a focused test when no useful general property fits, such as a legacy example, structural synchronization, UI layout, or one integration route. State the reason in the test name or nearby explanation. Keep local runs fast; don't raise deadlines to hide slow behavior.
+Use a focused test when no useful general property fits, such as a legacy example, structural synchronization, UI layout, or one integration route. State the reason in the test name or nearby explanation. Keep local runs fast; don't raise deadlines to hide slow behavior. For a campaign that hunts bugs with models and operation sequences across a codebase, see [proptest-praxis](../../proptest-praxis/SKILL.md).

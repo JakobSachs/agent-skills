@@ -1,16 +1,16 @@
 ---
 name: designing-for-interrupted-attention
-description: "Design or review interfaces where people get interrupted, lose their place, or need to resume unfinished work. Use for ADHD-friendly UX and for keeping context stable during updates, not for visual styling alone."
+description: "Design or review interfaces where people get interrupted, lose their place, or need to resume unfinished work. Use for ADHD-friendly UX, not visual styling alone."
 ---
 
 # Designing for interrupted attention
 
-- **Make returning cheap.** Keep drafts when someone steps away. When they return, restore their query, filters, selection by item identity, scroll position, and focus. If the list reorders during use or while they're away, keep the item they were using in place rather than keeping the old scroll offset. If it disappears, say so and keep the surrounding context. Surface updates when they help; interrupt only when action is needed now.
-- **Give each view one clear job.** Put the primary action for that job within direct reach. Show enough information to recognize an item without opening it. A menu opened from a row needn't repeat its title or summary if the origin is obvious; name the target when the menu is detached or the scope is ambiguous. Use a card or a label when it clarifies grouping or meaning, not just to restate what's nearby.
-- **Reveal without moving the target.** Showing an action shouldn't commit it or move the item someone is reading. For example, reveal row actions in place instead of expanding a row downward after a sideways swipe. Offer a visible tap or click control that does the same thing. Expansion is useful when seeing more detail is the point.
-- **Keep status and intent distinct.** Sender identity, unread status, and selection are different cues. Don't use unread as a proxy for unfinished. If you surface follow-ups, show why they're there and allow deferral without losing them. Save persistent checkboxes for intentional batch work; in that mode show how many items are selected and whether the action covers this page or all results. Use counts when they answer a current question, not as a standing demand to clear a queue.
-- **Use time to help people find their place.** Try labels such as “Yesterday” or “Last week” when people remember roughly when something happened. Keep the exact date or time available when precision matters.
+- **Restore the task.** Keep the draft, query, filters, focus, and place in the list. Anchor to the item, not its index: if new items arrive, the same one should still be under the pointer. If it disappears, explain and preserve the surrounding context.
+- **Keep the next action clear.** Put the view’s primary action within reach. An anchored menu needs actions, not a second copy of the row title. Name the target if it’s ambiguous.
+- **Reveal without committing.** A sideways swipe can expose actions without moving neighboring rows. Offer a visible tap equivalent. Expand inline when seeing more detail is the point.
+- **Separate status from intent.** Unread doesn’t mean unfinished. Show checkboxes and selection scope when someone is choosing a batch. Surface follow-ups with a reason; interrupt only when action is needed now.
+- **Offer time landmarks.** “Yesterday” can help someone find an item they half remember. Keep the exact date available.
 
-Try two checks: Leave a filtered result mid-draft, let an update arrive, then return and verify your place and draft are intact. Reveal a row's actions by swipe and by tap; the neighboring row should stay put and neither reveal should commit an action.
+Test a detour: start a draft from a filtered list, let a new item arrive, then go back. Can you resume without reconstructing what you were doing?
 
-These are design heuristics, not prescriptions for people with ADHD. See [Evidence and limits](references/evidence.md) for research, web accessibility requirements, and choices to test in the product.
+Use these as design heuristics. Consult [evidence and limits](references/evidence.md) only to substantiate a claim or check an accessibility requirement.

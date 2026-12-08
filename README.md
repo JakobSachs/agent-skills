@@ -7,6 +7,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | Skill | Use it for |
 |---|---|
 | `communicating` | plain-language answers, explanations, and updates in chat |
+| `designing-for-interrupted-attention` | ADHD-friendly UX and flows where people need to preserve their place and resume after interruptions |
 | `grill-me` | working through product or technical requirements with the user |
 | `improve-codebase-architecture` | finding and ranking refactoring candidates where coupling makes code hard to change or test |
 | `investigating` | diagnosing unexpected behavior with an unknown cause |

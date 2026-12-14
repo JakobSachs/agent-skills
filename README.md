@@ -6,6 +6,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 
 | Skill | Use it for |
 |---|---|
+| `auditing-security` | high-confidence security audits of a diff, repository, or area |
 | `communicating` | plain-language answers, explanations, and updates in chat |
 | `designing-for-interrupted-attention` | ADHD-friendly UX and flows where people need to preserve their place and resume after interruptions |
 | `grill-me` | working through product or technical requirements with the user |
@@ -50,3 +51,5 @@ Keep project-specific instructions in your project's `AGENTS.md`, `CLAUDE.md`, o
 ## Credits
 
 `proptest-praxis` is adapted from [Inanna Malick's skill of the same name](https://github.com/inanna-malick/agent-skills/tree/main/skills/proptest-praxis), MIT licence. Its licence is in `proptest-praxis/LICENSE`.
+
+`auditing-security` builds on the `security-review` command from Anthropic's [claude-code-security-review](https://github.com/anthropics/claude-code-security-review), MIT licence. The original is copied verbatim in `auditing-security/references/`, and its licence is in `auditing-security/LICENSE`.

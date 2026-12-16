@@ -15,7 +15,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
 | `proptest-praxis` | property-testing campaigns that find correctness bugs with reference models and operation sequences |
 | `python-house-style` | writing or reviewing Python |
-| `reviewing-changes` | reviewing a diff, design, or public-facing change |
+| `reviewing-changes` | reviewing a diff or design for correctness, duplicated responsibilities and unnecessary code, or checking a public-facing change |
 | `rust-house-style` | writing or reviewing Rust |
 | `technical-diagrams` | showing how a system fits together or how a process changes over time |
 | `ui-council` | independent multi-model visual review of a UI, with scored quality gates and verified scoped fixes |

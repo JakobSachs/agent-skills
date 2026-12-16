@@ -21,7 +21,7 @@ Respect narrower requests. Review a local fix yourself. For public text, check c
 
 For substantial changes, **spawn three independent subagents in parallel**, one per prompt. For an MR or PR, review the complete change before merge, not each commit. Give each the same goal, scope, base and head revisions or proposal, constraints and access limits. Explicitly assign one reviewer role and link its prompt. Keep their findings independent.
 
-Collect all three reports. Replace a missing reviewer if possible. If delegation is unavailable or prohibited, cover the prompts yourself and label the review solo. Report any gaps and withhold the independent pre-merge verdict until all three reviews are complete.
+Collect all three reports. Replace a missing reviewer if possible. If you can't run the panel, report the gap and withhold the pre-merge verdict. Don't combine the three roles into a solo review.
 
 ## Reporting
 

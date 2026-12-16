@@ -18,6 +18,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | `reviewing-changes` | reviewing a diff or design for correctness, duplicated responsibilities and unnecessary code, or checking a public-facing change |
 | `rust-house-style` | writing or reviewing Rust |
 | `technical-diagrams` | showing how a system fits together or how a process changes over time |
+| `testing-deletions` | checking whether a specific edit or code path matters by trying the change without it in an isolated copy |
 | `ui-council` | independent multi-model visual review of a UI, with scored quality gates and verified scoped fixes |
 | `writing-comments` | adding, revising, or reviewing code comments and docstrings |
 | `writing-docs` | writing documentation, project guidance, or commit messages |

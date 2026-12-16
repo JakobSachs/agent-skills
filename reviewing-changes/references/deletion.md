@@ -12,4 +12,6 @@ Review tests with the same question. Which distinct failure does each catch? If 
 
 For example, a fake store may duplicate the production state machine. Can the real store run against temporary data with fault injection only at the point of failure? Keep the fake if it enables a necessary check the real store cannot support.
 
-Give one concrete smaller alternative and the check that would prove it still works. Account for what it adds back. Fewer lines alone don't justify a change. If nothing can safely go, explain which constraint ruled out the best candidate.
+If inspection leaves a consequential question open, propose a focused [removal experiment](../../testing-deletions/SKILL.md) to the coordinator. This is optional and doesn't expand review permissions.
+
+Give one concrete smaller alternative and the check that would distinguish it from a broken simplification. Account for what it adds back. Fewer lines alone don't justify a change. If nothing can safely go, explain which constraint ruled out the best candidate.

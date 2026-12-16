@@ -16,16 +16,14 @@ Name the exact change, the behavior it might protect and an example that should 
 
 ## Run a paired experiment
 
-Only experiment when authorized to make temporary edits and run checks. A read-only reviewer should hand the coordinator the candidate and proposed check. Never modify the reviewed checkout. Use an isolated disposable copy of the exact reviewed state, including relevant uncommitted changes. If you can't reproduce or isolate it, stop and say why.
+Without permission for temporary edits and checks, propose the comparison and stop. Record the base revision and the diff under review, including uncommitted changes. Reproduce that state in a disposable copy. Leave the reviewed checkout untouched. If you can't isolate the code or its effects, stop and say why.
 
-1. Run the focused check on the unchanged version. Confirm the intended case ran and passed. If you need a new probe, use it unchanged on both versions.
-2. Make only the proposed removal. Inspect the resulting diff. Run the same check with the same inputs and fresh equivalent state. Verify the build used the modified source. Don't share mutable build outputs between versions.
+1. Run the focused check on the unchanged version. Confirm the intended case actually ran with the expected inputs and passed. A green exit with zero cases or an empty fixture doesn't count. If the baseline is missing, failing or unstable, report it and stop before editing.
+2. Make only the proposed removal. Inspect the diff. Repeat the check with the same inputs, fresh equivalent state and separate build outputs. Verify each run exercised the intended source. If either loaded the wrong version, discard the comparison, fix isolation and rerun both.
 3. If the result changes, restore the baseline in the disposable copy and confirm the difference is reproducible. For races, control the event order. For performance claims, compare repeated measurements under similar load.
 
 A relevant failure shows what the edit protects. A build failure may show only that two edits are coupled. A passing check means it didn't distinguish the versions. Before recommending deletion, explain why the check would have caught the suspected regression. If doubtful, try a deliberately broken variant as a positive control.
 
 For example, removing either of two input checks may leave all tests green because the other still rejects invalid input. Removing both may let it through. Test each candidate from the same baseline, then test the combined removal separately. Check whether any caller bypasses the remaining check.
 
-Report the candidate, versions, check, observed difference and remaining uncertainty. Recommend keeping, removing or investigating further. Clean up only the temporary resources you created. Applying a deletion to the actual change requires separate authorization.
-
-This borrows the one-edit-at-a-time comparison from [Delta Residue Attribution](https://arxiv.org/abs/2611.34875). It skips trajectory replay and attribution to individual agent steps.
+Report the candidate, versions, check, observed difference and remaining uncertainty. Recommend keeping, removing or investigating further. On every exit, clean up only the temporary resources you created.

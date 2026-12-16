@@ -51,6 +51,8 @@ Keep project-specific instructions in your project's `AGENTS.md`, `CLAUDE.md`, o
 
 ## Credits
 
+`testing-deletions` borrows the one-edit-at-a-time comparison from [Delta Residue Attribution](https://arxiv.org/abs/2611.34875), without replaying the agent's editing history.
+
 `proptest-praxis` is adapted from [Inanna Malick's skill of the same name](https://github.com/inanna-malick/agent-skills/tree/main/skills/proptest-praxis), MIT licence. Its licence is in `proptest-praxis/LICENSE`.
 
 `auditing-security` builds on the `security-review` command from Anthropic's [claude-code-security-review](https://github.com/anthropics/claude-code-security-review), MIT licence. The original is copied verbatim in `auditing-security/references/`, and its licence is in `auditing-security/LICENSE`.

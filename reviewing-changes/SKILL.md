@@ -1,34 +1,32 @@
 ---
 name: reviewing-changes
-description: "Review a diff, MR, PR, proposed design, or public-facing change. Run three independent reviews before merging a substantial change. For a codebase-wide refactoring survey, use improve-codebase-architecture."
+description: "Review a diff, MR, PR, proposed design, contract change or public-facing text. Use three independent reviewers for substantial pre-merge changes. For independent visual critique use ui-council; for a codebase-wide survey use improve-codebase-architecture."
 ---
 
 # Reviewing changes
 
-What must work after this change? What could we avoid building? Establish the goal and constraints from the request and existing contracts before reading the author's rationale. Treat a design as a proposal, not a requirement.
+Establish what the change must accomplish from the request and existing contracts. Treat the author's design as a proposal. Follow relevant callers, tests and alternative implementations beyond the diff within the authorized scope. Review only: don't edit or post without permission.
 
-Review only. Don't edit, post, or expand the assignment without permission. Follow relevant callers, tests and alternative implementations outside the diff within the authorized scope. Say what you couldn't inspect if that limits the conclusion.
-
-## Choose the review
-
-If you're assigned one prompt, follow it yourself and return your findings to the coordinator. Don't spawn another panel.
-
-For a local fix, check the behavior at risk yourself. For a public text change, verify claims and what readers are told to do. Respect narrower review requests.
-
-For a substantial change, **spawn three independent subagents in parallel**, one per prompt. For an MR or PR, do this on the complete change before merge, not after every commit. Judge scope by consequences: a small diff that changes a shared contract, data migration or permission check can qualify.
+## Reviewer prompts
 
 - [Correctness](references/correctness.md): What would break, and would the tests notice?
-- [Architecture](references/architecture.md): Who already owns this decision? What do callers have to know?
-- [Deletion](references/deletion.md): What's the smallest change that would still meet the goal?
+- [Architecture](references/architecture.md): Who owns each decision, and what must callers know?
+- [Deletion](references/deletion.md): What could we avoid building or keeping?
 
-Give each reviewer the same goal, base and head revisions or design proposal, scope, constraints and access limits. Include this skill and only their assigned prompt. Don't share the other reviewers' findings.
+**Assigned reviewer:** Use only your assigned prompt. Return findings and limits to the coordinator. Don't delegate or issue a merge verdict. Stop here.
 
-Collect all three reports before giving a pre-merge verdict. If delegation is unavailable or prohibited, cover the prompts yourself and disclose that the review wasn't independent. If a reviewer couldn't finish, identify the missing coverage.
+## Coordinator only
 
-## Decide what to report
+Respect narrower requests. Review a local fix yourself. For public text, check claims and what readers are told to do. Judge code and design changes by consequences: even a one-line permission change can be substantial.
 
-Verify findings against the artifact. Combine findings with the same cause. When reviewers disagree, check the specific behavior or contract that would settle it. Don't count votes.
+For substantial changes, **spawn three independent subagents in parallel**, one per prompt. For an MR or PR, review the complete change before merge, not each commit. Give each the same goal, scope, base and head revisions or proposal, constraints and access limits. Explicitly assign one reviewer role and link its prompt. Keep their findings independent.
 
-Lead with the most consequential finding. Give a location, a concrete failure or maintenance cost, and the smallest correction you can defend. Separate defects from simplifications and unresolved questions. Attribute existing problems to the change only if it introduces or worsens them.
+Collect all three reports. Replace a missing reviewer if possible. If delegation is unavailable or prohibited, cover the prompts yourself and label the review solo. Report any gaps and withhold the independent pre-merge verdict until all three reviews are complete.
 
-If nothing material survives, say so and name what you checked. Recheck fixes where they could change the verdict. Stop when another pass is unlikely to change the decision.
+## Reporting
+
+Verify findings against the artifact. Combine findings with the same cause. Resolve disagreements by checking the disputed behavior or contract, not by voting.
+
+Lead with the most consequential finding. Give its location, concrete failure or maintenance cost, and the smallest correction you can defend. Separate defects from simplifications and open questions. Identify pre-existing problems as such.
+
+If nothing material survives, say so and name what you checked. Recheck fixes where they could change the verdict.

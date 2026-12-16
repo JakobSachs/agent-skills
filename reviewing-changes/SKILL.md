@@ -1,6 +1,6 @@
 ---
 name: reviewing-changes
-description: "Review a diff, PR, proposed design, or public-facing change. Check correctness, look for duplicate responsibilities, and challenge unnecessary code and tests. For a codebase-wide refactoring survey, use improve-codebase-architecture."
+description: "Review a diff, MR, PR, proposed design, or public-facing change. Run three independent reviews before merging a substantial change. For a codebase-wide refactoring survey, use improve-codebase-architecture."
 ---
 
 # Reviewing changes
@@ -11,13 +11,19 @@ Review only. Don't edit, post, or expand the assignment without permission. Foll
 
 ## Choose the review
 
-For a local fix, check the behavior at risk. For a public text change, verify claims and what readers are told to do. For a substantial code or design change, use all three prompts unless the user narrowed the review:
+If you're assigned one prompt, follow it yourself and return your findings to the coordinator. Don't spawn another panel.
+
+For a local fix, check the behavior at risk yourself. For a public text change, verify claims and what readers are told to do. Respect narrower review requests.
+
+For a substantial change, **spawn three independent subagents in parallel**, one per prompt. For an MR or PR, do this on the complete change before merge, not after every commit. Judge scope by consequences: a small diff that changes a shared contract, data migration or permission check can qualify.
 
 - [Correctness](references/correctness.md): What would break, and would the tests notice?
 - [Architecture](references/architecture.md): Who already owns this decision? What do callers have to know?
 - [Deletion](references/deletion.md): What's the smallest change that would still meet the goal?
 
-Use the prompts yourself or, when independent review is useful and allowed, assign them separately. Give each reviewer this skill, one prompt, the same goal, scope, revision or proposal, constraints and access limits. Don't pass along another reviewer's verdict. A reviewer assigned one prompt sticks to it and doesn't delegate further.
+Give each reviewer the same goal, base and head revisions or design proposal, scope, constraints and access limits. Include this skill and only their assigned prompt. Don't share the other reviewers' findings.
+
+Collect all three reports before giving a pre-merge verdict. If delegation is unavailable or prohibited, cover the prompts yourself and disclose that the review wasn't independent. If a reviewer couldn't finish, identify the missing coverage.
 
 ## Decide what to report
 

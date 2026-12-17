@@ -8,6 +8,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 |---|---|
 | `auditing-security` | high-confidence security audits of a diff, repository, or area |
 | `communicating` | plain-language answers, explanations, and updates in chat |
+| `delegating-work` | briefing a coding subagent and independently checking whether its result meets the user's goal |
 | `designing-for-interrupted-attention` | ADHD-friendly UX and flows where people need to preserve their place and resume after interruptions |
 | `grill-me` | working through product or technical requirements with the user |
 | `improve-codebase-architecture` | finding and ranking refactoring candidates where coupling makes code hard to change or test |

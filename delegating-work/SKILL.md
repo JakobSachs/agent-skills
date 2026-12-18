@@ -11,7 +11,7 @@ Keep the decision to accept the work. Before handing it off, ask **what's the ea
 
 Give the worker the relevant context, starting revision or inputs, workspace, permissions, exclusions, and a way to observe success. Don't assume it has the conversation or your tools. Check that it can reach the inputs and return the evidence without exceeding its authority.
 
-Keep one decision and its callers together. Split parallel edits where ownership is independent. If two workers need to invent the same contract, settle it first or give both sides to one worker.
+Keep one decision and its callers together. Split parallel edits where ownership is independent. If two workers need to invent the same contract, settle it first or give both sides to one worker. For interface changes, use [codebase-design](../codebase-design/SKILL.md) when briefing the worker and checking the result.
 
 For a replacement, name what should disappear **and what must survive**. Give the worker room to choose how. Ask what the worker checked, against which revision or artifact, and what remains uncertain. If no change is warranted, ask for evidence showing why. For an investigation, ask for a reproducible observation that distinguishes the competing explanations.
 

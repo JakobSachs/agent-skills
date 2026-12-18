@@ -5,7 +5,11 @@ description: "Review a diff, MR, PR, proposed design, contract change or public-
 
 # Reviewing changes
 
-Establish what the change must accomplish from the request and existing contracts. Treat the author's design as a proposal. Follow relevant callers, tests and alternative implementations beyond the diff within the authorized scope. Review only: don't edit or post without permission.
+Establish what the change must accomplish from the original request, agreed architectural decisions and existing contracts. Respect later decisions the user approved. Treat the author's design as a proposal.
+
+If there's a plan, could someone implement it exactly and still miss the goal? Show the unmet requirement and the consequence. Distinguish an agreed deferral from a dropped requirement and a completed phase from a completed goal. If the original request is unavailable, say what you couldn't verify.
+
+Follow relevant callers, tests and alternative implementations beyond the diff within the authorized scope. Review only: don't edit or post without permission.
 
 ## Reviewer prompts
 
@@ -19,7 +23,7 @@ Establish what the change must accomplish from the request and existing contract
 
 Respect narrower requests. Review a local fix yourself. For public text, check claims and what readers are told to do. Judge code and design changes by consequences: even a one-line permission change can be substantial.
 
-For substantial changes, **spawn three independent subagents in parallel**, one per prompt. For an MR or PR, review the complete change before merge, not each commit. Give each the same goal, scope, base and head revisions or proposal, constraints and access limits. Explicitly assign one reviewer role and link its prompt. Keep their findings independent.
+For substantial changes, **spawn three independent subagents in parallel**, one per prompt. For an MR or PR, review the complete change before merge, not each commit. Give each reviewer the original request and relevant decisions with excerpts or references they can access. If there's a plan, include it and ask each reviewer to check the plan itself against that intent. Include the same scope, base and head revisions or proposal, constraints and access limits. Explicitly assign one reviewer role and link its prompt. Keep their findings independent.
 
 Collect all three reports. Replace a missing reviewer if possible. If you can't run the panel, report the gap and withhold the pre-merge verdict. Don't combine the three roles into a solo review.
 

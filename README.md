@@ -7,6 +7,7 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | Skill | Use it for |
 |---|---|
 | `auditing-security` | high-confidence security audits of a diff, repository, or area |
+| `codebase-design` | designing module interfaces from real caller examples and checking the resulting call sites |
 | `communicating` | plain-language answers, explanations, and updates in chat |
 | `delegating-work` | briefing a coding subagent and independently checking whether its result meets the user's goal |
 | `designing-for-interrupted-attention` | ADHD-friendly UX and flows where people need to preserve their place and resume after interruptions |

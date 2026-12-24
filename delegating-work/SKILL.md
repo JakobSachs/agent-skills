@@ -5,9 +5,11 @@ description: "Brief a coding subagent and decide whether to accept its work. Use
 
 # Delegating work
 
-Keep the decision to accept the work. Before handing it off, ask **what's the easiest way to pass my checks while missing the user's goal?** Pick evidence that would expose that shortcut. If briefing and checking a small task cost more than doing it, do it yourself.
+Keep the decision to accept the work. Before handing it off, ask **what's the easiest way to pass my checks while missing the user's goal?** Put that shortcut and the check that rules it out in the brief. If the requirement is about where a responsibility lives, inspect the code as well as running a behavior test. If briefing and checking a small task cost more than doing it, do it yourself.
 
 ## Give one worker an outcome
+
+Use [planning-changes](../planning-changes/SKILL.md) before handing off a shared boundary change or a sequence of dependent tasks. Give the worker its task from the plan rather than asking it to infer the design from neighboring code.
 
 Give the worker the relevant context, starting revision or inputs, workspace, permissions, exclusions, and a way to observe success. Don't assume it has the conversation or your tools. Check that it can reach the inputs and return the evidence without exceeding its authority.
 
@@ -29,6 +31,6 @@ Choose the smallest check that would expose the likely shortcut. For a wording c
 
 For consequential changes, keep a baseline outside the worker's edits. If the solution could pass by fitting the examples, choose a fresh case within the agreed scope after seeing the candidate. A reviewer is most useful when they can disprove the result in a different way. Follow [reviewing-changes](../reviewing-changes/SKILL.md) for substantial pre-merge reviews.
 
-**Example:** A worker replaces a shared event queue with independent readers. Each reader passes its own test. Subscribe both to the same stream, pause one and let the other drain it. Compare each reader's events with what the producer sent. If the worker copied the entire stream per reader, check the retention bound too.
+**Example:** One successful search doesn't prove an HTTP adapter is shared. Run two real clients against test peers through the same host. Change the granted destinations without changing host code, and verify that ungranted destinations stay denied. Inspect that the clients still own vendor-specific requests: hardcoding two vendors could pass both happy paths.
 
 If the result falls short, return the counterexample and the guarantee it violates. Recheck the correction where it failed, including after integration if that changes the path. Don't repeat an operation with uncertain side effects until you've established what already happened.

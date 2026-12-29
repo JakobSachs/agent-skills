@@ -63,7 +63,7 @@ The install paths and Pi commands were checked against each host's documentation
 
 - [checking-architecture](checking-architecture/SKILL.md) — Check a design, plan or implementation against accepted architecture decisions or explicit design constraints.
 - [planning-changes](planning-changes/SKILL.md) — Design a change across components, prepare an implementation plan or plan a phased rollout and rollback.
-- [delegating-work](delegating-work/SKILL.md) — Brief another agent or verify its result.
+- [delegating-work](delegating-work/SKILL.md) — Brief another agent, fan one task out across many files, tests or directories, or verify a worker's result.
 - [reviewing-changes](reviewing-changes/SKILL.md) — Review a design, plan, diff, PR or MR for missed requirements, reachable defects, misplaced responsibilities and unnecessary work.
 - [improving-codebase-architecture](improving-codebase-architecture/SKILL.md) — Find and rank refactoring opportunities where coupling makes changes difficult.
 - [deslop-please](deslop-please/SKILL.md) — Run or interpret deslop-please architectural diagnostics.
@@ -94,7 +94,7 @@ The install paths and Pi commands were checked against each host's documentation
 
 ## Credits
 
-This collection rewrites an earlier agent-skills collection. It draws on Polytoken 0.11.0, a general-purpose LLM harness, for the `investigating-a-codebase` name, the replace-or-patch and test-infrastructure checks in planning and the version-aware approach to external research.
+This collection rewrites an earlier agent-skills collection. It draws on Polytoken 0.11.0, a general-purpose LLM harness, for the `investigating-a-codebase` name, the replace-or-patch and test-infrastructure checks in planning, the version-aware approach to external research and the fan-out procedure in `delegating-work`.
 
 The phased plan format in `planning-changes` follows [Ed's implementation planning skill](https://github.com/ed3dai/ed3d-plugins/blob/0c90f4b5f0395a9281b0c78b7d463d1306d8eee9/plugins/ed3d-plan-and-execute/skills/writing-implementation-plans/SKILL.md).
 

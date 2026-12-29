@@ -1,6 +1,6 @@
 ---
 name: delegating-work
-description: "Brief another agent or verify its result. Separate independent work, anticipate shortcuts and check consequential claims against the actual artifact."
+description: "Brief another agent, fan one task out across many files, tests or directories, or verify a worker's result. Separate independent work, anticipate shortcuts and check consequential claims against the actual artifact."
 ---
 
 # Delegating work
@@ -13,7 +13,13 @@ Do the work yourself when it's within your assignment and delegating is unavaila
 
 Delegate when permitted and a separate perspective, specialized capability or parallel work would help. As coordinator, bring reserved choices to the user or to whoever assigned your work, settle shared contracts within the authority given and check each worker's result yourself.
 
-Give one worker a decision and its callers. If two workers would need to invent the same interface, settle it first or keep that change together. For concurrent edits use isolated workspaces or disjoint files, including generated outputs. Sequence overlapping writes. For a broad read-only sweep, divide by independently checkable units and ask which units were actually inspected. Reconcile omissions and disagreements before claiming coverage.
+Give one worker a decision and its callers. If two workers would need to invent the same interface, settle it first or keep that change together. For concurrent edits use isolated workspaces or disjoint files, including generated outputs. Sequence overlapping writes.
+
+## Fan out one task
+
+Fan out when the same instructions apply to many units, such as every test, file or directory, and no unit depends on another's result. Give one shared brief to several workers, each with its own slice. Use separate briefs when the tasks differ, and phases when later work depends on earlier results. Keep to one worker when one can examine the whole set carefully.
+
+List the units yourself before dispatching, with a stable number, locator and size for each. Balance the slices by size rather than count. For detail work, overlap the slices so each unit gets two readers, because findings often sit between neighbors. Ask each worker to report on every unit in its slice and to say when its slice was too large to examine properly. Merge the reports by unit, look yourself where readers disagree and confirm that the covered units add up to the whole set before claiming coverage. For allocation, briefs, merging and second rounds, follow the [fan-out procedure](references/fanout.md).
 
 ## Give the worker a bounded outcome
 

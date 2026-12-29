@@ -31,6 +31,7 @@ Put it where every worker can read it, or include each worker's entry in its bri
 
 - take only its own entry, reading shared setup as needed but reporting only on its own units
 - report on every unit in its entry, starting with the unit numbers it covered
+- write its findings to its own file at a path you name, if it can write files, and return that path with the findings
 - say when its slice is too large to examine properly, and report what it did cover
 
 A fan-out usually only reads. If workers must edit, give each an isolated copy and disjoint files. Use one kind of worker for the whole batch: a lighter model for a mechanical check, a stronger one for judgment. If the host can dispatch a batch from one prompt with a per-worker number, combine that with the shared document. Otherwise send each worker the shared brief and its own entry.
@@ -39,7 +40,7 @@ A fan-out usually only reads. If workers must edit, give each an isolated copy a
 
 Overlapping slices report some units more than once. Keep one copy of each finding, keyed by its unit. When two readers disagree about a unit, look at it yourself instead of dropping one report. Then add up the unit numbers the workers report as covered. They must make up the whole set, and anything missing gets a follow-up. Check consequential findings against the artifact, as for any [worker result](../SKILL.md#accept-the-result).
 
-With more than about six workers, consider giving the merge to one more worker. Its reply must carry the deduplicated findings themselves, not only a summary of them.
+With more than about six workers, consider giving the merge to one more worker that reads the findings files. Its result must carry the deduplicated findings themselves, not only a summary of them.
 
 ## Run a second round where needed
 

@@ -2,7 +2,7 @@
 
 Write a record when a person or agent will have to reconstruct a decision, unfinished work or evidence. Prefer the session record or an existing plan. Post to an issue tracker or other shared system only when the user asks. If project writes are in scope and a plan spans sessions, a short `progress.md` beside the plan works. Otherwise return the record in the conversation. A local fix rarely needs a separate file.
 
-Record the smallest amount that changes what the next person does. Link the authoritative design and plan. Include any uncommitted changes the next person needs to see, including untracked files, which `git diff` leaves out. A commit alone cannot identify a dirty checkout.
+Record the smallest amount that changes what the next person does. Link the authoritative design and plan, and any brief or report files the next step depends on. Include any uncommitted changes the next person needs to see, including untracked files, which `git diff` leaves out. A commit alone cannot identify a dirty checkout.
 
 > **Example handoff**
 >

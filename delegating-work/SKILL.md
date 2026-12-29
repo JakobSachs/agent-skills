@@ -27,6 +27,8 @@ Supply the original goal, starting revision, workspace, applicable decisions, au
 
 > Implement the CSV adapter, starting from `csv-import` at `a13ef20` in your own worktree. You may edit the adapter and its tests, not the service. ADR-17 gives the import service ownership of atomicity. Show which production call passes a whole batch. Seed an unrelated record, fail write 8 and verify that a fresh connection sees exactly the original data. Leave JSON untouched. Return the diff, checks and any conflict with the service contract.
 
+Write a brief to a file when it's long, shared by several workers or likely to be reused, in a location you're authorized to write to. Don't edit it after dispatch. Write a new version instead, so you know exactly what each worker was told and can give a replacement the same brief. Ask for a long report the same way: name a path, and have the worker write the full report there and return the path with its status and main findings. A worker that can't write files returns the full report in its reply. Read the whole report before relying on its details, and keep secrets out of both files.
+
 Tell the worker to work through routine setbacks. If a requirement conflicts with a test, ask for the smallest example showing both expectations. A demonstrated contradiction is a useful result, not a completed fix.
 
 Keep inputs under review fixed. Continue unrelated work. If a discovery changes another assignment, update it before the worker relies on a stale assumption. Resume a worker for continuity or use a fresh reviewer for an independent challenge.

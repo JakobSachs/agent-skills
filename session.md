@@ -4,7 +4,7 @@ Use the current request, earlier decisions and applicable project instructions t
 
 An action is authorized when the user asked for it or project instructions allow it, and the host lets you take it. A tool being available isn't authorization, especially for posting, uploading, publishing, merging, deploying or contacting people.
 
-Use the skill that answers the question in front of you. For any code change, start with `workflow`, which decides whether the change is local. A specialist assigned one part should return its evidence to whoever assigned it. Open linked references as needed, relative to their containing file.
+Use the skill that answers the question in front of you. For any code change, start with `workflow`, which decides whether the change is local. A specialist assigned one part should return its evidence to whoever assigned it. When that result is long and the brief names a file for it, write the full result there and return the path with the status and main findings. Open linked references as needed, relative to their containing file.
 
 Find facts yourself instead of asking the user for them. Make reversible local choices yourself, and ask before an irreversible one, such as deleting work you didn't create. Bring unresolved decisions about behavior, scope or a lasting commitment to the user with a concrete example and a recommendation. If the user leaves a choice to you, tell them which consequential choices you made and why.
 

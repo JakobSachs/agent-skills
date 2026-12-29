@@ -13,12 +13,12 @@ Represent the API as an operation enum and replay the same history against the i
 
 ## Shrinking and reproduction
 
-Build related values with `prop_map`, `prop_flat_map`, or `flatmap` instead of filtering most cases away. When shrinking deletes an operation, later references to what it created must still resolve, not turn into silent no-ops. Keep generation deterministic, with no hidden randomness in the test body. Keep failure persistence on, and save the full reproduction (initial state, configuration, trace), not only the seed: a strategy change changes what a seed produces.
+Build related values with proptest's `prop_map` or `prop_flat_map`, Hypothesis's `map`, `flatmap` or `@composite`, or fast-check's `map` or `chain` instead of filtering most cases away. When shrinking deletes an operation, later references to what it created must still resolve. Keep generation deterministic. Preserve the initial state, configuration and trace because a strategy change can alter what a seed produces. Use only authorized storage for persistence, or return the reproduction inline.
 
 ## Is the harness able to fail?
 
-A defect is found only if the history reaches the faulty code, corrupts state, the corruption reaches an observable result, and an assertion checks it. Design for the whole chain. Reads are operations too: checking after every step can warm every cache and hide bugs that need a cold read, so include histories with late reads.
+To detect a latent state error, generate a history that reaches the faulty code, corrupts state and lets an assertion observe the effect. Reading after each step can warm the cache and conceal a bug that requires a cold read. Include histories with late reads.
 
 - **Measure behaviour.** Count successful mutations, overwrites, stale-handle attempts, cache hits after mutation, depth reached, and rejection rate. Look for mostly empty states and no-ops. Use code coverage to find missed branches. More cases won't help a generator that rarely builds the interaction.
-- **Calibrate with mutations.** Remove a cache invalidation, skip an index update, or mishandle an overwrite, and check the harness fails. If it doesn't, find the missing link (generator, activation, propagation, or oracle), fix the harness, and revert the mutation.
+- **Calibrate with mutations.** Only in an authorized disposable copy, skip an index update or remove a cache invalidation. If the harness misses it, inspect the generator, activation, propagation and oracle. Discard the mutation whether the test passes, fails or stops early. Check the original version before continuing.
 - **Keep the oracle independent.** Write the model from the contract, docs, and existing tests before reading the implementation. A shared helper or copied algorithm lets both sides agree on the same wrong answer.

@@ -1,14 +1,12 @@
 ---
 name: writing-comments
-description: "Use when adding or editing code comments or docstrings, or reviewing comments in changed code."
+description: "Add, edit or review source-code comments and docstrings. Explain contracts, failure behavior and constraints that a reader could easily miss in the code."
 ---
 
-# Writing comments
+# Writing code comments
 
-Add a comment only when it preserves understanding the code cannot express: intent, a non-obvious invariant, an assumption, a contract, or failure behavior. Explain why, not syntax. Keep it near the subject, use codebase terms, and state durable facts rather than history. Avoid duplicating a fact already explained at its implementation.
+Explain intent, an invariant, an assumption or failure behavior when the code alone leaves it unclear. Put the comment beside its subject and use the project's terms. See the [examples](references/examples.md).
 
-Match length to importance. Omit comments on obvious code; document central abstractions and costly failure cases where a concise explanation helps. Section comments are for real phases, not decoration.
+Give central abstractions and costly failure cases the explanation they need. Omit commentary that restates the syntax, repeats a nearby explanation or records temporary history.
 
 When changing code, check whether nearby comments still describe it accurately. Leave unrelated comments alone. Follow project and user rules on adding comments.
-
-Examples: [references/examples.md](references/examples.md).

@@ -2,7 +2,7 @@
 
 Use this format for a large change whose design is settled. It follows the phase, task, and acceptance coverage format in [Ed's implementation planning skill](https://github.com/ed3dai/ed3d-plugins/blob/0c90f4b5f0395a9281b0c78b7d463d1306d8eee9/plugins/ed3d-plan-and-execute/skills/writing-implementation-plans/SKILL.md).
 
-Use the project's plan directory, or `docs/implementation-plans/YYYY-MM-DD-feature/`. Write one `phase_##.md` per independently checkable outcome. A worker should be able to read a phase and its referenced design rather than reconstruct a conversation. Use the actual checked-out files and APIs, not illustrative code from the design. Split the plan if it is too large to review or execute as one unit.
+Use the project’s plan format when available. With authorized file output, one file per independently checkable phase can help. Otherwise use sections in the reply. Give each phase enough context for someone else to pick it up. Check actual files and APIs where accessible and label any proposed interfaces or assumptions.
 
 ```markdown
 # Feature: phase N, observable outcome
@@ -30,6 +30,6 @@ Depends on: required earlier outcomes and inputs
 Combined checks, affected caller trace and what the next phase can rely on.
 ```
 
-During [coordinated work](../../workflow/SKILL.md), keep review results, unresolved attempts and the [next action](../../workflow/references/handoff.md) alongside the phase files.
+For [coordinated work](../../workflow/SKILL.md), keep review results, unresolved attempts and the [next action](../../workflow/references/handoff.md) with the plan.
 
-Keep one `test-requirements.md` mapping each acceptance criterion to an owning phase/task, test path, and expected result, including failure cases. Use operational checks for setup work and explain any acceptance checks that require a human. Read the plan and coverage map together before handing off: every promised behavior needs a check that proves it, and no task should require a contract that a later task creates.
+Map each acceptance criterion to an owning phase or task, a check and an expected result, including failure cases. Keep this mapping inline or reuse the project’s coverage file. Explain any human checks. Confirm that each dependency is scheduled before its consumers.

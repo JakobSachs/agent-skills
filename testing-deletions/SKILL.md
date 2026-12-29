@@ -1,6 +1,6 @@
 ---
 name: testing-deletions
-description: "Check whether a specific edit or existing code path is necessary by comparing behavior with and without it. Use for a targeted removal experiment when inspection alone is inconclusive, not for routine reviews, test deletion, or automatic pruning."
+description: "Check whether a specific edit or code path is necessary when inspection is inconclusive. Compare the same behavior with and without the candidate in isolation. Not for routine reviews, deleting redundant tests or automatic pruning."
 ---
 
 # Testing deletions
@@ -16,10 +16,10 @@ Name the exact change, the behavior it might protect and an example that should 
 
 ## Run a paired experiment
 
-Without permission for temporary edits and checks, propose the comparison and stop. Record the base revision and the diff under review, including uncommitted changes. Reproduce that state in a disposable copy. Leave the reviewed checkout untouched. If you can't isolate the code or its effects, stop and say why.
+When the user asked for this experiment, temporary edits and checks in a disposable copy are in scope. Otherwise propose the comparison and stop. Record the base revision and the diff under review, including uncommitted changes. Reproduce that state in a disposable copy. Leave the reviewed checkout untouched. If you can't isolate the code or its effects, stop and say why.
 
-1. Run the focused check on the unchanged version. Confirm the intended case actually ran with the expected inputs and passed. A green exit with zero cases or an empty fixture doesn't count. If the baseline is missing, failing or unstable, report it and stop before editing.
-2. Make only the proposed removal. Inspect the diff. Repeat the check with the same inputs, fresh equivalent state and separate build outputs. Verify each run exercised the intended source. If either loaded the wrong version, discard the comparison, fix isolation and rerun both.
+1. Run the focused check on the baseline, either the complete patch or the current implementation. Confirm the intended case actually ran with the expected inputs and passed. A green exit with zero cases or an empty fixture doesn't count. If the baseline is missing, failing or unstable, report it and stop before editing.
+2. Undo only the selected edit, which can restore deleted lines, or remove only the selected behavior. Inspect the diff. Repeat the check with the same inputs, fresh equivalent state and separate build outputs. Verify each run exercised the intended source. If either loaded the wrong version, fix isolation and rerun both.
 3. If the result changes, restore the baseline in the disposable copy and confirm the difference is reproducible. For races, control the event order. For performance claims, compare repeated measurements under similar load.
 
 A relevant failure shows what the edit protects. A build failure may show only that two edits are coupled. A passing check means it didn't distinguish the versions. Before recommending deletion, explain why the check would have caught the suspected regression. If doubtful, try a deliberately broken variant as a positive control.

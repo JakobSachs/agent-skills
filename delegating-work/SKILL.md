@@ -1,40 +1,38 @@
 ---
 name: delegating-work
-description: Use when briefing another agent or checking its result.
+description: "Brief another agent or verify its result. Separate independent work, anticipate shortcuts and check consequential claims against the actual artifact."
 ---
 
 # Delegating work
 
-Use a worker only when the harness provides one or a separate session is available. If implementation is within your assignment, you can implement directly. Keep the decision to accept delegated work. Before handing it off, ask **what's the easiest way to pass my checks while missing the user's goal?** Put that shortcut and the check that rules it out in the brief. If the requirement is about where a responsibility lives, inspect the code as well as running a behavior test. If briefing and checking a small task cost more than doing it, do it yourself.
+For a brief alone, return the brief and stop. Before assigning implementation, ask **what's the easiest way to pass my checks while missing the user's goal?** Use that answer to decide what evidence to request and what to verify yourself.
 
-## Give one worker an outcome
+## Decide what can progress independently
 
-Reuse the reviewed plan. If a shared boundary or dependent sequence lacks one, return to [planning](../planning-changes/SKILL.md) before handoff. Give the worker its task, caller example, active decision links and a counterexample. Ask it to return newly discovered conflicts to the coordinator.
+Do the work yourself when it's within your assignment and delegating is unavailable or would cost more than it saves. For an unavailable required independent review, return a populated [review brief](../reviewing-changes/references/brief.md) and leave the verdict pending.
 
-Give the worker the relevant context, starting revision or inputs, workspace, permissions, exclusions, and a way to observe success. Don't assume it has the conversation or your tools. Check that it can reach the inputs and return the evidence without exceeding its authority.
+Delegate when permitted and a separate perspective, specialized capability or parallel work would help. As coordinator, bring reserved choices to the user or to whoever assigned your work, settle shared contracts within the authority given and check each worker's result yourself.
 
-Keep one decision and its callers together. Split parallel edits where ownership is independent. If two workers need to invent the same contract, settle it first or give both sides to one worker. For interface changes, use [codebase-design](../codebase-design/SKILL.md) when briefing the worker and checking the result.
+Give one worker a decision and its callers. If two workers would need to invent the same interface, settle it first or keep that change together. For concurrent edits use isolated workspaces or disjoint files, including generated outputs. Sequence overlapping writes. For a broad read-only sweep, divide by independently checkable units and ask which units were actually inspected. Reconcile omissions and disagreements before claiming coverage.
 
-For a replacement, name what should disappear **and what must survive**. Give the worker room to choose how. Ask what the worker checked, against which revision or artifact, and what remains uncertain. If no change is warranted, ask for evidence showing why. For [an investigation](../investigating/SKILL.md), ask for a reproducible observation that distinguishes the competing explanations.
+## Give the worker a bounded outcome
 
-Tell the worker to work through routine setbacks. If a requirement conflicts with a test, ask for the smallest example showing both expectations. Continue unaffected work. A demonstrated contradiction is a useful result, not a completed fix. Don't send the same task back with more pressure and no new lead.
+Supply the original goal, starting revision, workspace, applicable decisions, authority, exclusions and a way to observe success. Include the relevant skill or plan section and confirm that the worker can reach the inputs. For replacements name what should disappear and what must survive. For [independent review](../reviewing-changes/references/brief.md), give the requirement without coaching the verdict.
 
-For [coordinated changes](../workflow/SKILL.md), ask each worker to return evidence and unresolved findings to you. Keep workflow decisions with one coordinator.
+> Implement the CSV adapter, starting from `csv-import` at `a13ef20` in your own worktree. You may edit the adapter and its tests, not the service. ADR-17 gives the import service ownership of atomicity. Show which production call passes a whole batch. Seed an unrelated record, fail write 8 and verify that a fresh connection sees exactly the original data. Leave JSON untouched. Return the diff, checks and any conflict with the service contract.
 
-> Implement phase 2, the CSV adapter. ADR-17 gives the service ownership of atomicity. Pass a whole batch. Show which production call does that, and show that a bad eighth row leaves zero visible rows. Leave the JSON adapter untouched. Return the diff, test result and any contract gap.
+Tell the worker to work through routine setbacks. If a requirement conflicts with a test, ask for the smallest example showing both expectations. A demonstrated contradiction is a useful result, not a completed fix.
 
-## Check the result yourself
+Keep inputs under review fixed. Continue unrelated work. If a discovery changes another assignment, update it before the worker relies on a stale assumption. Resume a worker for continuity or use a fresh reviewer for an independent challenge.
 
-Inspect the result, including new files and changes to tests or build settings. A job marked complete may have stopped after investigation. Check for skipped cases, widened limits, special cases for fixtures and old paths hidden behind fallbacks. If a test changed, identify where its original guarantee is now checked.
+## Accept the result
 
-Choose the smallest check that would expose the likely shortcut. For a wording change, reading the edited passage may be enough. For behavior, run the decisive check against the version you're accepting. Confirm the intended cases actually ran. Derive the expected result from the requirement or a known-good example. If a tool is unavailable, try another safe way to check the claim and say what remains unverified.
+Inspect the actual diff, including new files, tests and build settings. A job marked complete may have stopped after investigation. If a worker stopped or timed out, check the workspace for partial edits before reassigning or redoing the task. Check for skipped cases, widened limits, special cases for fixtures and fallbacks that hide the old path. If a test changed, find where its original guarantee survives. Run the decisive check on the version you're accepting. Confirm the intended cases actually ran, and derive the expected result from the requirement or a known-good example.
 
-- **Bug fix:** reproduce the failure on the old version and the correction on the new one. Check that the old failure was the one you meant to fix.
-- **Refactor:** compare behavior on the same inputs, then trace the callers. Passing both versions is expected. What separates them is which code still owns the decision.
-- **Investigation:** follow the claim back to the source or rerun the distinguishing probe. A possible path through the code isn't proof that a real caller can reach it.
+- **Bug fix.** Confirm the intended failure on the old version and its correction on the new one.
+- **Refactor.** Compare behavior on the same inputs, then trace which code owns the decision. Passing both versions is expected.
+- **Investigation.** Follow a claim back to the source or rerun the distinguishing probe. Check that a real caller can reach the proposed path.
 
-For consequential changes, keep a baseline outside the worker's edits. If the solution could pass by fitting the examples, choose a fresh case within the agreed scope after seeing the candidate. A reviewer is most useful when they can disprove the result in a different way. Follow [reviewing-changes](../reviewing-changes/SKILL.md) for substantial pre-merge reviews.
+For example, a worker reports that two vendor API clients now share one HTTP adapter in the host, which allows only granted destinations. One successful search doesn't prove it. Run both real clients against test peers. Change the granted destinations without changing host code and check that ungranted destinations stay denied. Hardcoding both vendors in the host could pass both happy paths, so inspect that each client still owns its vendor-specific requests.
 
-**Example:** One successful search doesn't prove an HTTP adapter is shared. Run two real clients against test peers through the same host. Change the granted destinations without changing host code, and verify that ungranted destinations stay denied. Inspect that the clients still own vendor-specific requests: hardcoding two vendors could pass both happy paths.
-
-If the result falls short, return the counterexample and the guarantee it violates. Recheck the correction where it failed, including after integration if that changes the path. Don't repeat an operation with uncertain side effects until you've established what already happened.
+For consequential changes, keep a baseline outside the worker’s edits. If the worker's result could be tailored to the examples, choose a fresh case within scope. Recheck the assembled revision. For a demonstrated violation, return the counterexample and broken guarantee. For missing evidence, identify the unresolved claim and the check needed. Don't send the same task back with more pressure and no new lead.

@@ -1,11 +1,11 @@
 ---
 name: rust-house-style
-description: "Apply the Rust house style when writing or reviewing Rust code. Covers Cargo, safe Rust, typed errors, ownership, async I/O, and proptest."
+description: "Apply the Rust house style when writing or reviewing Rust code. Covers Cargo, ownership, typed errors, async I/O and property tests."
 ---
 
-# Writing Rust
+# Writing Rust in the house style
 
-Use these defaults for new code. Follow the surrounding code when making a local fix; don't turn it into a migration.
+Use these defaults for new code where the project has no established convention. When making a local fix, follow the surrounding code, and don't turn it into a migration. In review, don't report an established project convention as a deviation.
 
 ## Toolchain and dependencies
 
@@ -20,7 +20,7 @@ Use these defaults for new code. Follow the surrounding code when making a local
 - Redact secrets in `Debug`. Require an explicit call to access the raw value.
 - Use `thiserror` when callers need to distinguish failures. Match variants or codes, not message text.
 - Use `anyhow` at the application boundary. Name the failed operation and preserve the source error.
-- If an operation may already have succeeded, reconcile against its original identity. If you can't tell, report the uncertainty. Retry only when the contract makes it safe.
+- Code that times out on a write should check, by the original operation ID, whether the write committed. If it can't tell, return an explicit unknown outcome. Retry only when the contract makes it safe.
 - Reserve `unwrap` and `expect` for tests and provably infallible cases.
 
 ## Structure and ownership
@@ -31,12 +31,12 @@ Use these defaults for new code. Follow the surrounding code when making a local
 - Give mutable state and long-lived work an owner. Keep locks and transactions short. Make durable commits explicit and fallible.
 - Keep decisions synchronous. Use async at I/O or coordination boundaries. Pass a timestamp when a decision only needs the current time. Inject clocks or transports when tests need to control them.
 - For identity, access, or lifecycle decisions, see [design patterns](references/design-patterns.md).
-- Discuss new code comments before adding them.
+- An explicit request for a [code comment](../writing-comments/SKILL.md) settles whether to add it. Otherwise discuss new comments before adding them.
 
 ## Tests
 
 - Use `proptest` for invariants, round trips, and operation sequences. Keep named regressions. Use fuzzing for parsers and untrusted input paths where it fits the risk.
 - Use real components for their semantics. To test persistence, reopen a temporary store; to test retries and cancellation, control time and inject faults.
 - Use seeded simulation when separate concurrency tests miss important interleavings. Check important integrations end to end where authorized.
-- Follow the project's test layout. Otherwise use sibling `tests.rs` for substantial unit suites, `tests/` for integration tests, and `tests/common/` for helpers shared across suites.
-- For assertions, fixtures, or regression design, see [writing-good-tests](../writing-good-tests/SKILL.md).
+- Follow the project's test layout. Otherwise use a child `tests.rs` for substantial unit suites (`src/parser/tests.rs` for `src/parser.rs`, declared with `#[cfg(test)] mod tests;`), `tests/` for integration tests, and `tests/common/` for helpers shared across suites.
+- For assertions, fixtures, or regression design, see [writing-tests](../writing-tests/SKILL.md).

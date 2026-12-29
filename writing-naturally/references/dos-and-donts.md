@@ -12,7 +12,7 @@ Before:
 > This does not mean every choice is equal. It means there is no external system that confirms which choice is right.
 
 After:
-> The choices differ, but no outside system will tell you which one is right.
+> No external system confirms which choice is right.
 
 ### Stage an objection
 
@@ -64,7 +64,9 @@ Before:
 > While specific details about the company's founding are not extensively documented in readily available sources, it appears to have been established sometime in the 1990s.
 
 After:
-> The sources do not give the company's founding date. (Or cut the sentence.)
+> The sources don't give the company's founding date. (Or cut the sentence.)
+
+If a source does give the decade, cite it.
 
 ### Leave a relationship vague
 
@@ -72,7 +74,9 @@ Before:
 > He is associated with the Rajhans Orchestra, which he founded and conducts. The concerts were organised in connection with the celebrations of Pakistan's 50th anniversary.
 
 After:
-> He founded and conducts the Rajhans Orchestra. The concerts were part of the celebrations of Pakistan's 50th anniversary.
+> He founded and conducts the Rajhans Orchestra. The concerts were organised in connection with the celebrations of Pakistan's 50th anniversary.
+
+The source doesn't say how the concerts relate to the celebrations, so "in connection with" stays until another source settles it.
 
 ### Turn a description into a pitch
 
@@ -90,9 +94,9 @@ Before:
 > The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
 
 After:
-> The event includes talks and panels, with time for informal networking between sessions.
+> The event includes keynotes, panels and networking.
 
-Keep distinctions such as keynote vs. other talks if the reader needs them.
+The source doesn't say when networking happens, so the After doesn't either.
 
 ### Repeat the same opening
 
@@ -110,7 +114,9 @@ Before:
 > - **Security:** Security has been strengthened with end-to-end encryption.
 
 After:
-> The update adds a new interface, faster algorithms, and end-to-end encryption.
+> The update adds a new interface, optimizes the algorithms and introduces end-to-end encryption.
+
+The Before claims better performance without evidence, so the After names only the changes.
 
 ## Write for this reader
 
@@ -124,4 +130,7 @@ Before:
 Plainer, but loses meaning:
 > Ok so basically: we added a safety layer that makes sure old and new data don't get out of sync while we're switching systems. Nothing breaks for anything still using the old system. That's it.
 
-The rewrite drops idempotence and forces a casual voice. Keep the retry guarantee and match the author's register.
+After:
+> The refactor adds a reconciliation layer that can safely run more than once, so old and new data stay consistent during the migration. Readers of the legacy projection keep working.
+
+The plainer rewrite drops idempotence, the guarantee that a rerun is safe, and forces a casual voice. The After keeps that guarantee and matches the author's register.

@@ -1,23 +1,21 @@
-# Handoff and resume
+# Hand off work another session can resume
 
-Keep one record for work that crosses phases, agents or sessions. Reuse durable harness state or the project’s existing tracker. If neither is available, use `progress.md` beside the plan. Keep one-session local fixes in the conversation. Respect read-only scope by returning the record in the response.
+Write a record when a person or agent will have to reconstruct a decision, unfinished work or evidence. Prefer the session record or an existing plan. Post to an issue tracker or other shared system only when the user asks. If project writes are in scope and a plan spans sessions, a short `progress.md` beside the plan works. Otherwise return the record in the conversation. A local fix rarely needs a separate file.
 
-Update the record when a decision changes, a phase ends or work pauses. Give a fresh agent the record or a location it can read, plus the active skill path. Use stable project-relative paths and identify the checkout. Include uncommitted changes when recording what a reviewer inspected.
+Record the smallest amount that changes what the next person does. Link the authoritative design and plan. Include any uncommitted changes the next person needs to see, including untracked files, which `git diff` leaves out. A commit alone cannot identify a dirty checkout.
 
-| Keep | Example |
-|---|---|
-| Goal, exclusions and stopping point | Import a CSV atomically. No partial success. Stop at reviewed code. |
-| Source and revisions | Feature branch, merge base, current head, working diff identifier and changed files |
-| Active decisions and evidence | ADR-17, import service owns the transaction. Link the record, caller and counterexample. |
-| Design, plan, test map | Paths and versions. List approved exceptions and deferred work. |
-| Step and evidence | Phase 2, Phase review. Include the reviewed diff, reviewer, command and observed result. |
-| Open finding and attempts | Row 8 failure still leaves seven records. Caller cleanup failed once. Recheck transaction ownership. |
-| Next action and permissions | Rethink the write boundary. No release authorization. |
+> **Example handoff**
+>
+> Import the entire CSV or leave storage unchanged. JSON behavior stays as it is. Stop after independent review.
+>
+> On `csv-import` at `a13ef20`, the uncommitted adapter and test are in the attached patch. ADR-17 gives the service ownership of rollback. Phase 1 verified this for direct calls.
+>
+> Phase 2 is open. The CLI test returns the expected error on row 8 but a second connection still sees seven rows. Buffering in the CLI fixed malformed input only. A storage error after validation still reproduces the failure.
+>
+> Trace how the CLI opens the transaction before another repair. Recheck both errors from a new connection. Independent review is outstanding.
 
 ## Resume
 
-1. Compare the record with the current request, scoped instructions, active decisions, checkout and diff. Reopen the linked sources. If no record exists, reconstruct only what the artifacts support. Preserve unrelated work.
-2. Identify the first invalidated step in [the routes](routes.md). A superseded decision may invalidate a design. A changed caller may invalidate a phase check. An unrelated docs edit need not reopen the design. Keep a pending review pending until the missing result arrives.
-3. Carry forward valid results and unresolved attempts. If evidence is current, resume the saved step or the next uncompleted task. Verify the integrated change separately. A new session grants no new permission.
+Compare the saved request, instructions, decisions, working tree and inputs with the current ones. Reconstruct missing history from artifacts and label uncertainty. Preserve unrelated work. Recheck side effects before replaying an interrupted operation.
 
-For a fresh planning session, supply the design and decision links. For execution, supply the whole plan directory, the working root and the active phase. Reuse existing ed3d artifacts and their checks. If an installed workflow already ran an equivalent review on the same inputs, verify its scope and reuse the result. A file handoff works without an automatic session switch.
+Keep evidence that still applies. A moved transaction boundary invalidates the caller trace and rollback checks. An unrelated README edit need not reopen the design. Carry forward disproved explanations, failed repairs, unresolved findings, required reviews and the original limits on authority. Earlier failed repairs still count toward the [stopping rule](../SKILL.md#finish-the-work). Continue at the earliest affected decision or incomplete task.

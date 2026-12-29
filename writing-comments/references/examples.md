@@ -4,7 +4,7 @@ Explain the constraint, not the syntax or the event that revealed it.
 
 ```rust
 // Bound retries so an unavailable upstream cannot hold a worker indefinitely.
-retries = 3;
+const MAX_RETRIES: u32 = 3;
 ```
 
 ```rust

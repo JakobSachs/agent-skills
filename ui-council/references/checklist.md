@@ -25,7 +25,7 @@ Before listing defects, state the primary journeys and assess the experience as 
 
 Watch for these common failures:
 - **Generic or flat:** could this UI belong to another product? Do redundant cards, borders and equal-weight treatments bury the focal point?
-- **Fingernail cards:** cards with a thick colored left or top edge, a common AI default. Ask whether the accent communicates something or just decorates. A watchlist item, not a ban.
+- **Colored edges.** Does a colored border communicate state or merely decorate the card?
 - **Cognitive load:** what must the user scan, remember or reconstruct for the next common action?
 - **Unnecessary UI:** for each prominent label, icon, header, footer and status, what does it communicate or enable? Flag decoration that takes persistent space.
 - **Text as default:** would grouping, position, familiar icons, progressive disclosure or direct interaction say it better? Keep useful text, accessible names and essential context.
@@ -68,7 +68,7 @@ Record filename, viewport, theme, state and source version in the manifest, and 
 
 ## Evidence discipline
 
-- [ ] Native capture, source inference, parent-reported tests and exercised behavior are labeled as such.
+- [ ] Native capture, source inference, coordinator-reported tests and exercised behavior are labeled as such.
 - [ ] No keyboard, touch, contrast or accessibility claims from screenshots alone, and no clipping claims from an intentionally scrolled edge.
 - [ ] Each finding names its evidence, user impact, a scoped fix, confidence, and whether it is taste.
 - [ ] Inspected files and omissions are listed.

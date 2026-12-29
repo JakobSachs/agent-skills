@@ -7,13 +7,13 @@ Use these when they remove a real ownership, access, or state invariant from the
 Newtypes stop unrelated identifiers from being mixed. A generation prevents a stale handle from resolving to a different object after slot reuse.
 
 ```rust
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct RunId(u64);
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct SessionId(u64);
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Handle {
     slot: usize,
     generation: u64,
@@ -46,10 +46,20 @@ Use a store and handles when many parts of the program need to refer to mutable 
 Represent runtime-varying state with an enum. Keep fields valid for each variant together:
 
 ```rust
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+struct UnixMillis(u64);
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Outcome {
+    Succeeded,
+    Failed,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum RunState {
     Queued,
-    Running { started_at: u64 },
-    Finished { outcome: String },
+    Running { started_at: UnixMillis },
+    Finished { outcome: Outcome },
 }
 
 fn can_start(state: &RunState) -> bool {
@@ -62,31 +72,39 @@ An enum makes impossible field combinations unrepresentable, but does not enforc
 Use typestate when one caller follows a compile-time sequence:
 
 ```rust
+use std::marker::PhantomData;
+
+#[derive(Debug)]
 struct Ready;
+
+#[derive(Debug)]
 struct Held;
 
+#[derive(Debug)]
 struct Lock<State> {
-    state: State,
+    state: PhantomData<State>,
 }
 
 impl Lock<Ready> {
     fn acquire(self) -> Lock<Held> {
-        Lock { state: Held }
+        Lock { state: PhantomData }
     }
 }
 
 impl Lock<Held> {
-    fn release(self, released: bool) -> Result<Lock<Ready>, Lock<Held>> {
-        if released {
-            Ok(Lock { state: Ready })
-        } else {
-            Err(self)
+    fn release<E>(
+        self,
+        unlock: impl FnOnce() -> Result<(), E>,
+    ) -> Result<Lock<Ready>, (Lock<Held>, E)> {
+        match unlock() {
+            Ok(()) => Ok(Lock { state: PhantomData }),
+            Err(error) => Err((self, error)),
         }
     }
 }
 ```
 
-Consuming `self` prevents acquiring the same value twice, and release is unavailable before acquire. A failed release keeps the value held instead of claiming the resource is ready. Separate state-specific structs are often enough; generic markers are not automatically an improvement. Prefer runtime enums across persistence, heterogeneous collections, or external events. Combine the approaches when a transition can produce several valid outcomes, and don't map an unresolved effect to a ready state.
+Consuming `self` prevents acquiring the same value twice, and release is unavailable before acquire. A failed release returns the held lock with its error instead of claiming the resource is ready. Separate state-specific structs are often enough; generic markers are not automatically an improvement. Prefer runtime enums across persistence, heterogeneous collections, or external events. Combine the approaches when a transition can produce several valid outcomes, and don't map an unresolved effect to a ready state.
 
 ## Narrow borrows
 
@@ -118,17 +136,18 @@ Split disjoint borrows when one operation needs independent parts of an owner. B
 Persist intent before dispatch and outcome after settlement when accepted work must survive restart. An accepted receipt is not a completion receipt; uncertain execution must be reconciled under its original identity, not blindly replayed.
 
 ```rust
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct OperationId(u64);
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Outcome {
     Succeeded,
     Failed,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 enum JournalError {
+    #[error("journal unavailable")]
     Unavailable,
 }
 
@@ -137,16 +156,22 @@ trait Journal {
     fn record_outcome(&mut self, id: OperationId, outcome: Outcome) -> Result<(), JournalError>;
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Execution {
     Settled(Outcome),
     Unknown,
 }
 
-#[derive(Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 enum ExecuteError {
-    IntentRecordingFailed(JournalError),
-    OutcomeRecordingFailed { outcome: Outcome, error: JournalError },
+    #[error("could not record intent")]
+    IntentRecordingFailed(#[source] JournalError),
+    #[error("could not record outcome {outcome:?}")]
+    OutcomeRecordingFailed {
+        outcome: Outcome,
+        #[source]
+        error: JournalError,
+    },
 }
 
 fn execute(

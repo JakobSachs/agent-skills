@@ -1,28 +1,26 @@
 ---
 name: planning-changes
-description: Use when asked for a design or implementation plan, or when work needs a phased handoff.
+description: "Design a change across components, prepare an implementation plan or plan a phased rollout and rollback. For design alone, stop before scheduling tasks."
 ---
 
-# Plan a change
+# Designing and planning changes
 
-Start with the requested outcome, exclusions and agreed stopping point. Read the current design and what earlier plans deferred. Check whether a dependency is scheduled for replacement. Reuse [research](../researching-changes/SKILL.md) when it still matches the checkout. Verify real paths, signatures and callers before naming them in a task.
+Start with the requested deliverable. A design explains how the system should work. A plan tells an implementer how to get there and verify it. Return the result in the reply or at an authorized destination, and otherwise leave the checkout unchanged.
 
 ## Settle the approach
 
-State the observation that would prove the change works. For a changed boundary, [sketch a real caller](../codebase-design/SKILL.md) and its failure case. Name the owner, applicable decisions, precedent to follow and tempting shortcut to avoid. If the agreed design already covers these, link it and carry the relevant constraints forward.
+Recover the original outcome, exclusions, decisions and earlier deferrals. Check the [actual callers](../investigating-a-codebase/SKILL.md), paths, signatures and dependencies that could invalidate the approach. For a changed boundary, show [one realistic call](../designing-module-interfaces/SKILL.md) and its failure case. Link existing decisions instead of making them again. Bring [consequential choices](../designing-module-interfaces/references/decisions.md) to the user before building on them.
 
-Apply the [decision rule](../codebase-design/references/decisions.md) for material choices. Identify proposals, decisions made under delegated authority and explicit owner approvals accurately. Reopen a conflicting design before committing its assumptions to a task.
+For design alone, return the responsibilities, interactions, failure behavior, trade-offs and unresolved choices. Stop there. For example, an offline sync design should explain how client and server resolve concurrent edits. The rollout schedule belongs in an implementation plan.
 
-## Choose the smallest useful plan
+## Choose a useful unit of work
 
-- **Local change.** If the edit and its check are clear, implement only when authorized. A planning request can end with a short answer.
-- **One slice.** Put the caller, decision, affected files, ordered tasks and expected checks in one note. Give each promised behavior a stable ID.
-- **Dependent phases.** Use the [phase and task format](references/implementation-plan.md). Reuse compatible ed3d plans when available. Keep a test map across phases. Show the real signatures and code where a worker might otherwise remake the decision.
+A local edit can take a sentence and a check. Split phases when one result establishes a contract the next relies on, when work crosses sessions, or when rollout and recovery require distinct steps. Use the project's format or the [phase template](references/implementation-plan.md).
 
-For each slice, name a check that would fail on a plausible shortcut. Use [writing-good-tests](../writing-good-tests/SKILL.md) to choose inputs and assertions. Include a production caller trace when a test alone cannot establish ownership. For a new pattern, make the first verified caller a prerequisite for the rest. Address existing data, in-flight work, migration order and recovery when relevant.
+Schedule one real caller first. State which check must pass before other consumers migrate. Account for existing data, in-flight work, fallback paths and recovery when relevant. Flag any earlier promise that was narrowed or deferred.
 
-## Hand off and revise
+## Check the plan before relying on it
 
-Compare the plan with the original goal and any previous plan. Flag omissions, deferrals, changed decisions and assumptions that could invalidate it. If the earlier plan migrated all tools and this one covers only new tools, make that scope change explicit.
+Apply the [same questions a reviewer will ask](references/acceptance.md). Check that the project can actually observe the promised result. If it can't, include the smallest missing test support or describe the remaining gap and its consequence. Get a decision when the remedy changes scope or leaves a required guarantee unresolved.
 
-During [coordinated work](../workflow/SKILL.md), return the plan and coverage map to the coordinator for [independent review](../reviewing-changes/SKILL.md). After a finding, revise the earliest faulty task and its dependents. Preserve sound decisions. For planning alone, hand back the plan and stop.
+Seek an independent [review](../reviewing-changes/SKILL.md) before an expensive commitment, such as a migration with no easy rollback. Correct an invalid design before rearranging tasks around it. A plan alone doesn't grant authority to implement.

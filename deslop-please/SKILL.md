@@ -1,17 +1,19 @@
 ---
 name: deslop-please
-description: "Run or interpret deslop-please for architectural diagnostics, especially when comparing module boundaries before and after a refactor. Skip routine formatting, compiler lint and small local fixes."
+description: "Run or interpret deslop-please architectural diagnostics. Compare dependency edges across revisions and check whether a warning reflects a real cost to callers. For AI-sounding prose, use writing-naturally."
 ---
 
-# Reading deslop-please
+# Reading deslop-please diagnostics
 
 Use [deslop-please](https://github.com/deterministic-machines/deslop-please) to find dependencies worth questioning. Never give a worker a warning-count target.
 
-Confirm the project root and expected source files. Run `deslop-please --lang LANGUAGE --json` once per relevant language, replacing `LANGUAGE` with its selector. Exit 1 with diagnostics means findings. Exit 2 means the scan failed. If the tool is missing, use the project's approved setup or report the gap.
+If given a report to interpret, start there. Identify the version, scope and exclusions it records. State which conclusions need source access or a fresh scan. Only run a scan when in scope.
 
-## Where to start
+For a scan, confirm the project root and sources. Run `deslop-please --lang LANGUAGE --json` once per relevant language, replacing `LANGUAGE` with its selector. Exit 1 with diagnostics means findings. Exit 2 means the scan failed. If the tool is missing, use an authorized setup or report the gap.
 
-Run all rules. These are reading priorities, not filters.
+## Check scan coverage
+
+For a new scan, enable all rules. Use these priorities to read the output.
 
 | `--lang` | Look first at | Check against source |
 |---|---|---|

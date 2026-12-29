@@ -1,6 +1,6 @@
 # Fan-out procedure
 
-Use this when one set of instructions applies to many units and no unit depends on another's result. Build the unit list and the allocation before dispatching anything. Each worker sees only its own brief, not your conversation or the other workers.
+Use this when one set of instructions applies to many units and no worker needs another worker's result. Build the unit list and the allocation before dispatching anything. Each worker sees only its own brief, not your conversation or the other workers.
 
 ## Choose the unit
 
@@ -30,18 +30,18 @@ Write one allocation document with:
 Put it where every worker can read it, or include each worker's entry in its brief. Add the rest of a normal [brief](../SKILL.md#give-the-worker-a-bounded-outcome), such as the revision, workspace, authority and return format. Tell each worker to:
 
 - take only its own entry, reading shared setup as needed but reporting only on its own units
-- report on every unit in its entry, starting with the unit numbers it covered
-- write its findings to its own file at a path you name, if it can write files, and return that path with the findings
+- report on every unit in its entry, with a line saying what it checked even when it found nothing
+- write its findings to its own file at the path you name for that worker, if it can write files, and return that path with the findings
 - say when its slice is too large to examine properly, and report what it did cover
 
 A fan-out usually only reads. If workers must edit, give each an isolated copy and disjoint files. Use one kind of worker for the whole batch: a lighter model for a mechanical check, a stronger one for judgment. If the host can dispatch a batch from one prompt with a per-worker number, combine that with the shared document. Otherwise send each worker the shared brief and its own entry.
 
 ## Merge and check coverage
 
-Overlapping slices report some units more than once. Keep one copy of each finding, keyed by its unit. When two readers disagree about a unit, look at it yourself instead of dropping one report. Then add up the unit numbers the workers report as covered. They must make up the whole set, and anything missing gets a follow-up. Check consequential findings against the artifact, as for any [worker result](../SKILL.md#accept-the-result).
+Overlapping slices report some units more than once. Keep one copy of each finding, keyed by its unit. When two readers disagree about a unit, look at it yourself instead of dropping one report. Then add up the units with a line saying what was checked. They must make up the whole set, and anything missing gets a follow-up. Spot-check at least one unit reported clean before trusting the rest. Check consequential findings against the artifact, as for any [worker result](../SKILL.md#accept-the-result).
 
-With more than about six workers, consider giving the merge to one more worker that reads the findings files. Its result must carry the deduplicated findings themselves, not only a summary of them.
+With more than about six workers, consider giving the merge to one more worker that reads the findings files. Its report must carry the deduplicated findings themselves, not only a summary of them. Run the coverage check yourself.
 
 ## Run a second round where needed
 
-A unit can turn out far larger than its locator suggested, such as a folder that is really a subsystem or one test that generates hundreds of cases. When a worker reports that it couldn't examine its slice properly, or a finding deserves a closer pass, treat that unit as a new set. Subdivide it, allocate, brief and merge again, with its own allocation document and findings.
+A unit can turn out far larger than its locator suggested, such as a folder that is really a subsystem or one test that generates hundreds of cases. When a worker reports that it couldn't examine its slice properly, or a finding deserves a closer pass, treat that unit as a new set. Subdivide it, allocate, brief and merge again, with its own allocation document and findings. If a unit still can't be examined properly after one subdivision, report it as uncovered instead of splitting again.

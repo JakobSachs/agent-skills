@@ -20,7 +20,7 @@ For a migration, for example, check a mixed-version deployment and a failed roll
 
 Lead with the most consequential demonstrated failure. Give the location, violated promise, reachable example, consequence and smallest useful correction. Identify what would confirm a suspected risk. Keep preferences separate. If no issue survives, say what you checked and what remains uncertain. Identify any incomplete review explicitly.
 
-If you are the assigned reviewer, return your report. The rest of this skill is for whoever coordinates the work.
+If you are the assigned reviewer, return your report. If your brief names a report file, write the report there and return its path with your status and main findings. The rest of this skill is for whoever coordinates the work.
 
 ## Decide who reviews
 

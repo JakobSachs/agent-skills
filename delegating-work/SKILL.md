@@ -1,23 +1,27 @@
 ---
 name: delegating-work
-description: "Brief a coding subagent and decide whether to accept its work. Use when handing off implementation or investigation, or when a worker returns a result. For a standalone code review, use reviewing-changes."
+description: Use when briefing another agent or checking its result.
 ---
 
 # Delegating work
 
-Keep the decision to accept the work. Before handing it off, ask **what's the easiest way to pass my checks while missing the user's goal?** Put that shortcut and the check that rules it out in the brief. If the requirement is about where a responsibility lives, inspect the code as well as running a behavior test. If briefing and checking a small task cost more than doing it, do it yourself.
+Use a worker only when the harness provides one or a separate session is available. If implementation is within your assignment, you can implement directly. Keep the decision to accept delegated work. Before handing it off, ask **what's the easiest way to pass my checks while missing the user's goal?** Put that shortcut and the check that rules it out in the brief. If the requirement is about where a responsibility lives, inspect the code as well as running a behavior test. If briefing and checking a small task cost more than doing it, do it yourself.
 
 ## Give one worker an outcome
 
-Use [planning-changes](../planning-changes/SKILL.md) before handing off a shared boundary change or a sequence of dependent tasks. Give the worker its task from the plan rather than asking it to infer the design from neighboring code.
+Reuse the reviewed plan. If a shared boundary or dependent sequence lacks one, return to [planning](../planning-changes/SKILL.md) before handoff. Give the worker its task, caller example, active decision links and a counterexample. Ask it to return newly discovered conflicts to the coordinator.
 
 Give the worker the relevant context, starting revision or inputs, workspace, permissions, exclusions, and a way to observe success. Don't assume it has the conversation or your tools. Check that it can reach the inputs and return the evidence without exceeding its authority.
 
 Keep one decision and its callers together. Split parallel edits where ownership is independent. If two workers need to invent the same contract, settle it first or give both sides to one worker. For interface changes, use [codebase-design](../codebase-design/SKILL.md) when briefing the worker and checking the result.
 
-For a replacement, name what should disappear **and what must survive**. Give the worker room to choose how. Ask what the worker checked, against which revision or artifact, and what remains uncertain. If no change is warranted, ask for evidence showing why. For an investigation, ask for a reproducible observation that distinguishes the competing explanations.
+For a replacement, name what should disappear **and what must survive**. Give the worker room to choose how. Ask what the worker checked, against which revision or artifact, and what remains uncertain. If no change is warranted, ask for evidence showing why. For [an investigation](../investigating/SKILL.md), ask for a reproducible observation that distinguishes the competing explanations.
 
 Tell the worker to work through routine setbacks. If a requirement conflicts with a test, ask for the smallest example showing both expectations. Continue unaffected work. A demonstrated contradiction is a useful result, not a completed fix. Don't send the same task back with more pressure and no new lead.
+
+For [coordinated changes](../workflow/SKILL.md), ask each worker to return evidence and unresolved findings to you. Keep workflow decisions with one coordinator.
+
+> Implement phase 2, the CSV adapter. ADR-17 gives the service ownership of atomicity. Pass a whole batch. Show which production call does that, and show that a bad eighth row leaves zero visible rows. Leave the JSON adapter untouched. Return the diff, test result and any contract gap.
 
 ## Check the result yourself
 

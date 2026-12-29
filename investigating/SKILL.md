@@ -1,6 +1,6 @@
 ---
 name: investigating
-description: "Trace unexpected behavior when the cause is unknown, such as a bug, failing test, or incident. A straightforward code lookup does not need this workflow."
+description: Use when a bug, failing test or unexpected behavior has an unknown cause.
 ---
 
 # Investigating
@@ -15,4 +15,4 @@ Reproduce the failure or observe it in existing evidence. If a write may already
 
 If the same test passes and fails under the same conditions, see [intermittent tests](../writing-good-tests/references/flaky.md). A rerun that passes does not settle the cause.
 
-Respect access restrictions even for read-only inspection. Don't print secrets or copy restricted customer content into the report. Stop at investigation unless implementation is requested.
+Respect access restrictions even for read-only inspection. Don't print secrets or copy restricted customer content into the report. For a failure found during [a change](../workflow/SKILL.md), return the smallest reproduction, first divergence and disproven explanations. Let the coordinator choose the correction. A standalone investigation ends with the diagnosis unless implementation was requested.

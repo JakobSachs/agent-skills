@@ -2,11 +2,32 @@
 
 Give your agent reusable instructions for debugging, building, reviewing, and writing. Each skill covers one kind of work, so a small fix doesn't need the same process as a migration.
 
+## Use the workflow
+
+Use [workflow](workflow/SKILL.md) to make or resume a code change. Small fixes get a direct check. Unknown bugs go through [investigation](investigating/SKILL.md). Shared changes get [research](researching-changes/SKILL.md), design, [architecture checks](checking-architecture/SKILL.md), planning and review. Use individual skills for narrower requests.
+
+In [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md), point `--skill` at the folder containing the skill directories. Run this from the project you want to change.
+
+```sh
+pi --skill /absolute/path/to/agent-skills
+```
+
+Ask normally, or invoke the skill explicitly.
+
+```text
+/skill:workflow Fix the date formatter dropping the timezone.
+/skill:workflow Add atomic CSV import. Stop at reviewed code.
+/skill:workflow Resume the import plan from phase 2.
+```
+
+For another harness, discover the sibling `SKILL.md` files by name and description. Load their bodies on demand. Resolve links relative to the file containing them. See the [routes](workflow/references/routes.md) and [handoff](workflow/references/handoff.md). The host supplies tools, separate workers and durable storage. If workers run in fresh sessions, give them access to the relevant skills and project files. Leave independent reviews pending when no separate reviewer is available.
+
 ## Skills
 
 | Skill | Use it for |
 |---|---|
 | `auditing-security` | high-confidence security audits of a diff, repository, or area |
+| `checking-architecture` | verifying a design, plan or diff against accepted architectural decisions |
 | `codebase-design` | designing module interfaces from real caller examples and checking the resulting call sites |
 | `communicating` | plain-language answers, explanations, and updates in chat |
 | `delegating-work` | briefing a coding subagent and independently checking whether its result meets the user's goal |
@@ -18,11 +39,13 @@ Give your agent reusable instructions for debugging, building, reviewing, and wr
 | `planning-changes` | planning a consequential change, recording a design, or preparing an implementation handoff |
 | `proptest-praxis` | property-testing campaigns that find correctness bugs with reference models and operation sequences |
 | `python-house-style` | writing or reviewing Python |
+| `researching-changes` | tracing ownership, current decisions and precedents before designing a change |
 | `reviewing-changes` | reviewing a diff or design for correctness, duplicated responsibilities and unnecessary code, or checking a public-facing change |
 | `rust-house-style` | writing or reviewing Rust |
 | `technical-diagrams` | showing how a system fits together or how a process changes over time |
 | `testing-deletions` | checking whether a specific edit or code path matters by trying the change without it in an isolated copy |
 | `ui-council` | independent multi-model visual review of a UI, with scored quality gates and verified scoped fixes |
+| `workflow` | making or resuming a code change, from a tiny fix to a phased feature |
 | `writing-comments` | adding, revising, or reviewing code comments and docstrings |
 | `writing-docs` | writing documentation, project guidance, or commit messages |
 | `writing-good-tests` | designing or reviewing assertions, fixtures, regressions, and properties |
@@ -36,21 +59,14 @@ Install the skills side by side so relative links between them resolve. Each fol
 
 | Harness | User scope | Repo scope |
 |---|---|---|
+| Pi | `~/.pi/agent/skills/` | `.pi/skills/` |
 | Claude Code | `~/.claude/skills/` | `.claude/skills/` |
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Others | see the harness docs | |
 
-Remove any existing skill with the same name first (for example an older `writing-comments`). Then, in sh or bash, from this directory:
+For a persistent installation, place the skill directories side by side in one supported location. Avoid duplicate skill names. Pi also reads `~/.agents/skills/` and project `.agents/skills/`. Use `/reload` after changing skills in a running Pi session.
 
-```sh
-mkdir -p ~/.claude/skills ~/.agents/skills
-for d in */; do [ ! -f "$d/SKILL.md" ] || ln -s "$PWD/${d%/}" ~/.claude/skills/; done   # Claude Code
-for d in */; do [ ! -f "$d/SKILL.md" ] || ln -s "$PWD/${d%/}" ~/.agents/skills/; done   # Codex
-```
-
-If one of the two directories is a symlink to the other, run only one loop.
-
-Keep project-specific instructions in your project's `AGENTS.md`, `CLAUDE.md`, or docs. See [writing-skills](writing-skills/SKILL.md) when adding or changing a skill.
+Keep project-specific decisions and commands in the project. See [writing-skills](writing-skills/SKILL.md) when adding or changing a skill.
 
 ## Credits
 

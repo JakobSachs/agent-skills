@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: "Interview the user about a product idea or technical plan when they ask to be grilled or want to work through requirements. A single missing fact doesn't need an interview."
+description: Use when asked to explore requirements or work through related choices together.
 ---
 
 # Grill me
@@ -9,7 +9,9 @@ Start with what the user wants to be true and what is out of scope. Use decision
 
 Ask the question whose answer would change the plan most. Ask dependent questions later. Group a few questions only when their answers won't change one another. Look up facts you can verify. Ask the user about priorities and trade-offs, and recommend an option when you can explain why.
 
-If talking won't settle a choice, say what evidence or prototype would. When the main choices are clear, reflect back the outcome, constraints, and open decisions. Ask what you got wrong. An interview doesn't authorize implementation.
+If talking won't settle a choice, say what evidence or prototype would. When the main choices are clear, reflect back the outcome, constraints, and open decisions. Ask what you got wrong. An interview alone does not authorize implementation.
+
+During [coordinated work](../workflow/SKILL.md), return the settled outcome, exclusions, failure examples and consequential open choices to the coordinator. Keep the original scope of permission. A request to build already made before the discussion still counts. For a single [architecture decision](../codebase-design/references/decisions.md), ask only the question that would change the design and resume when it is answered.
 
 ## Examples
 

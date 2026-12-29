@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: "Review a codebase to find and rank refactoring candidates where coupling or wide interfaces make code hard to change or test. Planning a refactor already chosen: planning-changes. Reviewing a proposed design: reviewing-changes."
+description: Use when asked to find and rank opportunities to refactor a codebase.
 ---
 
 # Improving codebase architecture
@@ -35,4 +35,4 @@ Work through the design with the user using [grill-me](../grill-me/SKILL.md): co
 - When a new or sharpened domain term comes up, offer to add it to the project's glossary; write it only with the user's OK.
 - If the user rejects a candidate for a reason a future review would need, offer to record it as a decision, so it isn't suggested again. Skip temporary reasons such as "not now".
 - To compare alternative interfaces, follow [interface design](references/interface-design.md).
-- For the implementation plan, use [planning-changes](../planning-changes/SKILL.md).
+- For a plan, use [planning-changes](../planning-changes/SKILL.md). If the user also requests implementation, give [the coordinator](../workflow/SKILL.md) the selected candidate, decisions and rejected alternatives. Reuse that evidence.

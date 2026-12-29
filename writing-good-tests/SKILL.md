@@ -1,6 +1,6 @@
 ---
 name: writing-good-tests
-description: "Design, write, or review tests. Use when choosing assertions, fixtures, regressions, or properties. Running an existing suite does not need this skill."
+description: Use to design or review tests, choose assertions or check acceptance coverage.
 ---
 
 # Writing good tests
@@ -13,7 +13,16 @@ Start with a bug the test should catch. Choose an input where the bug would chan
 - Assert the outcome that matters, including what stays unchanged on failure. For example, after a repeated import, read the stored records and assert there's one record with the expected values. Counting calls to a mock won't catch a duplicate write inside the storage layer.
 - Isolate test data and wait for conditions with a timeout instead of using fixed sleeps. Treat intermittent failures as defects; investigate and fix their cause rather than retrying for a green result.
 
-Read a reference only when needed:
+## Coverage review
+
+When assigned the final coverage check, compare the original criteria and [test map](../planning-changes/references/implementation-plan.md) with the actual assertions and run results at the reviewed revision. Inspect the failure path and distinguish a missing requirement, a missing test and an unrun check. If a fixture bypasses production wiring, report which guarantee remains unverified.
+
+Return the criterion, evidence or counterexample and status to the [coordinator](../workflow/references/routes.md). Leave fixes to the implementer. For an explicitly requested campaign across many operation sequences, use [proptest-praxis](../proptest-praxis/SKILL.md).
+
+## References
+
+Read a reference only when needed.
+
 - [Fixtures and boundaries](references/fixtures.md)
 - [Properties](references/properties.md)
 - [Flaky tests](references/flaky.md)

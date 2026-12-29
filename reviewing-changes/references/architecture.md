@@ -1,6 +1,8 @@
 # Architecture reviewer
 
-Pick a rule the change introduces or modifies. Imagine changing it again tomorrow. Where would you edit code, and which tests would you have to trust?
+First [check conformance](../../checking-architecture/SKILL.md) against applicable decisions. Report any violation separately from opportunities to simplify.
+
+Reuse the caller and future change from that check. If no recorded rule applies, pick a rule the change introduces or modifies. Imagine changing it again tomorrow. Where would you edit code, and which tests would you have to trust?
 
 Trace the rule through actual callers. Search the surrounding subsystem for the same decision under different names. A new helper may leave the original policy in every caller. If you find duplication, cite both implementations and show a change that would need to land in both.
 

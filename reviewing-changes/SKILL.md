@@ -1,36 +1,38 @@
 ---
 name: reviewing-changes
-description: "Review a diff, MR, PR, proposed design, contract change or public-facing text. Use three independent reviewers for substantial pre-merge changes. For independent visual critique use ui-council; for a codebase-wide survey use improve-codebase-architecture."
+description: Use to review a proposed design, plan, phase, diff, PR, MR or public text.
 ---
 
-# Reviewing changes
+# Review a change
 
-Establish what the change must accomplish from the original request, agreed architectural decisions and existing contracts. Respect later decisions the user approved. Treat the author's design as a proposal.
+Start with the requested outcome, exclusions, accepted decisions and existing contracts. Respect later decisions the owner approved. Treat the author's design as a proposal. If the request is missing, state what you cannot verify. Review only. Do not edit or post without permission.
 
-If there's a plan, could someone implement it exactly and still miss the goal? Show the unmet requirement and the consequence. Distinguish an agreed deferral from a dropped requirement and a completed phase from a completed goal. If the original request is unavailable, say what you couldn't verify.
+## Pick the assignment
 
-Follow relevant callers, tests and alternative implementations beyond the diff within the authorized scope. Review only: don't edit or post without permission.
+| Assignment | Question to answer |
+|---|---|
+| Design | Can a real caller handle success and failure within the agreed boundaries? For a conformance-only brief use [checking-architecture](../checking-architecture/SKILL.md). |
+| Plan | Could someone implement every task and still miss the goal? Trace each criterion to its owner, prerequisite, task and distinguishing check. Flag an unapproved deferral. |
+| Phase | Does the real path fulfill the brief? Trace a caller past the diff and inspect any tests, fallback or old implementation that could hide a shortcut. |
+| Integrated change | Does the complete change deliver the original outcome? Inspect affected callers, tests and alternatives across the full diff, including earlier phases. |
+| Public text | Can readers act on the instructions? Check each consequential claim against its source. |
 
-## Reviewer prompts
+**Assigned reviewer.** Answer only the assigned question or specialist prompt. Apply [conformance checks](../checking-architecture/SKILL.md) to affected decisions in focused plan and phase reviews. Return findings and evidence limits to the coordinator. Do not delegate or issue a merge verdict. Stop here.
 
-- [Correctness](references/correctness.md): What would break, and would the tests notice?
-- [Architecture](references/architecture.md): Who owns each decision, and what must callers know?
-- [Deletion](references/deletion.md): What could we avoid building or keeping?
+## Coordinator
 
-**Assigned reviewer:** Use only your assigned prompt. Return findings and limits to the coordinator. Don't delegate or issue a merge verdict. Stop here.
+Respect narrower requests. Review a low-risk local fix yourself. During [coordinated work](../workflow/SKILL.md), assign one fresh reviewer per design, plan or intermediate phase. For a small feature, one independent reviewer can cover the integrated change. Combine the last phase and integrated review when they cover the same revision.
 
-## Coordinator only
+For substantial integrated changes or a substantial standalone review, use three independent reviewers. Run them in parallel if available, or in separate fresh sessions. Judge substance by consequences. Treat changes to authorization or data integrity as substantial even when the diff is one line. Review the complete MR or PR before merge.
 
-Respect narrower requests. Review a local fix yourself. For public text, check claims and what readers are told to do. Judge code and design changes by consequences: even a one-line permission change can be substantial.
+- [Correctness](references/correctness.md) checks reachable failures and whether tests detect them.
+- [Architecture](references/architecture.md) checks decision conformance, ownership and what callers must know.
+- [Deletion](references/deletion.md) checks which code could disappear and what must survive.
 
-For substantial changes, **spawn three independent subagents in parallel**, one per prompt. For an MR or PR, review the complete change before merge, not each commit. Give each reviewer the original request and relevant decisions with excerpts or references they can access. If there's a plan, include it and ask each reviewer to check the plan itself against that intent. Include the same scope, base and head revisions or proposal, constraints and access limits. Explicitly assign one reviewer role and link its prompt. Keep their findings independent.
+Give each reviewer the original request, current decisions, plan if present, exact scope, same base and head or proposal version, and access limits. Assign one prompt each. Keep their findings independent. Replace a missing reviewer if possible. If any required report is missing, identify the gap, prepare a [handoff](../workflow/references/handoff.md) and withhold the verdict. A self-check does not replace an independent reviewer.
 
-Collect all three reports. Replace a missing reviewer if possible. If you can't run the panel, report the gap and withhold the pre-merge verdict. Don't combine the three roles into a solo review.
+## Resolve findings
 
-## Reporting
+Verify findings against the artifact. Combine reports with the same cause. Settle disagreements by checking the disputed behavior or contract. Lead with the most consequential finding. Cite the file or task, violated obligation, concrete failure or maintenance cost and smallest defensible correction. Separate pre-existing issues, suggestions and open questions.
 
-Verify findings against the artifact. Combine findings with the same cause. Resolve disagreements by checking the disputed behavior or contract, not by voting.
-
-Lead with the most consequential finding. Give its location, concrete failure or maintenance cost, and the smallest correction you can defend. Separate defects from simplifications and open questions. Identify pre-existing problems as such.
-
-If nothing material survives, say so and name what you checked. Recheck fixes where they could change the verdict.
+If nothing material survives, say what you checked and what remains uncertain. Recheck corrections where they can change the verdict. During coordinated work, return the finding and affected step to the [workflow coordinator](../workflow/references/routes.md). Leave retries and scope changes to that coordinator.

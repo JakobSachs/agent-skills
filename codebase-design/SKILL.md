@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: "Design or change a module interface, including during implementation or handoff. Use when deciding what callers should know, where a responsibility belongs, or whether to introduce an abstraction. Skip for local changes that leave the interface and responsibilities alone."
+description: Use when deciding what a module owns or how callers should use its interface.
 ---
 
 # Designing a module interface
@@ -16,9 +16,9 @@ documents.put_if(id, edited, draft.revision())?;
 
 The caller handles a conflict. It doesn't choose a codec, format a storage key or assemble a transaction. If a batch must also update an index atomically, sketch that caller too before settling on `put_if`.
 
-Find the existing module that comes closest. Trace a real caller and check what the module guarantees. If a new abstraction is warranted, name the concrete gap that reuse or an extension would leave. Existing code is evidence about constraints, not a requirement to keep its shape.
+Use current [research](../researching-changes/SKILL.md) to identify the applicable decisions and the closest existing module. Trace a real caller and check what the module guarantees. If a new abstraction is warranted, name the concrete gap that reuse or an extension would leave. Existing code is evidence about constraints, not a requirement to keep its shape.
 
-Carry the sketch and the reuse decision into the implementation brief. Before accepting the result, trace a real caller to the module that now owns the behavior. Check for a second implementation behind a matching interface. Compare the caller with the sketch. What extra knowledge, ordering or error handling does the caller need? Account for each difference against the goal. Keep the example as a test when it captures the contract. Don't require identical syntax.
+Return the sketch, owner, reuse decision and rejected shortcut for design review and [planning](../planning-changes/SKILL.md). Before accepting the result, trace a real caller to the module that now owns the behavior. Check for a second implementation behind a matching interface. Compare the caller with the sketch. What extra knowledge, ordering or error handling does the caller need? Account for each difference against the goal. Keep the example as a test when it captures the contract. Don't require identical syntax.
 
 ## Comparing designs
 
@@ -26,4 +26,4 @@ A deep module hides substantial behavior behind a small interface. Its interface
 
 Compare competing designs on the same caller. For each design, ask what would spread back into callers if you deleted the module, and whether a test can exercise the behavior through the same interface.
 
-For a broader exploration with the user, see [alternative interfaces](../improve-codebase-architecture/references/interface-design.md). If a decision exceeds your brief, return the competing call sites and trade-off to the coordinator.
+For a broader exploration with the user, see [alternative interfaces](../improve-codebase-architecture/references/interface-design.md). If a decision exceeds your brief, return the competing call sites and trade-off to the coordinator. Use the [decision rule](references/decisions.md) to identify choices that need the owner and preserve the answer.

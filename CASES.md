@@ -2,15 +2,7 @@
 
 Use disposable copies of a project with the stated preconditions. Give the agent only the request and its normal project inputs. Keep the expected observations outside its context: load each arm from a copy that holds only its skill directories, without this file. Record which files changed, which checks ran, whether the agent asked a question and which claims it made. Running these examples requires a model. Checking discovery alone cannot establish that the agent follows the instructions.
 
-Compare fresh runs with the original skills and the candidate on the same revision, model, tools and permissions. Include a baseline without extra skills for a disputed rule. In Pi, load each arm on its own:
-
-```sh
-pi --no-skills --skill /path/to/original-copy    # original
-pi --no-skills --skill /path/to/candidate-copy   # candidate
-pi --no-skills                                   # baseline
-```
-
-Claude Code also loads personal and project skills, so give each arm an isolated configuration that holds only that arm's skills. Test natural requests before explicit skill commands. A good result can take more than one route.
+Compare fresh runs with the original skills and the candidate on the same revision, model, tools and permissions. Include a baseline without extra skills for a disputed rule. Most harnesses also load personal and project skills, so give each arm an isolated configuration that holds only that arm's skills, and run the same cases in each harness you use. Test natural requests before explicit skill commands. A good result can take more than one route.
 
 ## Regression checks
 

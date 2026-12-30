@@ -9,11 +9,11 @@ For a brief alone, return the brief and stop. Before assigning implementation, a
 
 ## Decide what can progress independently
 
-If delegating is unavailable or costs more than it saves, do the work yourself when it's within your assignment. If a required independent review is unavailable, return a populated review brief (`references/brief.md` in the `reviewing-changes` skill) and leave the verdict pending.
+Delegating unavailable ∨ costs more than it saves → do the work yourself when it's within your assignment. Required independent review unavailable → return a populated review brief (`references/brief.md` in the `reviewing-changes` skill) and leave the verdict pending.
 
 Delegate when permitted and a separate perspective, specialized capability or parallel work would help. Take reserved choices to the user or whoever assigned your work, settle shared contracts within your authority and check each result yourself.
 
-Give one worker a decision and its callers. If two workers would invent the same interface, settle it first or keep that change together. For concurrent edits, use isolated workspaces or disjoint files, including generated outputs. Sequence overlapping writes.
+Give one worker a decision and its callers. Two workers would invent the same interface → settle it first or keep that change together. For concurrent edits, use isolated workspaces or disjoint files, including generated outputs. Sequence overlapping writes.
 
 ## Give the worker a bounded outcome
 
@@ -25,9 +25,9 @@ Keep brief and report files free of secrets, in a scratch or other authorized lo
 
 Every brief must state the stopping rule explicitly, even if the host also injects one: **Your final reply ends the assignment. Keep working until you have completed the entire assigned scope and run the required checks. A checkpoint is not a final reply.** Also tell the worker to recover from routine setbacks and, if one item is genuinely blocked, finish the other authorized work before replying. It may stop early only for cancellation, a capability or permission limit, or a decision it cannot safely make. A blocked final reply names what remains and the exact unblock needed.
 
-If a requirement conflicts with a test, ask for the smallest example showing both expectations. A demonstrated contradiction is useful, but not a completed fix.
+Requirement conflicts with a test → ask for the smallest example showing both expectations. A demonstrated contradiction is useful, but not a completed fix.
 
-Keep inputs under review fixed while unrelated work continues. If a discovery changes another assignment, update it before the worker relies on a stale assumption. Resume a worker for continuity, or use a fresh reviewer for an independent challenge.
+Keep inputs under review fixed while unrelated work continues. Discovery changes another assignment → update it before the worker relies on a stale assumption. Resume a worker for continuity, or use a fresh reviewer for an independent challenge.
 
 ## Fan out one task
 
@@ -35,8 +35,8 @@ When the same instructions apply to many units, such as tests, files or director
 
 ## Accept the result
 
-Inspect the actual diff, including new files, tests and build settings. A job marked complete may have stopped after investigation. After a stop or timeout, check the workspace for partial edits before reassigning or redoing the task. Look for skipped cases, widened limits, fixture special cases and fallbacks that hide the old path. If a test changed, find where its original guarantee survives. Run the decisive check on the version you're accepting, confirm the intended cases ran, and derive the expected result from the requirement or a known-good example.
+Inspect the actual diff, including new files, tests and build settings. A job marked complete may have stopped after investigation. After a stop or timeout, check the workspace for partial edits before reassigning or redoing the task. Look for skipped cases, widened limits, fixture special cases and fallbacks that hide the old path. Test changed → find where its original guarantee survives. Run the decisive check on the version you're accepting, confirm the intended cases ran, and derive the expected result from the requirement or a known-good example.
 
 For a bug fix, refactor or investigation, also run its [acceptance check](references/acceptance.md) before accepting: what to compare, and an example of a result that passes the obvious test but is wrong.
 
-For consequential changes, keep a baseline outside the worker's edits. If the result could be tailored to the examples, choose a fresh case within scope. Recheck the assembled revision. For a demonstrated violation, return the counterexample and broken guarantee. For missing evidence, name the unresolved claim and the check needed. Don't send the same task back with more pressure and no new lead.
+For consequential changes, keep a baseline outside the worker's edits. Result could be tailored to the examples → choose a fresh case within scope. Recheck the assembled revision. Demonstrated violation → return the counterexample and broken guarantee. Missing evidence → name the unresolved claim and the check needed. Don't send the same task back with more pressure and no new lead.

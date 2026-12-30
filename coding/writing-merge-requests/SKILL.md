@@ -14,7 +14,7 @@ First read the diff, commits, ticket and any earlier description.
 - Describe the net change against the merge target. Mention history from inside the branch only where it changes what reviewers should check.
 - Check commit messages, design notes and earlier descriptions against the diff; they are only claims.
 - Preserve the facts a reviewer needs to evaluate the change.
-- Never supply a reason the sources don't state. If a missing one affects the review, ask the user or the change's author. If you can't ask, leave a visible question in its place and mention it at handover.
+- Never supply a reason the sources don't state. Missing one affects the review → ask the user or the change's author. Can't ask → leave a visible question in its place and mention it at handover.
 - Keep a human-written note at the top of an existing description byte for byte.
 
 ## Choose the detail reviewers need
@@ -39,7 +39,7 @@ Write for someone who knows the product but not this week's work.
 
 - Name things by what they are ("the nightly cleanup job", not `sweep_v2`). Introduce a new term once in plain words and keep it, including in the title.
 - Name a file, function or class iff the reader acts on it, such as a setting, command or log line to search. Link a file that matters with words, pinned to a commit.
-- Title in the repository's commit style or, if none is visible, an imperative sentence in sentence case.
+- Title: repository's commit style; none visible → imperative sentence in sentence case.
 - Bold at most one fact per section: the outcome, key number or risk. Code formatting only for what the reader types or searches.
 - Don't restate the diff. No `@` mentions, no names of managers or escalations. AI attribution only if the repository requires it.
 
@@ -48,6 +48,6 @@ For the prose pass, use the `writing-naturally` skill, but keep the required ord
 ## Before uploading or posting
 
 1. Before sharing text or images, confirm authorization for the action, audience and destination. Check both for secrets, customer data, real user names, internal URLs and local file paths. An upload may be accessible separately from a private MR. Keep draft images local and leave placeholders.
-2. Check each claim against the diff, not only the document that states it. Label each check by who ran it, in words that stay true after the author posts the text. Tick a box only for a result you saw. Without evidence, mark the status unknown.
+2. Check each claim against the diff, not only the document that states it. Label each check by who ran it, in words that stay true after the author posts the text. Tick a box only for a result you saw. No evidence → status unknown.
 3. Read the What and Why alone. Can a reviewer tell what changed and why?
 4. Check visuals against the described behavior locally. Use a forge preview only when sharing there is authorized.

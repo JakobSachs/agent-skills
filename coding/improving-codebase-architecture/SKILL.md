@@ -9,7 +9,7 @@ Find where a rule is hard to change or test, and name a cost the reader can veri
 
 ## 1. Explore
 
-Read the project's domain terms and decision records first, and use names the team recognizes. If a candidate conflicts with an accepted decision, explain the cost that might justify reopening it.
+Read the project's domain terms and decision records first, and use names the team recognizes. Candidate conflicts with an accepted decision → explain the cost that might justify reopening it.
 
 Walk the code, delegating independent searches only when permitted and useful. Look for:
 
@@ -24,11 +24,11 @@ Apply the deletion test to each suspect: a module is a pass-through iff deleting
 
 ## 2. Rank the candidates
 
-Use the requested format. Explain a short list directly. When several diagrams help and file output is permitted, create a self-contained [HTML report](references/html-report.md) in an authorized location and return a file or accessible link. If file output is unavailable, compare in the reply and name any requested artifact still missing.
+Use the requested format. Explain a short list directly. When several diagrams help and file output is permitted, create a self-contained [HTML report](references/html-report.md) in an authorized location and return a file or accessible link. File output unavailable → compare in the reply and name any requested artifact still missing.
 
-Rank by the cost a change would remove. For each candidate, show what callers must know today, which module would own that and how to [test its dependencies](references/deepening.md). Explain why the first is the best starting point.
+Rank by the cost a change would remove. ∀ candidate: show what callers must know today, which module would own that and how to [test its dependencies](references/deepening.md). Explain why the first is the best starting point.
 
-If asked only for candidates, stop here. If the user selected one or delegated the choice, continue within that scope. Otherwise ask which to explore.
+Asked only for candidates → stop. User selected one ∨ delegated the choice → continue within that scope. Else ask which to explore.
 
 ## 3. Explore the chosen candidate
 

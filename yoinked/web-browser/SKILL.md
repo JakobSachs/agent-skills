@@ -25,9 +25,9 @@ If `start.js` can't find a browser, as on Linux by default, see [choosing a brow
 ./scripts/stop.js                              # stop the browser on the current port
 ```
 
-The port is 9222, or `BROWSER_DEBUG_PORT` if set for every command. Another port doesn't give you a second browser, because all sessions share one profile. If start reports the profile in use, find out whether another session owns that browser before stopping it. If another program holds the port, leave it running and choose a different port.
+The port is 9222, or `BROWSER_DEBUG_PORT` if set for every command. Another port doesn't give you a second browser, because all sessions share one profile. Start reports the profile in use → find out whether another session owns that browser before stopping it. Another program holds the port → leave it running and choose a different port.
 
-The profile is `~/.cache/agent-web/browser/fresh-profile`, never the user's Chrome profile. Commands refuse to connect unless a browser using it owns the port, a check that needs `lsof` or `ss`. Cookies and logins persist until you reset the profile. If a site needs a login, start a visible window and let the user sign in themselves.
+The profile is `~/.cache/agent-web/browser/fresh-profile`, never the user's Chrome profile. Commands refuse to connect unless a browser using it owns the port, a check that needs `lsof` or `ss`. Cookies and logins persist until you reset the profile. Site needs a login → start a visible window and let the user sign in themselves.
 
 Stop the browser when you're done: while it runs, any program on the machine can control it through the debugging port.
 

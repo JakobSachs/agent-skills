@@ -10,7 +10,7 @@ Find what cost time or let a mistake through, and propose the smallest change to
 
 ## Read what happened
 
-Use the session the user names, or the current one. Where the host exposes the record, read it, including tool calls, failures and user corrections. If only a summary survives, say so and don't reconstruct details. Logs can hold secrets and private data: quote only what a finding needs and keep them out of shared files.
+Use the session the user names, or the current one. Where the host exposes the record, read it, including tool calls, failures and user corrections. Only a summary survives → say so and don't reconstruct details. Logs can hold secrets and private data: quote only what a finding needs and keep them out of shared files.
 
 Name the moment each candidate cost something. "The agent edited the generated client twice before finding the schema" is a finding. "The docs could be clearer" isn't.
 
@@ -31,4 +31,4 @@ For project instructions such as AGENTS.md, follow the agent context guidance in
 
 ## Report
 
-List proposals costliest problem first, each with session evidence, the change, where it goes and how you'd know it worked. Say when a problem is unlikely to recur. If the session went well, say so and stop.
+List proposals costliest problem first, each with session evidence, the change, where it goes and how you'd know it worked. Say when a problem is unlikely to recur. Session went well → say so and stop.

@@ -19,7 +19,7 @@ match documents.put_if(id, edited, draft.revision()) {
 }
 ```
 
-The second submits 7 and gets a conflict; fetching the latest revision just before saving could overwrite the first edit. The caller handles the conflict; the module owns encoding, keys and transactions. If a batch must also update an index atomically, sketch that caller too.
+The second submits 7 and gets a conflict; fetching the latest revision just before saving could overwrite the first edit. The caller handles the conflict; the module owns encoding, keys and transactions. Batch that must also update an index atomically → sketch that caller too.
 
 Use current [research](../investigating-a-codebase/SKILL.md) to find applicable decisions and the closest existing module. Trace a real caller and check the module's guarantees. Justify a new abstraction by the concrete gap that reuse or extension would leave. Existing code is evidence about constraints, not a shape to keep.
 
@@ -31,7 +31,7 @@ An interface includes every rule callers must remember. A deep module hides subs
 
 Compare designs on the same caller. For each, ask what would spread back into callers if you deleted the module, and whether a test can exercise the behavior through the same interface.
 
-To explore more broadly with the user, see [alternative interfaces](../improving-codebase-architecture/references/interface-design.md). If a decision exceeds your brief, show its owner the competing call sites and trade-off. The [decision rule](references/decisions.md) identifies choices that need the user and how to preserve the answer.
+To explore more broadly with the user, see [alternative interfaces](../improving-codebase-architecture/references/interface-design.md). Decision exceeds your brief → show its owner the competing call sites and trade-off. The [decision rule](references/decisions.md) identifies choices that need the user and how to preserve the answer.
 
 ## Check the implemented interface
 

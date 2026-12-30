@@ -17,7 +17,7 @@ Defaults for new code where the project has no established convention. In review
 - Design domain types before functions. Default to frozen, slotted dataclasses, preferably with immutable containers as fields. Use `NewType` for identities or units that shouldn't mix, `Literal` or `StrEnum` for fixed vocabularies, and a union of records for workflow states with different data.
 - Type function signatures and record fields. Avoid `Any` in the core. Use PEP 695 type aliases and generics.
 - Parse and validate at the boundary, then trust typed values in the core. Keep domain types separate from database rows and wire formats. Pydantic is for boundary models, not the default domain record.
-- Return expected failures as typed values, handled with `match` and `assert_never` ([example](references/design-patterns.md)). Use `None` for ordinary absence that needs no reason. Let startup errors and infrastructure faults raise. Translate expected outcomes into HTTP responses or exit codes at the outer edge.
+- Return expected failures as typed values, handled with `match` and `assert_never` ([example](references/design-patterns.md)). Ordinary absence with no reason needed → `None`. Startup errors and infrastructure faults → raise. Translate expected outcomes into HTTP responses or exit codes at the outer edge.
 
 ## Structure and effects
 

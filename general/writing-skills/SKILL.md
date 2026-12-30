@@ -27,7 +27,7 @@ Describe the goal, not a shared activity such as reading code: “Trace producti
 
 ## Write for decisions
 
-Use `iff`, ∀, ∧, ≥ and ⊆ where they are exact and shorter. Keep permission limits in words: "only if" is not `iff`.
+Use `iff`, ∀, ∧, ∨, →, ≠, ≥ and ⊆ where they are exact and shorter. Keep permission limits in words: "only if" is not `iff`.
 
 Make the first decision clear. Specify the inputs that matter, the evidence to return and when to stop. Prescribe an order only where changing it costs something. Where judgment matters, give a reason and a contrasting example.
 

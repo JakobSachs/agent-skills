@@ -18,7 +18,7 @@ Defaults for new code where the project has no established convention. In a loca
 - Redact secrets in `Debug`. Require an explicit call for the raw value.
 - Use `thiserror` when callers need to distinguish failures. Match variants or codes, not message text.
 - Use `anyhow` at the application boundary. Name the failed operation and preserve the source error.
-- After a write times out, check by the original operation ID whether it committed. If you can't tell, return an explicit unknown outcome. Retry only when the contract makes it safe.
+- After a write times out, check by the original operation ID whether it committed. Can't tell → return an explicit unknown outcome. Retry only when the contract makes it safe.
 - Reserve `unwrap` and `expect` for tests and provably infallible cases.
 
 ## Structure and ownership

@@ -15,6 +15,6 @@ For review alone, report findings and leave fixes to the implementer. Start with
 
 ## Coverage review
 
-Compare the [promised outcomes](../planning-changes/references/acceptance.md) and any test map with the actual assertions and run results at the reviewed revision. Inspect the failure path. Distinguish a missing requirement, a missing test and an unrun check. If a fixture bypasses production wiring, report which guarantee remains unverified.
+Compare the [promised outcomes](../planning-changes/references/acceptance.md) and any test map with the actual assertions and run results at the reviewed revision. Inspect the failure path. Distinguish a missing requirement, a missing test and an unrun check. Fixture bypasses production wiring → report which guarantee remains unverified.
 
 Report which criteria the evidence supports, disproves or leaves open. Before recommending [removal of duplicate tests](../reviewing-changes/references/deletion.md), identify the distinct failure each catches. For a bounded search, generator calibration or a bug-hunting campaign, see [proptest-praxis](../proptest-praxis/SKILL.md).

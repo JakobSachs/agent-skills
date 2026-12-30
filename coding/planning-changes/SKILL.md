@@ -21,6 +21,6 @@ Schedule one real caller first, with the check that must pass before others migr
 
 ## Check the plan before relying on it
 
-Apply the [reviewer's questions](references/acceptance.md). If the project can't observe the promised result, include the smallest missing test support or describe the gap and its consequence. Get a decision when the remedy changes scope or leaves a required guarantee unresolved.
+Apply the [reviewer's questions](references/acceptance.md). Promised result unobservable → include the smallest missing test support, or describe the gap and its consequence. Remedy changes scope ∨ leaves a required guarantee unresolved → get a decision.
 
 Seek independent [review](../reviewing-changes/SKILL.md) before an expensive commitment, such as a migration with no easy rollback. Correct an invalid design before rearranging tasks around it.

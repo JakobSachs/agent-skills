@@ -9,21 +9,21 @@ Assess what helps or obstructs the main task. Keeping the design may be the best
 
 ## Reviewers
 
-Use independent reviewers when permitted, on different models if available. Separate fresh-context instances of one model can form a panel, but say they share a model and don't present their agreement as independent confirmation. Label one reviewer's result a single review; if the request requires more, leave the council verdict pending.
+Use independent reviewers when permitted, on different models if available. Separate fresh-context instances of one model can form a panel, but say they share a model and don't present their agreement as independent confirmation. Label one reviewer's result a single review; request requires more → leave the council verdict pending.
 
-If no independent reviewer can participate, prepare the evidence and brief for another session, report your own observations separately and stop, marking independent review pending. Share only authorized material and obscure sensitive content.
+No independent reviewer can participate → prepare the evidence and brief for another session, report your own observations separately and stop, marking independent review pending. Share only authorized material and obscure sensitive content.
 
 ## Run a round
 
 1. **Contract.** Settle the build or route, audience, tasks, viewport/theme/state matrix, and whether fixing is authorized. Without a matrix, propose a small window, a fullscreen window and a phone. Ask only about gaps that would change the work.
 2. **Evidence.** Use supplied captures or make authorized ones for common journeys, including loading, errors and open menus. Look at every capture yourself before dispatch, checking legibility at native size. Record a manifest of the reviewed version, capture paths and hashes, states, dimensions and missing evidence. Keep that snapshot fixed until every reviewer finishes.
 3. **Brief.** Give each reviewer the same [brief](references/reviewer-brief.md), evidence and rubric as accessible files or attachments. Include the audience, tasks and fixed requirements. Omit change history, desired verdict, prior scores and pass threshold. If a screenshot reveals the argument for the design, replace it or disclose the exposure.
-4. **Collect.** Keep reviewers independent. Accept direct replies or give each a unique authorized report destination, separately from the common brief. If a required report is missing, seek a permitted replacement on the same snapshot or report partial findings and keep the verdict pending.
-5. **Synthesize.** Once the reviews are in, read [synthesis and report](references/synthesis.md) for how to weigh them, the design diagnosis and the report format. If a substantial visual direction is open, agree it with the user before implementing.
+4. **Collect.** Keep reviewers independent. Accept direct replies or give each a unique authorized report destination, separately from the common brief. Required report missing → seek a permitted replacement on the same snapshot or report partial findings and keep the verdict pending.
+5. **Synthesize.** Once the reviews are in, read [synthesis and report](references/synthesis.md) for how to weigh them, the design diagnosis and the report format. Substantial visual direction open → agree it with the user before implementing.
 6. **Follow-up.** For authorized changes, preserve the prior version, fix shared components where appropriate and recapture affected views. Report outstanding verification. Another scored review is a new round.
 
 ## Gates
 
-By default, ∀ reviewer the request asks for and ∀ of the six axes: score ≥ 9.0/10, with no unresolved material inconsistency in typography, spacing, materials, states or responsive rules. The six axes are in [the checklist](references/checklist.md). The same gate applies when one reviewer satisfies the request. The user can change it. If two consecutive rounds don't raise a failing axis, stop and bring the user the scores, the remaining disagreement and a recommendation.
+By default, ∀ reviewer the request asks for and ∀ of the six axes: score ≥ 9.0/10, with no unresolved material inconsistency in typography, spacing, materials, states or responsive rules. The six axes are in [the checklist](references/checklist.md). The same gate applies when one reviewer satisfies the request. The user can change it. 2 consecutive rounds without raising a failing axis → stop and bring the user the scores, the remaining disagreement and a recommendation.
 
-Accessibility is a separate, evidence-based check. Screenshots and source don't certify keyboard, touch, contrast or screen-reader behavior, so list what was untested. Missing scores, evidence or checks mean not yet accepted.
+Accessibility is a separate, evidence-based check. Screenshots and source don't certify keyboard, touch, contrast or screen-reader behavior, so list what was untested. Missing score ∨ evidence ∨ check → not yet accepted.

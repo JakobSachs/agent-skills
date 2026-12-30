@@ -12,7 +12,7 @@ Leave building to a later task unless the user asked for it and the map's notes 
 
 ## Keep the map in files
 
-Default to local Markdown in the project's place for plans, or else `wayfinder/<effort>/`, with a `map.md` and one file per ticket under `tickets/`. If project writes are out of scope, ask where to keep it. Use an issue tracker only when the user asks: the map becomes a parent issue, and the tracker's child, assignee and blocking features replace the ticket fields.
+Default to local Markdown in the project's place for plans, or else `wayfinder/<effort>/`, with a `map.md` and one file per ticket under `tickets/`. Project writes out of scope → ask where to keep it. Use an issue tracker only when the user asks: the map becomes a parent issue, and the tracker's child, assignee and blocking features replace the ticket fields.
 
 Answers live in tickets, with a one-line gist in the map. Refer to tickets by title, not number, when talking to the user.
 
@@ -21,14 +21,14 @@ Write a ticket once you can state its question precisely, even if blocked. Until
 ## Choose how a ticket gets answered
 
 - **Interview.** The default. Use the `clarifying-requirements` skill. Never supply the user's side of the conversation.
-- **Research.** A fact outside the project decides the question. Use the `checking-external-claims` skill. If the finding leaves a choice, open an interview ticket blocked by this one.
+- **Research.** A fact outside the project decides the question. Use the `checking-external-claims` skill. Finding leaves a choice → open an interview ticket blocked by this one.
 - **Prototype.** The user needs to see how something looks or behaves. Build the cheapest throwaway that shows the difference, link it and get their reaction.
 - **Task.** A decision needs something done first, such as getting service access or loading sample data. Do it if authorized, or give the user exact steps. Record what later tickets need, but never a secret's value.
 
 ## Start a map
 
 1. Settle the destination with the user first, because it sets the scope.
-2. Collect open decisions across the whole effort before exploring any in depth. If they'd fit in one session, say no map is needed and suggest the `planning-changes` skill.
+2. Collect open decisions across the whole effort before exploring any in depth. They'd fit in one session → say no map is needed and suggest the `planning-changes` skill.
 3. Write the map and tickets following [creating the files](references/new-map.md), which has both file templates and the order to fill them in.
 4. Resolve research tickets now if useful; they're independent, so delegate them with the `delegating-work` skill where the host permits, one ticket file per worker.
 5. Show the user the map and stop, leaving other tickets for later sessions.
@@ -36,9 +36,9 @@ Write a ticket once you can state its question precisely, even if blocked. Until
 ## Continue a map
 
 1. Read the map, then only the tickets you need.
-2. Take the ticket the user names, or the first that is open, unblocked and unclaimed. Mark it claimed, with the date, before working, since other sessions may share the map. If a claim looks abandoned, ask the user whether to take it over.
+2. Take the ticket the user names, or the first that is open, unblocked and unclaimed. Mark it claimed, with the date, before working, since other sessions may share the map. Claim looks abandoned → ask the user whether to take it over.
 3. Settle it. Except for research, settle one ticket per session, so each decision gets the user's full attention. Follow the decision guidance in the `designing-module-interfaces` skill for what needs the user and what to record.
-4. Write the answer, close the ticket and add its line to the map. If the project keeps decision records, link the record, don't copy it.
+4. Write the answer, close the ticket and add its line to the map. Project keeps decision records → link the record, don't copy it.
 5. Update what the answer changed. Turn newly clear questions into tickets and remove them from **Not yet clear**. Close tickets it put out of scope, and reopen or correct decisions it contradicts.
 
-If tickets remain but all are claimed or blocked, report what they're waiting for. If none remain but **Not yet clear** has entries, work through those with the user. When both are empty, summarize the route and hand it to the `planning-changes` skill or whatever the destination calls for.
+Tickets remain ∧ all claimed or blocked → report what they're waiting for. 0 tickets ∧ **Not yet clear** non-empty → work through it with the user. Both empty → summarize the route and hand it to the `planning-changes` skill or whatever the destination calls for.

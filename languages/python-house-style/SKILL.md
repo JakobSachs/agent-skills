@@ -29,4 +29,4 @@ Use these defaults for new code where the project has no established convention.
 ## Tests and changes
 
 - Start with Hypothesis for invariants, round trips, and operation sequences. Use named examples for specific behavior and regressions. Use real database engines for claims about database semantics; use hand-written fakes and builders for controlled failures and inputs.
-- Compare whole values and name tests for the behavior they protect. For fixtures, oracles, and flaky checks, see [writing-tests](../writing-tests/SKILL.md).
+- Compare whole values and name tests for the behavior they protect. For fixtures, oracles, and flaky checks, see the `writing-tests` skill.

@@ -30,4 +30,4 @@ If a disposable instance is available, try long, missing and malformed content b
 
 Search hits such as `any`, `ts-ignore`, `!important`, `z-index`, `setTimeout`, `localStorage` or effect hooks are leads. Read the surrounding code before reporting one.
 
-Rank the main findings by user impact. Give each a location, a reachable example and the smallest useful correction. Then list minor defects briefly. Don't return a filled-in checklist. Label what you observed running and what you inferred from source. For a diff against a request, [reviewing-changes](../reviewing-changes/SKILL.md) sets the process and report.
+Rank the main findings by user impact. Give each a location, a reachable example and the smallest useful correction. Then list minor defects briefly. Don't return a filled-in checklist. Label what you observed running and what you inferred from source. For a diff against a request, the `reviewing-changes` skill sets the process and report.

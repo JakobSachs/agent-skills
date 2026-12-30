@@ -5,13 +5,11 @@ description: "Phrase your own chat answers, explanations and progress updates to
 
 # Communicating in chat
 
-Start with the answer or what happened. Use words you'd say to a colleague. Explain unfamiliar terms and preserve the commands, guarantees and uncertainty that matter.
+Start with the answer or what happened, in words you'd use with a colleague. Explain unfamiliar terms. Preserve the commands, guarantees and uncertainty that matter. Cut stock openings, invented objections and summaries that repeat the answer. Keep a simple reply conversational.
 
-Cut stock openings, invented objections and summaries that repeat the answer. Keep a simple reply conversational.
+Send progress updates only for a result, a blocker or a decision the user must make. Say what you checked when it affects the claim. Passing tests don't tell you what's running in production.
 
-Send progress updates for a result, a blocker, or a decision the user needs to make. Skip routine activity. Say what you checked when it affects the claim, and keep uncertainty that matters. Passing tests don't tell you what's running in production.
-
-When a piece of work ends, report it once, so it can be read without the steps that led there:
+When a piece of work ends, report it once, readable without the steps that led there:
 
 ```markdown
 [What now works, or what doesn't, in one or two sentences.]
@@ -21,4 +19,4 @@ When a piece of work ends, report it once, so it can be read without the steps t
 **Your call:** [decisions only the user can make, with a recommendation]
 ```
 
-Drop any line with nothing to say. For a small fix or a plain answer, the first sentence is enough.
+Drop any line with nothing to say. For a small fix or plain answer, the first sentence is enough.

@@ -12,4 +12,4 @@ const MAX_RETRIES: u32 = 3;
 //! may have frozen the monotonic clock.
 ```
 
-Omit comments that only name an obvious type or restate a value. Put a field's meaning by the field, and a method's contract by the method.
+Omit comments that only name an obvious type or restate a value. Document a field at the field and a method's contract at the method.

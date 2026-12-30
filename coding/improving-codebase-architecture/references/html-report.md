@@ -1,6 +1,6 @@
 # Offline architecture report
 
-Create a single HTML document with embedded styles and inline SVG. Don't make network requests or use external fonts, libraries or scripts. The template's Content-Security-Policy blocks them and inline scripts too, so an interactive control needs a deliberate `script-src`. Adapt the example below. Replace every sample name and claim with evidence from the reviewed revision. Escape repository text before inserting it in HTML or SVG.
+Create one HTML document with embedded styles and inline SVG, without network requests or external fonts, libraries or scripts. The template's Content-Security-Policy blocks these and inline scripts, so an interactive control needs a deliberate `script-src`. Replace every sample name and claim with evidence from the reviewed revision. Escape repository text before inserting it in HTML or SVG.
 
 ```html
 <!doctype html>
@@ -79,16 +79,16 @@ Give each candidate one `<article>` with:
 - a few short wins, such as "Tests hit one interface"
 - a check that could disprove the improvement, and any conflict with an accepted decision
 
-If a diagram needs a paragraph to be understood, redraw it. Put the strongest candidate first and explain why it deserves priority. Use the same names on both sides and distinguish proposals from observed behavior.
+Redraw a diagram that needs a paragraph to be understood. Put the strongest candidate first and explain why. Use the same names on both sides and distinguish proposals from observed behavior.
 
 ## Diagram patterns
 
-Choose the pattern that fits the candidate and draw it with inline SVG or styled elements.
+Draw the pattern that fits with inline SVG or styled elements.
 
 - **Call flow.** Boxes and arrows for a chain of calls. Mark a leaking dependency with a dashed stroke and a label, so color isn't the only cue.
-- **Collapse.** Before, several small modules. After, one thick-bordered module with the former parts faded inside it.
-- **Cross-section.** Stacked bands for the layers a call passes through. Before, many thin layers that each do little. After, one band named for the consolidated responsibility.
-- **Mass diagram.** Two rectangles per module, interface above implementation. A shallow module's interface is nearly as tall as its implementation. A deep module has a short interface over a tall implementation.
+- **Collapse.** Before, several small modules. After, one thick-bordered module with the former parts faded inside.
+- **Cross-section.** Stacked bands for the layers a call passes through. Before, many thin layers. After, one band named for the consolidated responsibility.
+- **Mass diagram.** Two rectangles per module, interface above implementation. They are nearly equal in height for a shallow module; a deep one has a short interface over a tall implementation.
 - **Round trips.** Lanes for the messages between caller and module, when the point is fewer calls.
 
-When a renderer is available, open the saved file offline at wide and narrow widths. Inspect the labels, arrows and reading order. If you can only inspect the source, state that visual verification remains open.
+When a renderer is available, open the saved file offline at wide and narrow widths and inspect the labels, arrows and reading order. Otherwise state that visual verification remains open.

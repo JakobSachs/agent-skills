@@ -1,6 +1,6 @@
 # Character & art direction
 
-- What distinct character does the experience convey, and is it appropriate to the product, audience and tasks?
-- Do color, imagery and material choices contribute to that direction rather than reproducing a generic visual template or adding decoration for its own sake?
+- What distinct character does the experience convey, and does it suit the product, audience and tasks?
+- Do color, imagery and materials contribute to that direction rather than follow a generic template or decorate for its own sake?
 
-Evidence: judge the rendered views against the stated direction; distinguish taste from a violated constraint. Captures alone cannot establish how users feel or recognize the brand.
+Evidence: judge rendered views against the stated direction; distinguish taste from a violated constraint. Captures alone cannot establish how users feel or recognize the brand.

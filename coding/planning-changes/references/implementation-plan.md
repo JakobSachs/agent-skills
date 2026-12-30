@@ -1,8 +1,8 @@
 # Phased implementation plans
 
-Use this format for a large change whose design is settled. It follows the phase, task, and acceptance coverage format in [Ed's implementation planning skill](https://github.com/ed3dai/ed3d-plugins/blob/0c90f4b5f0395a9281b0c78b7d463d1306d8eee9/plugins/ed3d-plan-and-execute/skills/writing-implementation-plans/SKILL.md).
+Use this format for a large change with a settled design, unless the project has its own. It follows the phase, task, and acceptance coverage format in [Ed's implementation planning skill](https://github.com/ed3dai/ed3d-plugins/blob/0c90f4b5f0395a9281b0c78b7d463d1306d8eee9/plugins/ed3d-plan-and-execute/skills/writing-implementation-plans/SKILL.md).
 
-Use the project’s plan format when available. With authorized file output, one file per independently checkable phase can help. Otherwise use sections in the reply. Give each phase enough context for someone else to pick it up. Check actual files and APIs where accessible and label any proposed interfaces or assumptions.
+With authorized file output, one file per independently checkable phase can help; otherwise use sections in the reply. Make each phase clear enough for someone else to pick up. Check actual files and APIs where accessible. Label proposed interfaces and assumptions.
 
 ```markdown
 # Feature: phase N, observable outcome
@@ -32,4 +32,4 @@ Combined checks, affected caller trace and what the next phase can rely on.
 
 For [coordinated work](../../workflow/SKILL.md), keep review results, unresolved attempts and the [next action](../../workflow/references/handoff.md) with the plan.
 
-Map each acceptance criterion to an owning phase or task, a check and an expected result, including failure cases. Keep this mapping inline or reuse the project’s coverage file. Explain any human checks. Confirm that each dependency is scheduled before its consumers.
+Map each acceptance criterion, including failure cases, to a phase or task, a check and an expected result, inline or in the project's coverage file. Explain human checks. Confirm each dependency is scheduled before its consumers.

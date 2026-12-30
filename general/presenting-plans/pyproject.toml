@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "planviz"
+version = "0.2.0"
+description = "Build one offline editorial HTML document from a declarative plan"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+planviz = "planviz.cli:main"
+
+[dependency-groups]
+dev = [
+  "hypothesis>=6.112",
+  "import-linter>=2.1",
+  "mypy>=1.13",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "ruff>=0.9",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["planviz"]
+
+[tool.ruff]
+line-length = 160
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "PERF", "PTH", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["planviz"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+branch = true
+source = ["planviz"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+
+[tool.importlinter]
+root_package = "planviz"
+
+[[tool.importlinter.contracts]]
+name = "Functional core layers"
+type = "layers"
+layers = ["planviz.cli", "planviz.render", "planviz.layout", "planviz.highlight", "planviz.parse", "planviz.markup", "planviz.metrics", "planviz.domain"]

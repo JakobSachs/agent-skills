@@ -20,7 +20,7 @@ for f in */*/SKILL.md */*/*/SKILL.md; do ln -sfn "$PWD/${f%/SKILL.md}" ~/.claude
   - `review/`, challenging a change: reviewing-changes, checking-architecture, auditing-security, writing-tests, proptest-praxis, testing-deletions
   - `languages/`: rust-house-style, python-house-style
   - `ui/`: building-frontends, designing-for-interrupted-attention, ui-council
-- **`general/`**, not necessarily about code: clarifying-requirements, checking-external-claims, delegating-work, communicating, writing-naturally, writing-skills, drawing-technical-diagrams
+- **`general/`**, not necessarily about code: clarifying-requirements, checking-external-claims, delegating-work, communicating, writing-naturally, writing-skills, drawing-technical-diagrams, presenting-plans
 - **`yoinked/`**, [adapted from other people's skills](yoinked/README.md): retro, wayfinder, wizard, librarian, summarize, web-browser
 
 ## Credits

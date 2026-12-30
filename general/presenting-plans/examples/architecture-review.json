@@ -1,0 +1,644 @@
+{
+  "version": 1,
+  "title": "Deepening Wasmkernel's session boundary",
+  "summary": "Three deepening opportunities around session commands, task lineage and the read timeline, each with a before/after diagram and the code that creates the friction.",
+  "source_note": "Sources: wasmkernel working tree on 2026-12-30, baseline 24a16c7 plus uncommitted session and task changes. Code excerpts show current implementation; after diagrams are proposals, not shipped behavior. Vocabulary follows deep-module design: interface, implementation, depth, seam, locality, leverage. Report structure adapted from Matt Pocock's improve-codebase-architecture skill.",
+  "views": [
+    {
+      "id": "command-intake",
+      "title": "Command intake spreads across four handlers",
+      "summary": "The shared admission tail repeats at each HTTP entry point; one command module gives the path a single interface.",
+      "layout": {
+        "kind": "grid",
+        "columns": 1,
+        "width": 900
+      },
+      "items": [
+        {
+          "kind": "node",
+          "id": "cmd-start",
+          "title": "start()",
+          "body": "validate hash submit",
+          "role": "warning",
+          "width": 172,
+          "at": {
+            "x": 56,
+            "y": 108
+          }
+        },
+        {
+          "kind": "node",
+          "id": "cmd-send",
+          "title": "send()",
+          "body": "validate hash submit",
+          "role": "warning",
+          "width": 172,
+          "at": {
+            "x": 244,
+            "y": 108
+          },
+          "code": {
+            "detail": "`send` ends by fingerprinting the mutation and submitting the receipt. The same tail appears in `task_action` and `stop`.",
+            "path": "ext/session-http/src/lib.rs",
+            "lines": "640-649",
+            "language": "rust",
+            "snippet": "    let mutation = ServiceMutation::Send {\n        session_id: id,\n        data,\n    };\n    let fingerprint = fingerprint(&mutation)?;\n    let admission = selectable\n        .then_some(mutation)\n        .ok_or((\"unknown_option\", \"model or effort is not configured\"));\n    let receipt = submit(request.request_id, fingerprint, admission)?;\n    Ok((StatusCode::ACCEPTED, Json(SeqResponse { seq: receipt.seq })))"
+          }
+        },
+        {
+          "kind": "node",
+          "id": "cmd-action",
+          "title": "task_action()",
+          "body": "validate hash submit",
+          "role": "warning",
+          "width": 172,
+          "at": {
+            "x": 56,
+            "y": 202
+          }
+        },
+        {
+          "kind": "node",
+          "id": "cmd-stop",
+          "title": "stop()",
+          "body": "validate hash submit",
+          "role": "warning",
+          "width": 172,
+          "at": {
+            "x": 244,
+            "y": 202
+          },
+          "code": {
+            "detail": "`stop` repeats validation, fingerprinting and `202` receipt shaping in six lines. A `SessionCommand` seam would own this sequence.",
+            "path": "ext/session-http/src/lib.rs",
+            "lines": "712-717",
+            "language": "rust",
+            "snippet": "    let request = json_body::<StopRequest>(request).await?;\n    validate_session_request(&id, &request.request_id)?;\n    let mutation = ServiceMutation::Cancel { session_id: id };\n    let fingerprint = fingerprint(&mutation)?;\n    let receipt = submit(request.request_id, fingerprint, Ok(mutation))?;\n    Ok((StatusCode::ACCEPTED, Json(SeqResponse { seq: receipt.seq })))"
+          }
+        },
+        {
+          "kind": "node",
+          "id": "session-command",
+          "title": "SessionCommand",
+          "body": "validate · fingerprint · submit · receipt",
+          "role": "kernel",
+          "width": 210,
+          "at": {
+            "x": 500,
+            "y": 150
+          },
+          "badge": "deep",
+          "state": "planned"
+        },
+        {
+          "kind": "group",
+          "id": "cmd-before",
+          "title": "Before · four handlers",
+          "members": [
+            "cmd-start",
+            "cmd-send",
+            "cmd-action",
+            "cmd-stop"
+          ],
+          "role": "warning"
+        },
+        {
+          "kind": "group",
+          "id": "cmd-after",
+          "title": "After · one interface",
+          "members": [
+            "session-command"
+          ],
+          "role": "kernel"
+        }
+      ],
+      "compact": {
+        "layout": {
+          "kind": "grid",
+          "columns": 1,
+          "width": 360
+        },
+        "items": [
+          {
+            "kind": "node",
+            "id": "cmd-start",
+            "title": "start()",
+            "body": "validate hash submit",
+            "role": "warning",
+            "width": 172,
+            "at": {
+              "x": 62,
+              "y": 84
+            }
+          },
+          {
+            "kind": "node",
+            "id": "cmd-send",
+            "title": "send()",
+            "body": "validate hash submit",
+            "role": "warning",
+            "width": 172,
+            "at": {
+              "x": 62,
+              "y": 178
+            },
+            "code": {
+              "detail": "`send` ends by fingerprinting the mutation and submitting the receipt. The same tail appears in `task_action` and `stop`.",
+              "path": "ext/session-http/src/lib.rs",
+              "lines": "640-649",
+              "language": "rust",
+              "snippet": "    let mutation = ServiceMutation::Send {\n        session_id: id,\n        data,\n    };\n    let fingerprint = fingerprint(&mutation)?;\n    let admission = selectable\n        .then_some(mutation)\n        .ok_or((\"unknown_option\", \"model or effort is not configured\"));\n    let receipt = submit(request.request_id, fingerprint, admission)?;\n    Ok((StatusCode::ACCEPTED, Json(SeqResponse { seq: receipt.seq })))"
+            }
+          },
+          {
+            "kind": "node",
+            "id": "cmd-action",
+            "title": "task_action()",
+            "body": "validate hash submit",
+            "role": "warning",
+            "width": 172,
+            "at": {
+              "x": 62,
+              "y": 272
+            }
+          },
+          {
+            "kind": "node",
+            "id": "cmd-stop",
+            "title": "stop()",
+            "body": "validate hash submit",
+            "role": "warning",
+            "width": 172,
+            "at": {
+              "x": 62,
+              "y": 366
+            },
+            "code": {
+              "detail": "`stop` repeats validation, fingerprinting and `202` receipt shaping in six lines. A `SessionCommand` seam would own this sequence.",
+              "path": "ext/session-http/src/lib.rs",
+              "lines": "712-717",
+              "language": "rust",
+              "snippet": "    let request = json_body::<StopRequest>(request).await?;\n    validate_session_request(&id, &request.request_id)?;\n    let mutation = ServiceMutation::Cancel { session_id: id };\n    let fingerprint = fingerprint(&mutation)?;\n    let receipt = submit(request.request_id, fingerprint, Ok(mutation))?;\n    Ok((StatusCode::ACCEPTED, Json(SeqResponse { seq: receipt.seq })))"
+            }
+          },
+          {
+            "kind": "node",
+            "id": "session-command",
+            "title": "SessionCommand",
+            "body": "validate · fingerprint · submit · receipt",
+            "role": "kernel",
+            "width": 210,
+            "at": {
+              "x": 50,
+              "y": 520
+            },
+            "badge": "deep",
+            "state": "planned"
+          },
+          {
+            "kind": "group",
+            "id": "cmd-before",
+            "title": "Before · four handlers",
+            "members": [
+              "cmd-start",
+              "cmd-send",
+              "cmd-action",
+              "cmd-stop"
+            ],
+            "role": "warning"
+          },
+          {
+            "kind": "group",
+            "id": "cmd-after",
+            "title": "After · one interface",
+            "members": [
+              "session-command"
+            ],
+            "role": "kernel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-lineage",
+      "title": "The task lineage rule is spread across four layers",
+      "summary": "Agent state, kernel events, projection and HTTP each carry part of the parent/worker rule; a ledger concentrates it behind one seam.",
+      "layout": {
+        "kind": "grid",
+        "columns": 1,
+        "width": 900
+      },
+      "items": [
+        {
+          "kind": "stack",
+          "id": "lineage-before",
+          "title": "Before · 4 thin layers",
+          "segments": [
+            {
+              "label": "Agent session",
+              "detail": "task_bounds + controls",
+              "weight": 1,
+              "role": "extension"
+            },
+            {
+              "label": "Kernel event",
+              "detail": "delegate-* shapes",
+              "weight": 1,
+              "role": "boundary"
+            },
+            {
+              "label": "Projection",
+              "detail": "maps task_action/result",
+              "weight": 1,
+              "role": "client"
+            },
+            {
+              "label": "HTTP lineage",
+              "detail": "re-reads child logs per view",
+              "weight": 1,
+              "role": "warning"
+            }
+          ],
+          "width": 236,
+          "height": 230,
+          "at": {
+            "x": 30,
+            "y": 34
+          },
+          "role": "warning",
+          "code": {
+            "detail": "HTTP verifies ancestry by reading the first event of a child session. Each view call builds a local cache and repeats the rule for task, worker, action and result events.",
+            "path": "ext/session-http/src/lib.rs",
+            "lines": "569-584",
+            "language": "rust",
+            "snippet": "    let known = (|| {\n        let page = wk_sdk::service::read(&ServiceRead {\n            session_id: child.to_owned(),\n            cursor: ServiceCursor::Forward { after: None },\n            limit: Some(1),\n        })\n        .ok()?;\n        let start = page.events.first()?;\n        let valid = start.kind == \"session-started\"\n            && start.data[\"from\"].as_str() == Some(parent)\n            && required_extension.is_none_or(|extension| page.session.extension == extension);\n        Some(valid)\n    })()\n    .unwrap_or(false);\n    cache.insert(key, known);\n    known"
+          }
+        },
+        {
+          "kind": "stack",
+          "id": "lineage-after",
+          "title": "After · one ledger",
+          "segments": [
+            {
+              "label": "TaskLineage",
+              "detail": "bind + cache child links · project actions · authorize reads",
+              "weight": 1,
+              "role": "kernel"
+            }
+          ],
+          "width": 236,
+          "height": 230,
+          "at": {
+            "x": 300,
+            "y": 34
+          },
+          "role": "kernel",
+          "code": {
+            "detail": "Current projection maps delegate events into task entries. The proposed TaskLineage module would own this vocabulary and the authority rule behind one interface.",
+            "path": "ext/session-http/src/projection.rs",
+            "lines": "226-245",
+            "language": "rust",
+            "snippet": "        \"delegate-start-bound\" => {\n            let data = &event.data;\n            (\n                \"task\",\n                serde_json::json!({\n                    \"coordinator_id\": data[\"coordinator_id\"].as_str(),\n                    \"parent_effect\": data[\"parent_effect\"].as_str(),\n                }),\n            )\n        }\n        \"delegate-worker-bound\" => {\n            let data = &event.data;\n            (\n                \"task_worker\",\n                serde_json::json!({\n                    \"worker_id\": data[\"worker_id\"].as_str(),\n                    \"parent_effect\": data[\"parent_effect\"].as_str(),\n                }),\n            )\n        }"
+          }
+        }
+      ],
+      "compact": {
+        "layout": {
+          "kind": "grid",
+          "columns": 1,
+          "width": 360
+        },
+        "items": [
+          {
+            "kind": "stack",
+            "id": "lineage-before",
+            "title": "Before · 4 thin layers",
+            "segments": [
+              {
+                "label": "Agent session",
+                "detail": "task_bounds + controls",
+                "weight": 1,
+                "role": "extension"
+              },
+              {
+                "label": "Kernel event",
+                "detail": "delegate-* shapes",
+                "weight": 1,
+                "role": "boundary"
+              },
+              {
+                "label": "Projection",
+                "detail": "maps task_action/result",
+                "weight": 1,
+                "role": "client"
+              },
+              {
+                "label": "HTTP lineage",
+                "detail": "re-reads child logs per view",
+                "weight": 1,
+                "role": "warning"
+              }
+            ],
+            "width": 236,
+            "height": 230,
+            "at": {
+              "x": 30,
+              "y": 30
+            },
+            "role": "warning",
+            "code": {
+              "detail": "HTTP verifies ancestry by reading the first event of a child session. Each view call builds a local cache and repeats the rule for task, worker, action and result events.",
+              "path": "ext/session-http/src/lib.rs",
+              "lines": "569-584",
+              "language": "rust",
+              "snippet": "    let known = (|| {\n        let page = wk_sdk::service::read(&ServiceRead {\n            session_id: child.to_owned(),\n            cursor: ServiceCursor::Forward { after: None },\n            limit: Some(1),\n        })\n        .ok()?;\n        let start = page.events.first()?;\n        let valid = start.kind == \"session-started\"\n            && start.data[\"from\"].as_str() == Some(parent)\n            && required_extension.is_none_or(|extension| page.session.extension == extension);\n        Some(valid)\n    })()\n    .unwrap_or(false);\n    cache.insert(key, known);\n    known"
+            }
+          },
+          {
+            "kind": "stack",
+            "id": "lineage-after",
+            "title": "After · one ledger",
+            "segments": [
+              {
+                "label": "TaskLineage",
+                "detail": "bind + cache child links · project actions · authorize reads",
+                "weight": 1,
+                "role": "kernel"
+              }
+            ],
+            "width": 236,
+            "height": 230,
+            "at": {
+              "x": 30,
+              "y": 290
+            },
+            "role": "kernel",
+            "code": {
+              "detail": "Current projection maps delegate events into task entries. The proposed TaskLineage module would own this vocabulary and the authority rule behind one interface.",
+              "path": "ext/session-http/src/projection.rs",
+              "lines": "226-245",
+              "language": "rust",
+              "snippet": "        \"delegate-start-bound\" => {\n            let data = &event.data;\n            (\n                \"task\",\n                serde_json::json!({\n                    \"coordinator_id\": data[\"coordinator_id\"].as_str(),\n                    \"parent_effect\": data[\"parent_effect\"].as_str(),\n                }),\n            )\n        }\n        \"delegate-worker-bound\" => {\n            let data = &event.data;\n            (\n                \"task_worker\",\n                serde_json::json!({\n                    \"worker_id\": data[\"worker_id\"].as_str(),\n                    \"parent_effect\": data[\"parent_effect\"].as_str(),\n                }),\n            )\n        }"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "session-timeline",
+      "title": "Detail and events expose the same read plumbing twice",
+      "summary": "Two read surfaces make cursor, projection and lineage rules public; one timeline interface hides the shared implementation.",
+      "layout": {
+        "kind": "grid",
+        "columns": 1,
+        "width": 900
+      },
+      "items": [
+        {
+          "kind": "stack",
+          "id": "timeline-before",
+          "title": "Before · wide surface",
+          "segments": [
+            {
+              "label": "Interface",
+              "detail": "detail page + live event stream",
+              "weight": 3,
+              "role": "client"
+            },
+            {
+              "label": "Implementation",
+              "detail": "separate paging + view filters",
+              "weight": 2,
+              "role": "warning"
+            }
+          ],
+          "width": 236,
+          "height": 230,
+          "at": {
+            "x": 30,
+            "y": 34
+          },
+          "role": "warning",
+          "code": {
+            "detail": "`detail` builds a history page and then filters its entries through `verified_lineage`. The live event loop below performs its own projection and lineage pass.",
+            "path": "ext/session-http/src/lib.rs",
+            "lines": "534-546",
+            "language": "rust",
+            "snippet": "    let page = wk_sdk::service::read(&ServiceRead {\n        session_id: id.clone(),\n        cursor: ServiceCursor::History {\n            before: query.before,\n        },\n        limit: Some(MAX_PAGE),\n    })\n    .map_err(call_error)?;\n    let mut history = history_page(&page.events, page.next, limit as usize);\n    let mut lineage = BTreeMap::new();\n    history\n        .entries\n        .retain(|entry| verified_lineage(&id, entry, &mut lineage));"
+          }
+        },
+        {
+          "kind": "stack",
+          "id": "timeline-after",
+          "title": "After · one timeline",
+          "segments": [
+            {
+              "label": "Interface",
+              "detail": "",
+              "weight": 1,
+              "role": "neutral"
+            },
+            {
+              "label": "Implementation",
+              "detail": "paging · projection · lineage cache",
+              "weight": 6,
+              "role": "kernel"
+            }
+          ],
+          "width": 236,
+          "height": 230,
+          "at": {
+            "x": 300,
+            "y": 34
+          },
+          "role": "kernel",
+          "code": {
+            "detail": "The streaming path projects each row and verifies lineage in its own loop. `SessionTimeline` would absorb this pass while HTTP keeps preview and reset presentation.",
+            "path": "ext/session-http/src/lib.rs",
+            "lines": "811-815",
+            "language": "rust",
+            "snippet": "                        if let Some(visible) = projection::visible(&row)\n                            && verified_lineage(&id, &visible, &mut lineage)\n                        {\n                            yield Ok(Event::default().id(visible.seq.to_string()).event(visible.event).json_data(visible.data).expect(\"JSON event serializes\"));\n                        }"
+          }
+        }
+      ],
+      "compact": {
+        "layout": {
+          "kind": "grid",
+          "columns": 1,
+          "width": 360
+        },
+        "items": [
+          {
+            "kind": "stack",
+            "id": "timeline-before",
+            "title": "Before · wide surface",
+            "segments": [
+              {
+                "label": "Interface",
+                "detail": "detail page + live event stream",
+                "weight": 3,
+                "role": "client"
+              },
+              {
+                "label": "Implementation",
+                "detail": "separate paging + view filters",
+                "weight": 2,
+                "role": "warning"
+              }
+            ],
+            "width": 236,
+            "height": 230,
+            "at": {
+              "x": 30,
+              "y": 30
+            },
+            "role": "warning",
+            "code": {
+              "detail": "`detail` builds a history page and then filters its entries through `verified_lineage`. The live event loop below performs its own projection and lineage pass.",
+              "path": "ext/session-http/src/lib.rs",
+              "lines": "534-546",
+              "language": "rust",
+              "snippet": "    let page = wk_sdk::service::read(&ServiceRead {\n        session_id: id.clone(),\n        cursor: ServiceCursor::History {\n            before: query.before,\n        },\n        limit: Some(MAX_PAGE),\n    })\n    .map_err(call_error)?;\n    let mut history = history_page(&page.events, page.next, limit as usize);\n    let mut lineage = BTreeMap::new();\n    history\n        .entries\n        .retain(|entry| verified_lineage(&id, entry, &mut lineage));"
+            }
+          },
+          {
+            "kind": "stack",
+            "id": "timeline-after",
+            "title": "After · one timeline",
+            "segments": [
+              {
+                "label": "Interface",
+                "detail": "",
+                "weight": 1,
+                "role": "neutral"
+              },
+              {
+                "label": "Implementation",
+                "detail": "paging · projection · lineage cache",
+                "weight": 6,
+                "role": "kernel"
+              }
+            ],
+            "width": 236,
+            "height": 230,
+            "at": {
+              "x": 30,
+              "y": 290
+            },
+            "role": "kernel",
+            "code": {
+              "detail": "The streaming path projects each row and verifies lineage in its own loop. `SessionTimeline` would absorb this pass while HTTP keeps preview and reset presentation.",
+              "path": "ext/session-http/src/lib.rs",
+              "lines": "811-815",
+              "language": "rust",
+              "snippet": "                        if let Some(visible) = projection::visible(&row)\n                            && verified_lineage(&id, &visible, &mut lineage)\n                        {\n                            yield Ok(Event::default().id(visible.seq.to_string()).event(visible.event).json_data(visible.data).expect(\"JSON event serializes\"));\n                        }"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": "command-intake",
+      "heading": "1. Deepen session command intake",
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "==Strong== · Files: `ext/session-http/src/lib.rs`\n\n**Problem.** Four mutating HTTP handlers repeat validation, fingerprinting, submission and `202` shaping; only the admitted command differs."
+        },
+        {
+          "kind": "prose",
+          "text": "**Solution.** A `SessionCommand` module accepts a typed command, owns admission and fingerprinting, commits the receipt and returns `Accepted | Refused`. Handlers decode HTTP and map that result."
+        },
+        {
+          "kind": "prose",
+          "text": "**Wins.**\n\n- One admission rule\n- Four handlers shrink\n- Receipts tested once\n- Refusals stay explicit"
+        },
+        {
+          "kind": "prose",
+          "text": "**Risk.** `start` keeps its distinct `201` response and configured-agent lookup. The seam returns the outcome without flattening those checks."
+        },
+        {
+          "kind": "diagram",
+          "view": "command-intake"
+        }
+      ]
+    },
+    {
+      "id": "task-lineage",
+      "heading": "2. Concentrate task lineage in one ledger",
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "==Strong== · Files: `ext/session-http/src/lib.rs`, `ext/session-http/src/projection.rs`, `ext/agent/src/session.rs`, `ext/agent-api/src/delegation.rs`"
+        },
+        {
+          "kind": "prose",
+          "text": "**Problem.** Task ancestry is split across agent state, kernel event shapes, projection and HTTP. View filtering re-reads child sessions to verify what another layer recorded."
+        },
+        {
+          "kind": "prose",
+          "text": "**Solution.** A `TaskLineage` module owns parent/worker binding, projects task actions and results, authorizes visible entries and caches child links per read. The other layers call its interface."
+        },
+        {
+          "kind": "prose",
+          "text": "**Wins.**\n\n- One authority rule\n- Cache child links once\n- Refusals stay visible\n- Tests cover lineage alone"
+        },
+        {
+          "kind": "prose",
+          "text": "**Risk.** A refused action stays visible even when its worker link is missing. That exception belongs in the ledger interface, not in a caller filter."
+        },
+        {
+          "kind": "diagram",
+          "view": "task-lineage"
+        }
+      ]
+    },
+    {
+      "id": "session-timeline",
+      "heading": "3. Deepen the read path into one timeline",
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "==Worth exploring== · Files: `ext/session-http/src/lib.rs`, `ext/session-http/src/projection.rs`"
+        },
+        {
+          "kind": "prose",
+          "text": "**Problem.** Detail and live events each turn raw session records into views. `history_page` slices entries while the stream loop projects and filters again with its own cursor and lineage cache."
+        },
+        {
+          "kind": "prose",
+          "text": "**Solution.** A `SessionTimeline` module owns cursor paging, projection and lineage filtering, returning one page or stream of entries. HTTP detail and SSE become adapters over the same seam."
+        },
+        {
+          "kind": "prose",
+          "text": "**Wins.**\n\n- One timeline rule\n- Paging and stream agree\n- One lineage filter\n- Tests cross one seam"
+        },
+        {
+          "kind": "prose",
+          "text": "**Risk.** Live previews and reset events carry timing behavior. Keep those presentation effects in the HTTP adapter while durable entry shape stays in the timeline."
+        },
+        {
+          "kind": "diagram",
+          "view": "session-timeline"
+        }
+      ]
+    },
+    {
+      "id": "top-recommendation",
+      "heading": "Top recommendation",
+      "blocks": [
+        {
+          "kind": "prose",
+          "text": "Start with `TaskLineage` (`Strong`). It is new, crosses four layers and currently re-reads child sessions during filtering. Consolidating it now keeps authority and caching in one interface; `SessionCommand` is the smaller follow-up, and `SessionTimeline` gets simpler once lineage is no longer a per-handler concern."
+        },
+        {
+          "kind": "takeaway",
+          "text": "Deepen in this order: **TaskLineage → SessionCommand → SessionTimeline.**"
+        }
+      ]
+    }
+  ],
+  "steps": []
+}

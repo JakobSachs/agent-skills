@@ -1,10 +1,10 @@
 # Python design patterns
 
-Use these when they make a domain decision or dependency boundary easier to verify. A small script doesn't need a kernel, a plugin API, or a reconciler.
+Use these when they make a domain decision or dependency boundary easier to verify. A small script doesn't need a kernel, plugin API or reconciler.
 
 ## State and failure unions
 
-Give each state its own record when it has required data others don't. A shipped state should carry its tracking reference, not coexist with a `tracking: str | None` field that every caller has to recheck. Prefer immutable fields too: `frozen=True` doesn't make a nested list or dict immutable. A `NewType` distinguishes values statically; use a validating constructor where the value itself has constraints.
+Give a state its own record when it requires data others don't: a shipped state carries its tracking reference, not a `tracking: str | None` field every caller must recheck. Prefer immutable fields; `frozen=True` doesn't freeze a nested list or dict. `NewType` is only a static distinction, so use a validating constructor where the value itself has constraints.
 
 Expected failures belong in the return type:
 
@@ -36,14 +36,14 @@ def describe(result: Reservation) -> str:
             assert_never(unreachable)
 ```
 
-Add a variant when callers need a new branch, not merely for different wording. Preserve infrastructure exceptions at the shell rather than catching everything and recasting it as a domain rejection.
+Add a variant when callers need a new branch, not for different wording. Let infrastructure exceptions through at the shell; don't catch everything and recast it as a domain rejection.
 
 ## Structural interfaces and feature boundaries
 
-Define a `Protocol` alongside the package that provides the ordinary implementation. A plugin extension point is different: the core owns that contract, and plugins satisfy it. A callable Protocol can be implemented by a plain function. Inject the function as a parameter, with the ordinary implementation as a default when that keeps wiring simple.
+Define a `Protocol` alongside the package with the ordinary implementation, except at a plugin extension point, where the core owns the contract. A plain function can implement a callable Protocol: inject it as a parameter, defaulting to the ordinary implementation when that keeps wiring simple.
 
-When features need independent lifecycles, keep each feature in a deletable package. Cross-feature callers use that package's `public` module, not its internals. Enforce package direction and public interfaces with import-linter. Don't introduce a plugin system for a fixed set of functions with no independent consumers.
+Keep features that need independent lifecycles in deletable packages. Cross-feature callers use a package's `public` module, not its internals; enforce this and package direction with import-linter. A fixed set of functions with no independent consumers doesn't need a plugin system.
 
 ## Desired state and reconciliation
 
-For a sync service, separate the desired-state decision from the reconciler. Compute the plan from an explicit snapshot; let the shell apply effects and read the actual state back. Derive status from authoritative state rather than maintaining a second flag. Test convergence, already-converged input, and interrupted application; don't assume every external effect can safely be retried.
+In a sync service, compute the plan from an explicit snapshot, separately from the reconciler. The shell applies effects and reads the actual state back; derive status from that authoritative state, not a second flag. Test convergence, already-converged input and interrupted application. Don't assume every external effect is safe to retry.

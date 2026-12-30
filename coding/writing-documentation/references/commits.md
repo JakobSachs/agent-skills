@@ -1,5 +1,5 @@
 # Commits
 
-Follow the repository convention. If none exists, use a concise conventional-commit subject: `<type>(<scope>): <description>`. Use a body only when it adds decision-relevant context. Do not include group mentions.
+Follow the repository convention, or else a concise conventional-commit subject: `<type>(<scope>): <description>`. Add a body only for decision-relevant context. No group mentions.
 
-For merge request and pull request text, use [writing-merge-requests](../../writing-merge-requests/SKILL.md).
+For merge or pull request text, use [writing-merge-requests](../../writing-merge-requests/SKILL.md).

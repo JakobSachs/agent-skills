@@ -1,18 +1,29 @@
 # When to ask the user
 
-Check whether the request, an active decision or a project rule already settles the choice. If so, apply it. Keep local, reversible choices with the agent. A new helper, a legacy exception or two plausible implementations alone do not require a discussion.
+If the request, an active decision or a project rule settles the choice, apply it. Decide local, reversible choices yourself. A new helper, a legacy exception or two plausible implementations alone need no discussion. If the user explicitly delegated the choice, decide within its limits and report consequential assumptions.
 
-When the user has explicitly delegated a choice, use that judgment within its stated limits and report consequential assumptions. Otherwise, pause the affected work and ask when choosing would change the promised behavior, widen the agreed scope, reopen an accepted decision, commit several consumers to a hard-to-reverse contract or cross a protected boundary. If another agent assigned your work, bring the question to it. Obtain any missing authorization separately. Resolve factual uncertainty from the repository first. Continue independent work.
+Otherwise, pause the affected work and ask when choosing would:
 
-Show the smallest caller or failure case where the options differ. Recommend one option, state its cost and ask the one question whose answer changes the work. For a larger discussion use the `clarifying-requirements` skill. Never infer permission from silence.
+- change the promised behavior
+- widen the agreed scope
+- reopen an accepted decision
+- commit several consumers to a hard-to-reverse contract
+- cross a protected boundary
+
+If another agent assigned your work, ask it. Obtain any missing authorization separately, and never infer permission from silence. Resolve factual uncertainty from the repository first. Continue independent work.
+
+Show the smallest caller or failure case where the options differ. Recommend one, state its cost and ask the one question whose answer changes the work. For larger discussions use the `clarifying-requirements` skill.
 
 > If row 8 fails, should rows 1–7 be visible? I recommend rolling back the batch because clients currently retry the whole file. Keeping earlier rows would require a retry token. Which behavior should clients rely on?
 
 ## Preserve the answer
 
-When the user or a project rule asks for a record, write it. That request covers the record file, not other documentation. Otherwise, suggest one only when the decision is costly to reverse, would surprise a reader and settled a real trade-off, and put the proposed entry in your reply. Existing code isn't evidence of a decision. Follow the project's existing location, numbering and format for decisions. If it has none, add `docs/decisions/NNNN-slug.md` with the fields below that apply.
+When the user or a project rule asks for a record, write it. That covers the record file, not other documentation. Otherwise, propose an entry in your reply, and only when the decision is costly to reverse, would surprise a reader and settled a real trade-off. Existing code isn't evidence of a decision. Follow the project's location, numbering and format. If it has none, add `docs/decisions/NNNN-slug.md` with the fields below that apply.
 
-Keep proposals distinct from accepted decisions and record the scope of any exception. A design choice cannot grant permission to edit a protected area. Record only what the user decided. Leave out an owner, mechanism or counterexample you chose yourself, or label it as yours. Don't invent the user's reasons. Write "not stated" and mention the gap in your reply. Label proposed checks as not yet run. If the code doesn't follow the decision yet, say so in the record's status and in your reply.
+- Keep proposals distinct from accepted decisions and record the scope of any exception. A design choice cannot grant permission to edit a protected area.
+- Record only what the user decided. Omit an owner, mechanism or counterexample you chose, or label it as yours.
+- Don't invent the user's reasons. Write "not stated" and mention the gap in your reply.
+- Label proposed checks as not yet run. If the code doesn't yet follow the decision, say so in the record's status and your reply.
 
 | Field | Example |
 |---|---|
@@ -25,8 +36,8 @@ Keep proposals distinct from accepted decisions and record the scope of any exce
 | Alternatives rejected | Keep rows 1–7 visible. Clients retry the whole file, so this would need a retry token. |
 | Revisit when | A client explicitly needs partial success. |
 
-A lost reply after commit is a separate case. If safe retries are promised, test resubmission after a lost reply and count the effects. Atomicity alone cannot prevent a second committed batch.
+A lost reply after commit is a separate case, since atomicity alone cannot prevent a second committed batch. If safe retries are promised, test resubmission after a lost reply and count the effects.
 
-If future agents could miss the decision, add one line to the [project guidance](../../writing-documentation/references/agent-context.md) that loads where it applies, usually the nearest AGENTS.md, saying when to read the record. If editing that file is outside the request, propose the line in your reply. Link the record from affected plans and briefs.
+If future agents could miss the decision, add one line saying when to read the record to the [project guidance](../../writing-documentation/references/agent-context.md) that loads where it applies, usually the nearest AGENTS.md. If editing that file is outside the request, propose the line in your reply. Link the record from affected plans and briefs.
 
-When a decision is reversed, write a new record, mark the old one superseded, link them, move the pointer and recheck affected work. For an approved exception or narrower scope, add it to the accepted record with its source and recheck the work it affects. Otherwise edit an accepted record only to correct it or update its status.
+When a decision is reversed, write a new record, mark the old one superseded, link them, move the pointer and recheck affected work. Add an approved exception or narrower scope to the accepted record with its source, and recheck the work it affects. Otherwise edit an accepted record only to correct it or update its status.

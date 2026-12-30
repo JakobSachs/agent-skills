@@ -1,10 +1,10 @@
 # Rust design patterns
 
-Use these when they remove a real ownership, access, or state invariant from the caller. Start with ordinary ownership and borrowing; don't add a registry, actor, or type-state API without a problem it solves.
+Use these when they take a real ownership, access or state invariant off the caller. Start with ordinary ownership and borrowing; add no registry, actor or type-state API without a problem it solves.
 
 ## Typed IDs and generational handles
 
-Newtypes stop unrelated identifiers from being mixed. A generation prevents a stale handle from resolving to a different object after slot reuse.
+Newtypes stop unrelated identifiers from mixing. A generation stops a stale handle from resolving to a different object after slot reuse.
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -39,11 +39,11 @@ impl<T> Store<T> {
 }
 ```
 
-Use a store and handles when many parts of the program need to refer to mutable objects without owning them. Include a generation only if slots are reused and stale references could otherwise name a new object. Advance the generation before reusing a slot, and test that the previous handle no longer resolves. A unique, never-reused ID or an ordinary borrow needs no generation.
+Use a store and handles when many parts of the program refer to mutable objects without owning them. Include a generation only if slots are reused ∧ a stale reference could name a new object; a never-reused ID or ordinary borrow needs none. Advance the generation before reusing a slot, and test that the previous handle no longer resolves.
 
 ## Runtime state and typestate
 
-Represent runtime-varying state with an enum. Keep fields valid for each variant together:
+Represent runtime-varying state with an enum, each variant holding its valid fields:
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -67,7 +67,7 @@ fn can_start(state: &RunState) -> bool {
 }
 ```
 
-An enum makes impossible field combinations unrepresentable, but does not enforce legal transitions. Put transitions behind methods or a coordinator and match exhaustively.
+An enum rules out impossible field combinations, not illegal transitions. Put transitions behind methods or a coordinator and match exhaustively.
 
 Use typestate when one caller follows a compile-time sequence:
 
@@ -104,11 +104,11 @@ impl Lock<Held> {
 }
 ```
 
-Consuming `self` prevents acquiring the same value twice, and release is unavailable before acquire. A failed release returns the held lock with its error instead of claiming the resource is ready. Separate state-specific structs are often enough; generic markers are not automatically an improvement. Prefer runtime enums across persistence, heterogeneous collections, or external events. Combine the approaches when a transition can produce several valid outcomes, and don't map an unresolved effect to a ready state.
+Consuming `self` prevents acquiring the same value twice, and release is unavailable before acquire. A failed release returns the held lock with its error, not a claim that the resource is ready. Separate state-specific structs are often enough without generic markers. Prefer runtime enums across persistence, heterogeneous collections or external events. Combine both when a transition has several valid outcomes, and don't map an unresolved effect to a ready state.
 
 ## Narrow borrows
 
-Pass only the data an operation needs instead of giving it all of `&mut self`:
+Pass only the data an operation needs, not all of `&mut self`:
 
 ```rust
 struct Worker {
@@ -129,11 +129,11 @@ impl Worker {
 }
 ```
 
-Split disjoint borrows when one operation needs independent parts of an owner. Bundle a narrow view when several fields form a stable interface. Use the extra type to limit what callers can inspect or change, not only to shorten a parameter list.
+Split disjoint borrows when one operation needs independent parts of an owner. Bundle a narrow view when several fields form a stable interface, to limit what callers can inspect or change, not only to shorten a parameter list.
 
 ## Admission, execution, and settlement
 
-Persist intent before dispatch and outcome after settlement when accepted work must survive restart. An accepted receipt is not a completion receipt; uncertain execution must be reconciled under its original identity, not blindly replayed.
+When accepted work must survive restart, persist intent before dispatch and outcome after settlement. An accepted receipt is not a completion receipt. Reconcile uncertain execution under its original identity; never replay it blindly.
 
 ```rust
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -195,8 +195,8 @@ fn execute(
 }
 ```
 
-A known operation failure is a settled `Outcome::Failed`; it is not the same as `Execution::Unknown`. An intent-recording error means dispatch was not attempted by this function, but the journal write itself may still have taken effect. An outcome-recording error preserves the known operation result; the outcome write may likewise have taken effect, so reconcile by operation ID rather than assuming it did not. Test these paths with a journal that can fail each write.
+A known operation failure is a settled `Outcome::Failed`, not `Execution::Unknown`. An intent-recording error means this function did not attempt dispatch; an outcome-recording error preserves the known result. In both, the journal write may still have taken effect, so reconcile by operation ID. Test these paths with a journal that can fail each write.
 
 ## Resource-owning tasks
 
-Give one task ownership of a resource when ordering, backpressure, or shutdown needs a single authority. Callers use a bounded command channel and receive explicit replies; losing interest in a reply should not silently cancel the work. On shutdown, distinguish requesting a drain from observing that work is quiescent. Use a direct call or a simple lock when no task lifecycle is needed.
+Give one task ownership of a resource when ordering, backpressure or shutdown needs a single authority; without a task lifecycle, use a direct call or simple lock. Callers use a bounded command channel and receive explicit replies. Losing interest in a reply should not silently cancel the work. On shutdown, distinguish requesting a drain from observing that work is quiescent.

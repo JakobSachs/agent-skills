@@ -5,23 +5,32 @@ description: "Investigate a bug, failing test or unexpected behavior whose cause
 
 # Diagnosing failures
 
-For an interrupted operation, check whether it already took effect before reproducing or retrying it. A timeout can follow a successful commit. If the user asked for a retry, carry it out once you've established that it's safe. Report an existing success instead of repeating it. If the outcome is unknown and replay could duplicate an effect, explain what evidence would settle it.
+## Interrupted operation
 
-For a diagnosis, reproduce the failure safely or use existing evidence. Unless the user asked for changes, keep reproductions and instrumentation in a disposable copy or scratch location, or remove them before reporting, and give the reproduction in the reply. Compare with a working path and locate the first divergence from expected behavior.
+Check whether it took effect before reproducing or retrying: a timeout can follow a successful commit.
 
-For duplicate records, follow the idempotency key from the caller to storage. A tracing ID can change on each attempt. If both attempts supplied the same key, check where duplicate protection failed. If the keys differ, find out why the retry acquired a new one.
+- Already succeeded → report it; don't repeat it.
+- Retry requested → carry it out once you've established it's safe.
+- Outcome unknown ∧ replay could duplicate an effect → say what evidence would settle it.
 
-## Evidence
+**Duplicate records:** follow the idempotency key from caller to storage (not a tracing ID, which can change per attempt). Same key on both attempts → find where duplicate protection failed. Different keys → find why the retry got a new one.
 
-- Read relevant design records and local code first. Search history, remote refs, running systems, or external sources only when they can resolve a live uncertainty.
-- State what you checked and distinguish observation from inference. A local checkout does not establish what is on a remote default branch; identify the ref before making that claim.
-- For a failure, test one falsifiable hypothesis at a time. Discard disproven causes. If attempts show your model of the system is wrong, return to the symptom and gather new evidence instead of stacking fixes. Repairs count toward workflow's [stopping rule](../workflow/SKILL.md#finish-the-work).
+## Find the cause
 
-If the same test passes and fails under the same conditions, see [intermittent tests](../writing-tests/references/flaky.md). A rerun that passes does not settle the cause.
+1. Reproduce the failure safely, or use existing evidence.
+2. Compare with a working path to locate the first divergence from expected behavior.
+3. Test one falsifiable hypothesis at a time and discard disproven causes. Your model of the system proves wrong → return to the symptom for new evidence; don't stack fixes. Repairs count toward workflow's [stopping rule](../workflow/SKILL.md#finish-the-work).
 
-Respect access restrictions even for read-only inspection. Keep secrets and restricted customer content out of the report. Return the smallest reproduction, first divergence and disproven explanations. If the cause remains open, give the next observation that would distinguish the remaining explanations. Stop at diagnosis unless the user asked for more. For a fix, continue with [workflow](../workflow/SKILL.md).
+Unless the user asked for changes, keep reproductions and instrumentation in a disposable copy or scratch location, or remove them before reporting, and give the reproduction in the reply.
 
-Use these labels for the report and drop any with nothing to say. When a sentence or two covers it, such as a typo or a retry that had already succeeded, skip the labels.
+- Read relevant design records and local code first. Search history, remote refs, running systems or external sources only to resolve a live uncertainty.
+- State what you checked; separate observation from inference. A local checkout ≠ the remote default branch: identify the ref before claiming what's on it.
+- Same conditions, both pass and fail → [intermittent tests](../writing-tests/references/flaky.md). Passing rerun ≠ settled cause.
+- Access restrictions apply to read-only inspection too. Keep secrets and restricted customer content out of the report.
+
+## Report
+
+Stop at diagnosis unless asked for more; for a fix, continue with [workflow](../workflow/SKILL.md). Use these labels, dropping empty ones. A sentence or two suffices (a typo, a retry that had already succeeded) → skip the labels.
 
 ```md
 - **Cause:** <the first divergence, where it happens and how it produces the symptom. If unproven, "Open", then what the evidence supports so far>

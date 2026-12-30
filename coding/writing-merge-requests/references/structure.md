@@ -51,6 +51,12 @@
 
 If the destination doesn't render alerts such as `[!warning]`, use a bold first line instead.
 
+## Folds
+
+Keep the summary, risks, rollout actions and observed result visible; fold reasoning and individual checks. If large, account for every changed area, in the description or a fold.
+
+Every fold summary is `<b>Name</b>` plus the takeaway or a count, so a fully folded MR reads as a list of findings. Drop empty sections. Don't fold two tests or fewer. Put blank lines around `<details>` and `---`.
+
 ## Size
 
 | Size | Change | Shape |
@@ -58,5 +64,7 @@ If the destination doesn't render alerts such as `[!warning]`, use a bold first 
 | XS | One value, a version bump, a typo | What, 1 to 3 bullets, "Check after merge". No headings. |
 | S | One bug in one module | What (the symptom users saw), Cause, a picture if UI, Verify unfolded. No folds. |
 | M | One behavior change | Full structure, with a visual when useful. |
-| L | Several parts, or a user-visible feature | Full structure, one fold per part. Flag a useful split when parts can ship independently. |
-| XL | A new system or a phase of a plan | L, plus where it sits in the plan and a Review fold. Flag a useful split when parts can ship independently. |
+| L | Several parts, or a user-visible feature | Full structure, one fold per part. |
+| XL | A new system or a phase of a plan | L, plus where it sits in the plan and a Review fold. |
+
+For L and XL, flag a useful split when parts can ship independently.

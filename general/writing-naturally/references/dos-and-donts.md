@@ -1,18 +1,21 @@
 # Writing examples
 
-Use the before-and-after pairs to spot a problem in a draft. Keep any detail the reader still needs.
+Examples for the patterns in the [main skill](../SKILL.md#what-to-check), then further ones. Keep any detail the reader still needs.
+
+| Problem | Before | After |
+|---|---|---|
+| Announcing the point | “Here's where it gets interesting: the worker retries only on timeouts.” | “The worker retries only on timeouts.” |
+| Setting up a contrast nobody needs | “This isn't about a longer test suite. It's about covering retries.” | “Make sure the test suite covers retries.” |
+| Pretending to have a revelation | “The question I keep coming back to is who owns the lock.” | “Who owns the lock?” |
+| Inflating an ordinary fact | “In a pivotal shift, failed health checks now trigger rollback.” | “Failed health checks now trigger rollback.” |
+| Padding a list | “The report is clear, concise, and easy to understand. It lists failed jobs and links to their logs.” | “The report lists failed jobs and links to their logs.” |
+| Claiming evidence the text doesn't give | “Early results suggest the new cache is faster.” (No results are given.) | Flag the missing evidence. If the writer meant a hypothesis: “The new cache may be faster.” |
+| Turning a paragraph into a template | “**Status:** The build passed. **Next step:** Try the import. **Takeaway:** Ready for testing.” | “The build passed. Try the import.” |
+| Carrying over chat or work notes | “Happy to help! Per phase 2, this is ready. Let me know if you want more detail.” | State what is ready, if the draft says. Otherwise flag the missing detail. |
 
 ## Get to the point
 
-Watch for openings such as “the question I keep coming back to,” “the one that surprised me most,” and “Here's where it gets interesting.” Cut the setup if it adds nothing.
-
-### Contrast with a point nobody made
-
-Before:
-> This does not mean every choice is equal. It means there is no external system that confirms which choice is right.
-
-After:
-> No external system confirms which choice is right.
+Cut openings such as “the one that surprised me most” if they add nothing.
 
 ### Stage an objection
 
@@ -27,26 +30,10 @@ Keep the warning about losing active sessions if the reader might try restarting
 ### Repeat the point for emphasis
 
 Before:
-> Caching cuts repeat work.
->
-> That is the real win.
->
-> Retries hide brief outages.
->
-> That is the real win.
+> Caching cuts repeat work. That is the real win. Retries hide brief outages. That is the real win.
 
 After:
-> Caching cuts repeat work.
->
-> Retries hide brief outages.
-
-### Leave chat greetings in the draft
-
-Before:
-> Great question! Here is an overview of the French Revolution. It began in 1789 when a financial crisis and food shortages led to widespread unrest. I hope this helps! Let me know if you'd like me to expand on any section.
-
-After:
-> The French Revolution began in 1789 when a financial crisis and food shortages led to widespread unrest.
+> Caching cuts repeat work. Retries hide brief outages.
 
 ## Say what the evidence supports
 
@@ -76,27 +63,11 @@ Before:
 After:
 > He founded and conducts the Rajhans Orchestra. The concerts were organised in connection with the celebrations of Pakistan's 50th anniversary.
 
-The source doesn't say how the concerts relate to the celebrations, so "in connection with" stays until another source settles it.
-
-### Turn a description into a pitch
-
-Before:
-> Gallery 825 serves as LAAA's exhibition space for contemporary art. The gallery features four separate spaces and boasts over 3,000 square feet.
-
-After:
-> Gallery 825 is LAAA's exhibition space for contemporary art. It has four separate spaces and more than 3,000 square feet.
+"In connection with" stays because the source doesn't say how the concerts relate to the celebrations.
 
 ## Use the structure the content needs
 
-### Pad a list
-
-Before:
-> The event features keynote sessions, panel discussions, and networking opportunities. Attendees can expect innovation, inspiration, and industry insights.
-
-After:
-> The event includes keynotes, panels and networking.
-
-The source doesn't say when networking happens, so the After doesn't either.
+Cutting must not add detail or keep unsupported claims: if the source doesn't say when something happens or that it got faster, neither does the rewrite. Drop bold labels that only repeat their line.
 
 ### Repeat the same opening
 
@@ -106,21 +77,9 @@ Before:
 After:
 > She noted the door and its lock, then filed both away.
 
-### Add labels that repeat the text
-
-Before:
-> - **User Experience:** The user experience has been significantly improved with a new interface.
-> - **Performance:** Performance has been enhanced through optimized algorithms.
-> - **Security:** Security has been strengthened with end-to-end encryption.
-
-After:
-> The update adds a new interface, optimizes the algorithms and introduces end-to-end encryption.
-
-The Before claims better performance without evidence, so the After names only the changes.
-
 ## Write for this reader
 
-Keep technical terms when they make the claim more precise. Explain them if the reader needs help, and leave internal shorthand out of a handover. Preserve the author’s wording when it already works.
+Keep technical terms that make the claim more precise, and explain them if the reader needs help. Leave internal shorthand out of a handover. Preserve the author's wording when it already works.
 
 ### Simplify without dropping the guarantee
 
@@ -133,4 +92,4 @@ Plainer, but loses meaning:
 After:
 > The refactor adds a reconciliation layer that can safely run more than once, so old and new data stay consistent during the migration. Readers of the legacy projection keep working.
 
-The plainer rewrite drops idempotence, the guarantee that a rerun is safe, and forces a casual voice. The After keeps that guarantee and matches the author's register.
+The plainer rewrite drops the guarantee that a rerun is safe (idempotence) and forces a casual voice.

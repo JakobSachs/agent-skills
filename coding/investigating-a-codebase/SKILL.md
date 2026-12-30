@@ -5,18 +5,29 @@ description: "Find how a feature works or check assumptions before a change. Tra
 
 # Investigating a codebase
 
-For a lookup, confirm the answer, give the path and symbol and stop. To explain how something works, trace one representative request end to end, name the entry point and the code that decides the result, and stop when the reader could predict a nearby case. For broader questions, identify the assumption to check. A design may name a file that has moved, a caller that bypasses the proposed owner or a feature that already exists.
+## Pick the depth
 
-Start with the behavior the user wants. Trace one real request from the caller to the code that decides the result. If the project has no working path yet, use an intended caller and label the assumptions. Follow a failure path or a second caller that might invalidate your first impression. Name the entry point, owner, tests and revision. Look outside the proposed edit when another caller depends on the same rule.
+| Request | Do | Stop when |
+|---|---|---|
+| Lookup | Confirm the answer; give path and symbol. | You have. |
+| Explanation | Trace one representative request end to end; name the entry point and the code that decides the result. | The reader could predict a nearby case. |
+| Broader question | Identify the assumption to check (a design names a moved file, a caller bypasses the proposed owner, the feature already exists), then trace as below. | The assumption is settled, or you can say what's missing. |
+| Design | Trace as below. | You can name the owner, the constraint and a check that would expose a wrong choice. |
 
-Read the nearest project instructions, domain terms, current decisions and relevant earlier plans. Follow supersession links and check deferrals. Separate binding decisions, observations and proposals. Cite a path and symbol or a record ID for each claim that affects the design.
+## Trace
 
-- **Existing precedent.** Show what to reuse and why. Name one tempting example to avoid if it conflicts with an accepted decision. Before recommending a precedent, check that it serves the same contract as the new work.
-- **No precedent.** Identify the smallest real caller and failure case that could set one. Hand the example to [designing-module-interfaces](../designing-module-interfaces/SKILL.md) for a sketch. Flag this first slice for verification before anyone repeats it.
-- **Uncertain behavior.** Find the cheapest observation that would distinguish the options. Use [diagnosing-failures](../diagnosing-failures/SKILL.md) for a reproducible surprise. For a dependency or service guarantee, check the external claim (the `checking-external-claims` skill) against the version in use.
+1. Follow a real request for the wanted behavior from the caller to the deciding code. No working path → use an intended caller and label assumptions.
+2. Follow a failure path or second caller that might invalidate your first impression. Another caller depends on the same rule → look beyond the proposed edit.
+3. Name the entry point, owner, tests and revision.
+4. Read the nearest project instructions, domain terms, current decisions and relevant earlier plans. Follow supersession links and check deferrals.
 
-Before reporting an absence, search by behavior as well as by name, including alternate entry points. Identify the scope searched and anything inaccessible. A partial search can establish where you looked. It rarely rules out another implementation.
+Keep binding decisions, observations and proposals apart. ∀ claim that affects the design: cite a path and symbol, or a record ID.
 
-For a design, stop when you can identify the owner, the constraint and a check that would expose a wrong choice. Report the caller trace, applicable rules, precedent to follow or avoid, and any uncertainty that could change the design. Cite existing notes when available. State what the supplied sources leave unverified.
+- **Before a design or change** → open [precedents](references/precedents.md): what to reuse, what to avoid, what to do when no precedent exists.
+- **Uncertain behavior** → find the cheapest observation that distinguishes the options. Reproducible surprise → [diagnosing-failures](../diagnosing-failures/SKILL.md). Dependency or service guarantee → check it against the version in use (`checking-external-claims` skill).
 
-**Example.** An old CLI computes cancellation fees locally. ADR-12 gives Billing ownership. Trace the current web caller through Billing. Check the CLI's output against a changed policy so copying today's formula would fail. The old CLI explains a migration risk. It does not settle the design.
+## Report
+
+Before reporting something absent, search by behavior as well as name, including alternate entry points, and give the scope searched and anything inaccessible. Partial search ≠ absence.
+
+For a design, report the caller trace, applicable rules, precedent to follow or avoid, uncertainty that could change the design and what the sources leave unverified. Cite existing notes.

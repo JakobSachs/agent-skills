@@ -1,3 +1,9 @@
+# Changes from upstream
+
+This skill is modified from mitsuhiko/agent-stuff at 0865c84, licensed under
+Apache-2.0 (see LICENSE). Modified scripts say so at the top.
+scripts/package-lock.json is also modified: it moves ws from 8.19.0 to 8.23.4.
+
 # MIT license for the original browser tools
 
 Upstream credits these scripts to Mario. They share code with browser-tools in

@@ -14,9 +14,9 @@ Write a bash script that takes a person through a manual procedure one screen at
 
 Read the project before asking. For setup, check the README, `.env.example`, framework and container config, and every `secrets.*` and `vars.*` reference in CI. Look up which variables exist without printing the values in `.env`. For a migration, establish the current state, the target and which actions can't be undone.
 
-For each value, find out where the person gets it, where it goes and whether it's secret. Some stages only perform an action. Do the steps you can do yourself separately.
+For each value, find out where the person gets it, where it goes and whether it's secret. Some stages perform an action and collect no value. Do any steps you can do yourself outside the wizard.
 
-Write the exact path through each page, such as "Developers → API keys → Reveal test key → copy". Dashboards change, so [check the current docs](../../checking-external-claims/SKILL.md) or ask when you don't know the screen. Never invent a step.
+Write the exact path through each page, such as "Developers → API keys → Reveal test key → copy". Dashboards change, so check the current docs with the `checking-external-claims` skill, or ask when you don't know the screen. Never invent a step.
 
 Show the user the ordered stages and what each produces, and settle changes before writing the script.
 
@@ -28,7 +28,7 @@ Copy the template to a scratch path, or to the project's scripts directory if th
 - Call `open_url` before asking for a value from that page.
 - Use `ask_secret` for secrets and `ask` for the rest.
 - Save with `write_env`. Check that git ignores the env file first. Set `ENV_FILE` to write somewhere other than `.env`.
-- Use `set_secret` or `set_var` only for values CI reads. They act on the current repository through `gh`, and list what they couldn't set at the end.
+- Use `set_secret` or `set_var` only for values CI reads. They act on the current repository through `gh`. `finish` lists anything they couldn't set.
 - Put `confirm` in an `if` before an irreversible action, so that answering no skips it.
 
 ## Check it without running it

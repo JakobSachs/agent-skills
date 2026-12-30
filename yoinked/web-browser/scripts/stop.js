@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 // Modified from mitsuhiko/agent-stuff at 0865c84. See ../../README.md for the changes.
 
-import { homedir } from "node:os";
-import { join } from "node:path";
-import { findBrowserProcesses } from "./browser-processes.js";
+import { findBrowserProcesses, SKILL_PROFILE } from "./browser-processes.js";
+import { connect } from "./cdp.js";
 
 const args = process.argv.slice(2);
 if (args.some((arg) => arg !== "--all")) {
@@ -17,8 +16,7 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   console.error("✗ Invalid BROWSER_DEBUG_PORT (expected 1-65535)");
   process.exit(1);
 }
-const root = join(process.env.HOME || homedir(), ".cache", "agent-web", "browser");
-const dirs = [join(root, "fresh-profile")];
+const dirs = [SKILL_PROFILE];
 const browsers = findBrowserProcesses(dirs).filter(
   (browser) => args.includes("--all") || browser.port === port,
 );
@@ -27,17 +25,18 @@ if (!browsers.length) {
   process.exit(0);
 }
 
+let failed = false;
 for (const browser of browsers) {
-  // Revalidate ownership immediately before signaling; never trust state.json.
-  if (!findBrowserProcesses(dirs).some((current) =>
-    current.pid === browser.pid && current.userDataDir === browser.userDataDir &&
-    current.port === browser.port)) continue;
   try {
-    process.kill(browser.pid, "SIGTERM");
+    const cdp = await connect(5000, browser.port);
+    const closed = new Promise((resolve) => cdp.ws.once("close", resolve));
+    await Promise.race([cdp.send("Browser.close"), closed]);
   } catch (error) {
-    if (error.code !== "ESRCH") throw error;
+    failed = true;
+    console.error(`✗ Could not close PID ${browser.pid}: ${error.message}`);
   }
 }
+if (failed) process.exit(1);
 
 for (let i = 0; i < 40; i++) {
   const remaining = findBrowserProcesses(dirs).filter((current) =>

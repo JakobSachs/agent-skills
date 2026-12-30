@@ -21,7 +21,7 @@
  *   node to-markdown.mjs ./spec.pdf --summary --prompt "Extract API endpoints and auth details."
  */
 
-import { existsSync, mkdirSync, writeFileSync } from 'fs';
+import { existsSync, mkdtempSync, writeFileSync } from 'fs';
 import { basename, join } from 'path';
 import { tmpdir } from 'os';
 import { spawnSync } from 'child_process';
@@ -41,10 +41,6 @@ function isUrl(s) {
   return /^https?:\/\//i.test(s);
 }
 
-function ensureDir(path) {
-  mkdirSync(path, { recursive: true });
-}
-
 function safeName(s) {
   return (s || 'document').replace(/[^a-z0-9._-]+/gi, '_');
 }
@@ -59,12 +55,8 @@ function getInputBasename(s) {
 }
 
 function makeTmpMdPath(input) {
-  const dir = join(tmpdir(), 'pi-summarize-out');
-  ensureDir(dir);
-  const base = getInputBasename(input);
-  const stamp = Date.now().toString(36);
-  const rand = Math.random().toString(16).slice(2, 8);
-  return join(dir, `${base}-${stamp}-${rand}.md`);
+  const dir = mkdtempSync(join(tmpdir(), 'summarize-'));
+  return join(dir, `${getInputBasename(input)}.md`);
 }
 
 // --- args parsing ---
@@ -199,6 +191,9 @@ ${body}
   const result = spawnSync('pi', [
     ...(model ? ['--model', model] : []),
     '--no-tools',
+    '--no-context-files',
+    '--no-skills',
+    '--no-mcp',
     '--no-session',
     '-p'
   ], {
@@ -235,7 +230,7 @@ async function main() {
   let tmpMdPath = null;
   if (writeTmp || doSummary) {
     tmpMdPath = makeTmpMdPath(input);
-    writeFileSync(tmpMdPath, md, 'utf-8');
+    writeFileSync(tmpMdPath, md, { encoding: 'utf-8', mode: 0o600, flag: 'wx' });
   }
 
   if (writeTmp && tmpMdPath) {

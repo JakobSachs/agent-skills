@@ -1,12 +1,13 @@
+// Modified from mitsuhiko/agent-stuff at 0865c84. See ../../README.md for the changes.
+
 /**
  * Minimal CDP client - no puppeteer, no hangs
  */
 
 import WebSocket from "ws";
+import { findSkillBrowser } from "./browser-processes.js";
 
-const DEBUG_HOST = process.env.BROWSER_DEBUG_HOST || "localhost";
 const DEBUG_PORT = Number(process.env.BROWSER_DEBUG_PORT || 9222);
-const DEBUG_HTTP_URL = `http://${DEBUG_HOST}:${DEBUG_PORT}`;
 
 function exceptionMessage(result) {
   return (
@@ -36,12 +37,18 @@ function remoteObjectValue(remoteObject) {
   return undefined;
 }
 
-export async function connect(timeout = 5000) {
+export async function connect(timeout = 5000, port = DEBUG_PORT) {
+  if (!findSkillBrowser(port)) {
+    throw new Error(
+      `The skill's own browser isn't serving port ${port}. Run start.js, or set BROWSER_DEBUG_PORT to a different port.`,
+    );
+  }
+
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), timeout);
 
   try {
-    const resp = await fetch(`${DEBUG_HTTP_URL}/json/version`, {
+    const resp = await fetch(`http://127.0.0.1:${port}/json/version`, {
       signal: controller.signal,
     });
     const { webSocketDebuggerUrl } = await resp.json();
@@ -67,7 +74,7 @@ export async function connect(timeout = 5000) {
     clearTimeout(timeoutId);
     if (e.name === "AbortError") {
       throw new Error(
-        `Connection timeout - is Chrome running with --remote-debugging-port=${DEBUG_PORT}?`,
+        `Connection timeout - is Chrome running with --remote-debugging-port=${port}?`,
       );
     }
     throw e;

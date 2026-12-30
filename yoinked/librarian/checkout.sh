@@ -136,7 +136,12 @@ parse_repo() {
 
   # For GitHub-like deep links, use owner/repo only.
   IFS='/' read -r -a parts <<< "$path"
-  if [[ ${#parts[@]} -ge 3 ]]; then
+  if [[ "$host" =~ ^([wW]{3}\.)?[gG][iI][tT][hH][uU][bB]\.[cC][oO][mM]$ ]]; then
+    host="github.com"
+    if [[ ${#parts[@]} -ge 3 ]]; then
+      path="${parts[0]}/${parts[1]}"
+    fi
+  elif [[ ${#parts[@]} -ge 3 ]]; then
     case "${parts[2]}" in
       tree|blob|pull|issues|commit|actions|releases|compare|wiki)
         path="${parts[0]}/${parts[1]}"
@@ -199,6 +204,24 @@ done
 cache_root="${LIBRARIAN_CACHE_ROOT:-$HOME/.cache/checkouts}"
 checkout_path="$cache_root/$host/$org/$repo"
 origin_url="https://$host/$org/$repo.git"
+
+component_path="$cache_root"
+last_component=$(( ${#components[@]} - 1 ))
+for i in "${!components[@]}"; do
+  component_path="$component_path/${components[$i]}"
+  if [[ -L "$component_path" ]]; then
+    echo "error: refusing cache path that goes through a symlink: $component_path" >&2
+    exit 3
+  fi
+  if (( i < last_component )) && [[ -e "$component_path/.git" || -L "$component_path/.git" ]]; then
+    echo "error: refusing cache path inside another checkout: $component_path" >&2
+    exit 3
+  fi
+done
+if [[ -L "$checkout_path/.git" ]]; then
+  echo "error: refusing checkout whose .git is a symlink: $checkout_path" >&2
+  exit 3
+fi
 
 mkdir -p "$(dirname "$checkout_path")"
 

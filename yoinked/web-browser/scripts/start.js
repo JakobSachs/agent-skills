@@ -6,9 +6,13 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { findBrowserProcesses } from "./browser-processes.js";
+import {
+  findBrowserProcesses,
+  findListenerPids,
+  findSkillBrowser,
+  SKILL_PROFILE as userDataDir,
+} from "./browser-processes.js";
 
-const DEBUG_HOST = process.env.BROWSER_DEBUG_HOST || "localhost";
 const DEBUG_PORT = Number(process.env.BROWSER_DEBUG_PORT || 9222);
 
 if (!Number.isInteger(DEBUG_PORT) || DEBUG_PORT < 1 || DEBUG_PORT > 65535) {
@@ -38,7 +42,6 @@ if (unknownArgs.length > 0) {
 const HOME = process.env["HOME"] || homedir();
 const CACHE_ROOT = join(HOME, ".cache", "agent-web");
 const BROWSER_ROOT = join(CACHE_ROOT, "browser");
-const userDataDir = join(BROWSER_ROOT, "fresh-profile");
 const STATE_FILE = join(BROWSER_ROOT, "state.json");
 
 function ensureDir(path) {
@@ -81,9 +84,7 @@ function clearState() {
 
 async function isDebugEndpointUp() {
   try {
-    const response = await fetch(
-      `http://${DEBUG_HOST}:${DEBUG_PORT}/json/version`,
-    );
+    const response = await fetch(`http://127.0.0.1:${DEBUG_PORT}/json/version`);
     return response.ok;
   } catch {
     return false;
@@ -111,43 +112,28 @@ if (state?.pid && !isProcessAlive(state.pid)) {
   clearState();
 }
 
-if (await isDebugEndpointUp()) {
+const running = findSkillBrowser(DEBUG_PORT);
+if (running) {
   const runningState = readState();
-
   if (
-    runningState?.pid &&
-    isProcessAlive(runningState.pid) &&
-    runningState.port === DEBUG_PORT
+    !resetProfile &&
+    runningState?.pid === running.pid &&
+    runningState.headless === headless
   ) {
-    const runningHeadless = runningState.headless === true;
-    const runningExtensionsDisabled =
-      runningState.extensionsDisabled === true;
-    if (
-      !resetProfile &&
-      runningState.userDataDir === userDataDir &&
-      runningHeadless === headless &&
-      runningExtensionsDisabled === headless
-    ) {
-      console.log(
-        `✓ Chrome already running on :${DEBUG_PORT} (${headless ? "headless" : "headed"})`,
-      );
-      process.exit(0);
-    }
-
-    console.error(
-      `✗ Chrome already running on :${DEBUG_PORT} (${runningHeadless ? "headless" : "headed"})`,
+    console.log(
+      `✓ Chrome already running on :${DEBUG_PORT} (${headless ? "headless" : "headed"})`,
     );
-    console.error("  Run stop.js first before switching modes or resetting the profile.");
-    process.exit(1);
+    process.exit(0);
   }
 
-  console.error(`✗ Debugging endpoint :${DEBUG_PORT} is already in use`);
-  console.error(
-    "  Refusing to reuse unknown instance to avoid attaching to your regular profile.",
-  );
-  console.error(
-    `  Close the process using :${DEBUG_PORT} or set BROWSER_DEBUG_PORT to a different port.`,
-  );
+  console.error(`✗ The skill's browser is already running on :${DEBUG_PORT}`);
+  console.error("  Run stop.js first before switching modes or resetting the profile.");
+  process.exit(1);
+}
+
+if ((await isDebugEndpointUp()) || findListenerPids(DEBUG_PORT).length > 0) {
+  console.error(`✗ Port ${DEBUG_PORT} is in use by a process that isn't the skill's browser`);
+  console.error("  Set BROWSER_DEBUG_PORT to a different port.");
   process.exit(1);
 }
 
@@ -210,7 +196,7 @@ chromeProc.unref();
 
 let connected = false;
 for (let i = 0; i < 30; i++) {
-  if (await isDebugEndpointUp()) {
+  if ((await isDebugEndpointUp()) && findSkillBrowser(DEBUG_PORT)) {
     connected = true;
     break;
   }
@@ -218,13 +204,14 @@ for (let i = 0; i < 30; i++) {
 }
 
 if (!connected) {
+  chromeProc.kill();
   console.error(`✗ Failed to connect to Chrome on :${DEBUG_PORT}`);
   console.error(`  Attempted binary: ${chromeBinary}`);
   process.exit(1);
 }
 
 writeState({
-  pid: chromeProc.pid,
+  pid: findSkillBrowser(DEBUG_PORT)?.pid ?? chromeProc.pid,
   headless,
   extensionsDisabled: headless,
   userDataDir,

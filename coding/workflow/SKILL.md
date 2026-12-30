@@ -31,11 +31,13 @@ First establish the outcome, exclusions, stopping point, what the user would try
 
 Example: CSV import looks like one adapter and an integration test. But the importer commits per row and CSV must be atomic → settle who owns rollback first.
 
-Follow project conventions. None → `rust-house-style` or `python-house-style` for new Rust or Python. Web UI → `building-frontends`.
+Follow project conventions. None → `rust-house-style` or `python-house-style` for new Rust or Python.
+
+For any web UI, use `building-frontends`.
 
 ## Finish the work
 
-**On failure**, find the first wrong assumption, then rerun the failing example and the checks the correction affects.
+**On failure**, find the first wrong assumption, apply the matching fix, then rerun the failing example and the checks the correction affects.
 
 - Plan omitted a consumer → fix the plan and affected work.
 - Code diverged from a sound plan → fix the code.

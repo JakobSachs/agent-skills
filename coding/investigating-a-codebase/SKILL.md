@@ -11,7 +11,8 @@ description: "Find how a feature works or check assumptions before a change. Tra
 |---|---|---|
 | Lookup | Confirm the answer; give path and symbol. | You have. |
 | Explanation | Trace one representative request end to end; name the entry point and the code that decides the result. | The reader could predict a nearby case. |
-| Design or broader question | Identify the assumption to check (a design names a moved file, a caller bypasses the proposed owner, the feature already exists), then trace as below. | You can name the owner, the constraint and a check that would expose a wrong choice. |
+| Broader question | Identify the assumption to check (a design names a moved file, a caller bypasses the proposed owner, the feature already exists), then trace as below. | The assumption is settled, or you can say what's missing. |
+| Design | Trace as below. | You can name the owner, the constraint and a check that would expose a wrong choice. |
 
 ## Trace
 

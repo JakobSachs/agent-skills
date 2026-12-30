@@ -15,7 +15,7 @@ Start from the original request, current decisions, scope and exact artifact. Na
 
 - **Design.** Can a real caller handle success and failure? [Check binding decisions](../checking-architecture/SKILL.md). Separate required changes from alternative designs.
 - **Plan.** Could every task be completed and an outcome still be missed? Use the [acceptance questions](../planning-changes/references/acceptance.md) and check dependencies and tests against project evidence.
-- **Implementation.** Follow the affected caller beyond the diff. Check what could change the verdict:
+- **Implementation.** Follow the affected caller beyond the diff. Check the most plausible of these, using those that could change the verdict:
 
   | Look for | Use |
   |---|---|

@@ -21,20 +21,22 @@ Put the important action in the main clause. When the evidence shows who acts, m
 
 ## What to check
 
-| Problem | Before | After |
-|---|---|---|
-| Announcing the point | “Here's where it gets interesting: the worker retries only on timeouts.” | “The worker retries only on timeouts.” |
-| Setting up a contrast nobody needs | “This isn't about a longer test suite. It's about covering retries.” | “Make sure the test suite covers retries.” |
-| Pretending to have a revelation | “The question I keep coming back to is who owns the lock.” | “Who owns the lock?” |
-| Inflating an ordinary fact | “In a pivotal shift, failed health checks now trigger rollback.” | “Failed health checks now trigger rollback.” |
-| Padding a list | “The report is clear, concise, and easy to understand. It lists failed jobs.” | “The report lists failed jobs.” |
-| Claiming evidence the text doesn't give | “Early results suggest the new cache is faster.” (No results are given.) | Flag the missing evidence. If the writer meant a hypothesis: “The new cache may be faster.” |
-| Turning a paragraph into a template | “**Status:** The build passed. **Next step:** Try the import. **Takeaway:** Ready for testing.” | “The build passed. Try the import.” |
-| Carrying over chat or work notes | “Happy to help! Per phase 2, this is ready. Let me know if you want more detail.” | State what is ready, if the draft says. Otherwise flag the missing detail. |
+Look for these patterns:
+
+- announcing the point
+- setting up a contrast nobody needs
+- pretending to have a revelation
+- inflating an ordinary fact
+- padding a list
+- claiming evidence the text doesn't give
+- turning a paragraph into a template
+- carrying over chat or work notes
+
+When revising or critiquing, open the [example library](references/dos-and-donts.md) for a before and after of each, plus further patterns.
 
 Before cutting an instance, check what it does. Keep contrasts that correct a real misunderstanding, uncertainty that affects the claim and lists that help someone scan. “The worker retries twice, but a lost reply can still leave the result unknown” needs both halves if the reader is deciding whether to repeat the operation.
 
-Also watch for staged objections, repeated sentence shapes and headings, forced symmetry, stacked qualifications, filler closers and decorative punctuation. These patterns can suggest edits but can't establish who wrote the text. Keep deliberate rhythm, humor and technical terms, and follow the author's punctuation preferences. The [example library](references/dos-and-donts.md) covers more patterns.
+Also watch for staged objections, repeated sentence shapes and headings, forced symmetry, stacked qualifications, filler closers and decorative punctuation. These patterns can suggest edits but can't establish who wrote the text. Keep deliberate rhythm, humor and technical terms, and follow the author's punctuation preferences.
 
 ## Check the edit
 

@@ -1,5 +1,11 @@
 # Targets and techniques
 
+## Choosing targets
+
+Prefer complex implementations with simple correctness models: an indexed store modelled by a Vec and linear scans, incremental metadata by full recomputation, a planner by a small interpreter or exhaustive search over small instances. Judge by behaviour, not names: derived state, cache invalidation, secondary indexes, reachability, state transitions, aliasing, ordering across module boundaries. Weigh the user's concerns, complexity, suspicious assumptions and how strong a check is feasible.
+
+## Choosing checks
+
 Pick the strongest check that fits the code's responsibility. Combine checks, since each catches different failures.
 
 **Partial oracles.** Some outputs are cheaper to validate than to compute: path edges, dependency order, preserved fields, index consistency. Keep soundness and completeness apart: every emitted node being reachable doesn't mean every reachable node was emitted.

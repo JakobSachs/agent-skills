@@ -12,40 +12,7 @@ Leave building to a later task unless the user asked for it and the map's notes 
 
 ## Keep the map in files
 
-Default to local Markdown in the project's place for plans, or else `wayfinder/<effort>/`, with a `map.md` and one file per ticket under `tickets/`. If project writes are out of scope, ask where to keep it. Use an issue tracker only when the user asks: the map becomes a parent issue, and the tracker's child, assignee and blocking features replace the fields below.
-
-```markdown
-# <Effort>
-
-## Destination
-<One or two lines saying what exists when this is finished.>
-
-## Notes
-<Constraints, preferences and skills every session needs.>
-
-## Decisions so far
-- [<Ticket title>](tickets/<file>.md): <one-line answer>
-
-## Not yet clear
-<Questions you can tell are coming but can't phrase yet.>
-
-## Out of scope
-- <What was ruled out, and why.>
-```
-
-```markdown
-# <Ticket title>
-
-Type: interview | research | prototype | task
-Status: open | claimed by <session> on <date> | closed
-Blocked by: <links to tickets, or none>
-
-## Question
-<One decision, small enough for one session.>
-
-## Answer
-<Filled in on closing, with links to evidence.>
-```
+Default to local Markdown in the project's place for plans, or else `wayfinder/<effort>/`, with a `map.md` and one file per ticket under `tickets/`. If project writes are out of scope, ask where to keep it. Use an issue tracker only when the user asks: the map becomes a parent issue, and the tracker's child, assignee and blocking features replace the ticket fields.
 
 Answers live in tickets, with a one-line gist in the map. Refer to tickets by title, not number, when talking to the user.
 
@@ -62,9 +29,8 @@ Write a ticket once you can state its question precisely, even if blocked. Until
 
 1. Settle the destination with the user first, because it sets the scope.
 2. Collect open decisions across the whole effort before exploring any in depth. If they'd fit in one session, say no map is needed and suggest the `planning-changes` skill.
-3. Write the map and the tickets you can phrase now, then add blocking links once every ticket has a file.
-4. Resolve research tickets now if useful. They're independent, so you can delegate them with the `delegating-work` skill where the host permits, one ticket file per worker.
-5. Show the user the map and stop, leaving other tickets for later sessions.
+3. Write the map and tickets following [creating the files](references/new-map.md), which has both file templates and the order to fill them in.
+4. Show the user the map and stop, leaving other tickets for later sessions.
 
 ## Continue a map
 

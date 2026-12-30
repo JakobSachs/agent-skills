@@ -42,10 +42,10 @@ An assigned reviewer returns this report. If the brief names a report file, writ
 
 Follow explicit user and project requirements. Otherwise, a focused self-check usually suffices for a local correction. When permitted, seek an independent reviewer for a costly assumption, particularly a permission change, durable write or irreversible migration. One reviewer can cover several questions; add others only to challenge different assumptions.
 
-For an independent review, prepare a [brief](references/brief.md) with the original request, exact revision, uncommitted changes, review question and checks already run. Keep the inputs fixed or supply a snapshot including new files. Reviewers can reply directly.
+Before requesting an independent review, open the [review brief](references/brief.md): the inputs to supply and the text to send.
 
-If a reviewer the user or project requires is unavailable, return the populated brief in the handoff or reply. State missing inputs, distinguish self-checks from independent findings and leave the verdict pending. Continue unrelated work. Give a replacement the same assignment and revision. If independent review was only your recommendation, continue with a labeled self-check and say independent review is still advisable.
+If a reviewer the user or project requires is unavailable, return the populated brief in the handoff or reply. State missing inputs, distinguish self-checks from independent findings and leave the verdict pending. Continue unrelated work. If independent review was only your recommendation, continue with a labeled self-check and say independent review is still advisable.
 
 ## Act on findings
 
-Compare the returned scope and revision with the assembled change, reopening affected questions if inputs changed. Resolve disputes against the contract or a focused observation. Combine findings with one cause. If coordinating implementation, fix confirmed defects and explain why you set aside disputed ones. Recheck corrections against the failing example and affected guarantees.
+Before acting on returned findings or replacing a reviewer, open [after the review](references/brief.md#after-the-review): checking that findings still apply, settling disputes and rechecking fixes.

@@ -21,25 +21,15 @@ First read the diff, commits, ticket and any earlier description.
 
 - **Typo or version bump:** the change and how to check it.
 - **One bug:** symptom, cause and verification.
-- **Larger change:** the [description template](references/structure.md). Keep the summary, risks, rollout actions and observed result visible; fold reasoning and individual checks. If large, account for every changed area, in the description or a fold.
+- **Larger change:** the [description template](references/structure.md). Open it for the section order, what must stay visible and what to fold.
 
 ## When a visual helps
 
 Draw only structure the change actually has, and only when it is easier to see than to describe. Skip a visual that repeats the text.
 
-| Change | Picture |
-|---|---|
-| UI | Screenshots, Before and After, same scenario and state. Flag missing captures. |
-| Refactor, architecture | Flowchart of the control flow, Before and After |
-| Race, ordering, protocol | Sequence diagram; SVG lanes if timing matters |
-| Lifecycle | State diagram, Before and After |
-| Rule, access check | Flowchart with one path per case |
-| Performance | Table of measured numbers, in % with the base |
-| Config | Table: environment, before, after |
+For a UI change, refactor, race, lifecycle, access rule, measured performance or config change, open Visuals to pick the picture before drafting one.
 
-The difference should be visible with the labels covered; if only a value changed, use a table. Mirror both sides so they come out the same size.
-
-- [Visuals](references/visuals.md): Mermaid kit, SVG templates, screenshots.
+- [Visuals](references/visuals.md): which picture fits which change, Mermaid kit, SVG templates, screenshots.
 - [Forges](references/forges.md): GitLab and GitHub render and upload commands.
 - `drawing-technical-diagrams` skill: general diagram rules, except its choice of format.
 
@@ -52,7 +42,6 @@ Write for someone who knows the product but not this week's work.
 - Title in the repository's commit style or, if none is visible, an imperative sentence in sentence case.
 - Bold at most one fact per section: the outcome, key number or risk. Code formatting only for what the reader types or searches.
 - Don't restate the diff. No `@` mentions, no names of managers or escalations. AI attribution only if the repository requires it.
-- Every fold summary is `<b>Name</b>` plus the takeaway or a count, so a fully folded MR reads as a list of findings. Drop empty sections. Don't fold two tests or fewer. Put blank lines around `<details>` and `---`.
 
 For the prose pass, use the `writing-naturally` skill, but keep the required order, fold labels and placeholders.
 

@@ -9,19 +9,9 @@ Use [deslop-please](https://github.com/deterministic-machines/deslop-please) to 
 
 If given a report, start there. Identify its version, scope and exclusions, and which conclusions need source access or a fresh scan. Scan only when in scope.
 
-For a scan, confirm the project root and sources. Run `deslop-please --lang LANGUAGE --json` once per relevant language. Exit 1 with diagnostics means findings; exit 2 means failure. If the tool is missing, use an authorized setup or report the gap.
+Before running a scan or interpreting a report's warnings, read [scanning](references/scanning.md): the command, exit codes, which rules to look at first per language and what each misreads.
 
-## Check scan coverage
-
-Enable all rules for a new scan. Prioritize its output as follows.
-
-| `--lang` | Look first at | Check against source |
-|---|---|---|
-| `rust` | `tangle`, `module-cycle`, `shallow-module` | Match Cargo target and features. Follow trait implementations and re-exports before judging the interface. |
-| `typescript` (also JS) | `module-cycle`, `field-leak` | Resolve aliases and barrel exports. Separate type-only dependencies from runtime imports. |
-| `python` | `module-cycle`, `time-in-test` | Check import roots, `__init__.py` re-exports and dynamic dispatch. |
-
-`--help` lists other languages. Before trusting an empty report, verify that the scan included a known dependency, using `--write-ir` if needed, or report coverage as unknown.
+Before trusting an empty report, verify that the scan included a known dependency, or report coverage as unknown.
 
 ## Compare the design
 

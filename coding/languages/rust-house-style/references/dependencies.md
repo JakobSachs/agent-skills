@@ -2,6 +2,10 @@
 
 Defaults by need for new dependencies and projects, not a starter manifest. Keep an established project's dependency and CI setup; don't migrate unrelated code. Check the selected release's features before adding a dependency. Document unusual choices where the next update will find them.
 
+- Stable Rust, edition 2024, resolver 3. Share metadata and versions at the workspace root.
+- Commit `Cargo.lock`. Specify full versions: `"1.4.2"` is a caret requirement. Use `=` only for a deliberate compatibility pin.
+- Keep features narrow. Prefer Rust-native dependencies when practical.
+
 | Need | Default |
 |---|---|
 | Async I/O | `tokio`, plus `tokio-stream` for stream adapters; `std` for synchronous code |

@@ -2,6 +2,20 @@
 
 Draw only the part the MR touches, plus one box of context on each side. The structure is the message: fan-out to fan-in, a new state, a step that moves. Labels only name the parts, in plain words of 20 characters or less.
 
+## Choose the picture
+
+| Change | Picture |
+|---|---|
+| UI | Screenshots, Before and After, same scenario and state. Flag missing captures. |
+| Refactor, architecture | Flowchart of the control flow, Before and After |
+| Race, ordering, protocol | Sequence diagram; SVG lanes if timing matters |
+| Lifecycle | State diagram, Before and After |
+| Rule, access check | Flowchart with one path per case |
+| Performance | Table of measured numbers, in % with the base |
+| Config | Table: environment, before, after |
+
+The difference should be visible with the labels covered; if only a value changed, use a table. Mirror both sides so they come out the same size.
+
 ## Mermaid kit
 
 GitLab and GitHub render Mermaid without icon fonts or images. The version differs by forge and self-managed instance; on GitHub, a mermaid block containing `info` shows it. This styling is optional. Its init line sets a light theme, overriding a dark one, and pins the classic layout and look, no longer the default in Mermaid 12. Mermaid blanks any theme value containing characters other than letters, digits, spaces and `"#%(),.;`, so the font list can't include hyphenated names such as `system-ui` or `sans-serif`.

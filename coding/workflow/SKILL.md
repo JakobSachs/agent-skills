@@ -38,6 +38,6 @@ On failure, find the first wrong assumption. If the plan omitted a consumer, fix
 
 For a bug, repeat the safe failure case against the fix. Check the assembled change against the request, including production wiring, [affected documentation](../writing-documentation/SKILL.md) and required project checks. Inspect the complete diff, including new files.
 
-When someone else or another session will resume, [hand off](references/handoff.md) the revision, changes, disproved explanations, failed repairs and next action. For a pending required review, include the [brief](../reviewing-changes/references/brief.md) with the exact snapshot, review question and checks run.
+When someone else or another session will resume, or a required review is still pending, write a [handoff](references/handoff.md); it lists what to record.
 
 Report results, evidence and gaps in the `communicating` skill's final report shape. If tools prevent edits or checks, distinguish proposed work from observed results. Publishing, merging, deploying, discarding work you didn't create, rewriting shared history and deleting data each need their own authorization.

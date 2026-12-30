@@ -13,12 +13,9 @@ Trace a real request for the wanted behavior from the caller to the deciding cod
 
 Read the nearest project instructions, domain terms, current decisions and relevant earlier plans. Follow supersession links and check deferrals. Separate binding decisions, observations and proposals. Cite a path and symbol or record ID for each claim that affects the design.
 
-- **Existing precedent.** Check that it serves the same contract as the new work, then show what to reuse and why. Name one tempting example to avoid if it conflicts with an accepted decision.
-- **No precedent.** Hand the smallest real caller and failure case that could set one to [designing-module-interfaces](../designing-module-interfaces/SKILL.md) for a sketch. Flag this first slice for verification before anyone repeats it.
+- **Before a design or change.** Open [precedents](references/precedents.md) to decide what to reuse, what to avoid and what to do when no precedent exists.
 - **Uncertain behavior.** Find the cheapest observation that distinguishes the options. For a reproducible surprise, use [diagnosing-failures](../diagnosing-failures/SKILL.md). Check dependency or service guarantees against the version in use with the `checking-external-claims` skill.
 
 Before reporting an absence, search by behavior as well as name, including alternate entry points. Give the scope searched and anything inaccessible. A partial search rarely rules out another implementation.
 
 For a design, stop when you can identify the owner, the constraint and a check that would expose a wrong choice. Report the caller trace, applicable rules, precedent to follow or avoid, uncertainty that could change the design and what the sources leave unverified. Cite existing notes.
-
-**Example.** An old CLI computes cancellation fees locally, but ADR-12 gives Billing ownership. Trace the current web caller through Billing. Check the CLI against a changed policy, so copying today's formula would fail. The CLI is a migration risk, not a precedent.

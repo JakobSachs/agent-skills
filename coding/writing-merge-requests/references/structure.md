@@ -51,6 +51,12 @@
 
 If the destination doesn't render alerts such as `[!warning]`, use a bold first line instead.
 
+## Folds
+
+Keep the summary, risks, rollout actions and observed result visible; fold reasoning and individual checks. If large, account for every changed area, in the description or a fold.
+
+Every fold summary is `<b>Name</b>` plus the takeaway or a count, so a fully folded MR reads as a list of findings. Drop empty sections. Don't fold two tests or fewer. Put blank lines around `<details>` and `---`.
+
 ## Size
 
 | Size | Change | Shape |

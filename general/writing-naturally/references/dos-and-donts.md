@@ -1,6 +1,17 @@
 # Writing examples
 
-Patterns beyond the table in the [main skill](../SKILL.md#what-to-check). Keep any detail the reader still needs.
+Examples for the patterns in the [main skill](../SKILL.md#what-to-check), then further ones. Keep any detail the reader still needs.
+
+| Problem | Before | After |
+|---|---|---|
+| Announcing the point | “Here's where it gets interesting: the worker retries only on timeouts.” | “The worker retries only on timeouts.” |
+| Setting up a contrast nobody needs | “This isn't about a longer test suite. It's about covering retries.” | “Make sure the test suite covers retries.” |
+| Pretending to have a revelation | “The question I keep coming back to is who owns the lock.” | “Who owns the lock?” |
+| Inflating an ordinary fact | “In a pivotal shift, failed health checks now trigger rollback.” | “Failed health checks now trigger rollback.” |
+| Padding a list | “The report is clear, concise, and easy to understand. It lists failed jobs.” | “The report lists failed jobs.” |
+| Claiming evidence the text doesn't give | “Early results suggest the new cache is faster.” (No results are given.) | Flag the missing evidence. If the writer meant a hypothesis: “The new cache may be faster.” |
+| Turning a paragraph into a template | “**Status:** The build passed. **Next step:** Try the import. **Takeaway:** Ready for testing.” | “The build passed. Try the import.” |
+| Carrying over chat or work notes | “Happy to help! Per phase 2, this is ready. Let me know if you want more detail.” | State what is ready, if the draft says. Otherwise flag the missing detail. |
 
 ## Get to the point
 

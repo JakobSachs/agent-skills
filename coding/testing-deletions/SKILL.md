@@ -18,12 +18,8 @@ Name the exact change, the behavior it might protect and an example that should 
 
 If the user asked for this experiment, temporary edits and checks in a disposable copy are in scope. Otherwise propose the comparison and stop. Record the base revision and the diff under review, including uncommitted changes, and reproduce that state in the copy. Leave the reviewed checkout untouched. If you can't isolate the code or its effects, stop and say why.
 
-1. Run the focused check on the baseline. Confirm the intended case ran with the expected inputs and passed; a green exit with zero cases or an empty fixture doesn't count. If the baseline is missing, failing or unstable, report it and stop before editing.
-2. Make only the selected change and inspect the diff. Repeat the check with the same inputs, fresh equivalent state and separate build outputs. Verify each run exercised the intended source. If either didn't, fix isolation and rerun both.
-3. If the result changes, restore the baseline in the copy and confirm the difference is reproducible. For races, control the event order. For performance claims, compare repeated measurements under similar load.
+Before the first run, read [the paired procedure](references/experiment.md): validating the baseline, keeping the two runs comparable, and what a failure or pass proves. If the baseline is missing, failing or unstable, report it and stop before editing.
 
-A relevant failure shows what the edit protects. A build failure may show only that two edits are coupled. A pass means only that the check didn't distinguish the versions. Before recommending deletion, explain why the check would have caught the suspected regression. If doubtful, try a deliberately broken variant as a positive control.
-
-Removing either of two input checks may leave all tests green because the other still rejects invalid input, while removing both lets it through. Test each candidate from the same baseline, then the combined removal separately. Check whether any caller bypasses the remaining check.
+A pass means only that the check didn't distinguish the versions. Before recommending deletion, explain why the check would have caught the suspected regression.
 
 Report the candidate, versions, check, observed difference and remaining uncertainty. Recommend keeping, removing or investigating further. On every exit, clean up only the temporary resources you created.

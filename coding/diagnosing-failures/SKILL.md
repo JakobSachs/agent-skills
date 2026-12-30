@@ -20,3 +20,12 @@ For duplicate records, follow the idempotency key from the caller to storage. A 
 If the same test passes and fails under the same conditions, see [intermittent tests](../writing-tests/references/flaky.md). A rerun that passes does not settle the cause.
 
 Respect access restrictions even for read-only inspection. Keep secrets and restricted customer content out of the report. Return the smallest reproduction, first divergence and disproven explanations. If the cause remains open, give the next observation that would distinguish the remaining explanations. Stop at diagnosis unless the user asked for more. For a fix, continue with [workflow](../workflow/SKILL.md).
+
+Use these labels for the report and drop any with nothing to say. When a sentence or two covers it, such as a typo or a retry that had already succeeded, skip the labels.
+
+```md
+- **Cause:** <the first divergence, where it happens and how it produces the symptom. If unproven, "Open", then what the evidence supports so far>
+- **Reproduction:** <smallest command or steps, revision, expected and actual result. If not reproduced, say so and name the evidence used>
+- **Ruled out:** <explanation, and the observation that disproved it>
+- **Next:** <only if the cause is open: the observation to make, and what each result would mean>
+```

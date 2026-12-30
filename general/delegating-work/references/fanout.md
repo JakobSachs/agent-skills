@@ -34,6 +34,20 @@ Put it where every worker can read it, or include each worker's entry in its bri
 - write its findings to its own file at the path you name for that worker, if it can write files, and return that path with the findings
 - say when its slice is too large to examine properly, and report what it did cover
 
+Put one report shape in the shared document, so the reports merge by unit number. Mark each report complete, partial or blocked. If each unit only needs a yes or no, the table is enough.
+
+```markdown
+Worker 2: partial
+Not covered: unit 9, 4,000 generated lines, too large to examine properly
+
+| Unit | Checked | Result |
+|---|---|---|
+| 7 `tests/cart.py:10-48` | setup, assertions, shared fixtures | finding 1 |
+| 8 `tests/cart.py:50-71` | setup, assertions | no finding from reading; suite wouldn't start |
+
+1. Unit 7, `tests/cart.py:31`: [what is wrong, the evidence and why it matters]
+```
+
 A fan-out usually only reads. If workers must edit, give each an isolated copy and disjoint files. Use one kind of worker for the whole batch: a lighter model for a mechanical check, a stronger one for judgment. If the host can dispatch a batch from one prompt with a per-worker number, combine that with the shared document. Otherwise send each worker the shared brief and its own entry.
 
 ## Merge and check coverage

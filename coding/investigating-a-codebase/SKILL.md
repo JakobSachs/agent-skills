@@ -19,4 +19,15 @@ Before reporting an absence, search by behavior as well as by name, including al
 
 For a design, stop when you can identify the owner, the constraint and a check that would expose a wrong choice. Report the caller trace, applicable rules, precedent to follow or avoid, and any uncertainty that could change the design. Cite existing notes when available. State what the supplied sources leave unverified.
 
+Use these labels for that report and drop any with nothing to say. A lookup or a short explanation doesn't need them.
+
+```md
+- **Answer:** <what the reader can now rely on. For an absence, "Not found in", then the scope searched>
+- **Trace:** <entry point> → <steps that matter> → <owner, the code that decides>, at <revision>
+- **Rules:** <binding decision, with its record ID or path>
+- **Precedent:** reuse <path and symbol> because <same contract>. Avoid <example> because <conflict>. If there is none, the smallest real caller that could set one
+- **Check:** <existing or proposed test that would expose a wrong choice>
+- **Unverified:** <what could still change the design, and what would settle it>
+```
+
 **Example.** An old CLI computes cancellation fees locally. ADR-12 gives Billing ownership. Trace the current web caller through Billing. Check the CLI's output against a changed policy so copying today's formula would fail. The old CLI explains a migration risk. It does not settle the design.

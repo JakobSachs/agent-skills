@@ -32,4 +32,15 @@ Accessibility is a separate, evidence-based check. Screenshots and source don't 
 
 ## Report
 
-Lead with the outcome. Give a compact six-axis table per reviewer, labeled with the exact version reviewed. Follow it with the design diagnosis, what changed, current screenshots, verification and remaining gaps. Distinguish implemented, verified and deployed.
+Lead with the outcome. Give the six-axis scores in one table with a column per reviewer, labeled with the exact version reviewed. Mark missing scores as missing.
+
+```markdown
+**[Accepted, Not accepted or Pending]:** [deciding reason]
+[Version], round [n]. [Number received and requested] reviewers: [models, noting any shared model].
+
+| Axis | Reviewer A | Reviewer B |
+|---|---|---|
+| [one row per checklist axis] | [score] | [score] |
+```
+
+Follow it with the design diagnosis, what changed, current screenshots, verification and remaining gaps. Distinguish implemented, verified and deployed.

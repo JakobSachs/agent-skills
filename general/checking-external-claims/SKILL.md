@@ -19,6 +19,13 @@ For example, a client library might retry a dropped connection. That leaves two 
 
 ## Report what the source guarantees
 
-Lead with the conclusion and what it changes. Link the supporting section beside each decision that relies on it. Include a version or date when it affects applicability. Label what you inferred and what you observed locally. For a larger investigation, keep a short source list with the claim each source supports.
+Lead with the conclusion and what it changes. Link the supporting section beside each decision that relies on it. Include a version or date when it affects applicability. Label what you inferred and what you observed locally. For a larger investigation, keep a short source list with the claim each source supports. When several claims feed the decision, put the list in a table after the conclusion:
+
+| Claim | Basis | Source and version | Effect on the decision |
+|---|---|---|---|
+| The client resends a write after a dropped connection | Documented | [linked section], 4.2 | Automatic retries can duplicate writes |
+| The service ignores a repeated request ID | Unresolved | API reference wouldn't load | Keep retries off until confirmed |
+
+For the basis, use documented, observed locally, inferred or unresolved. Answer a single claim in a sentence with its link.
 
 If a source is inaccessible, use available local evidence and identify which claim remains unresolved. A missing page cannot establish that a feature is absent. Stop once further research would leave the decision unchanged.

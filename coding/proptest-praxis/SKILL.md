@@ -24,6 +24,13 @@ Prefer complex implementations with simple correctness models: an indexed store 
 3. In a longer campaign, keep one harness running while you build the next. Choose between a new target, a stronger oracle, a broader generator or a longer run by what each is likely to reveal for its cost. Keep breadth across independent mechanisms.
 4. Work directly or, when permitted and useful, give independent workers distinct targets and isolated copies of the requested revision. Track targets, findings and leads so workers don't overlap.
 
+For more than one target, report the search in a table so a quiet result shows how hard it was tested. List failures separately, and write "not run" or "not measured" where that is the case.
+
+| Target | Checked against | Search | States reached | Planted error | Result |
+|---|---|---|---|---|---|
+| `Index` remove and reinsert | Vec model | 50,000 histories, up to 40 operations | 31% reuse a removed key | Skipped index update, caught | No failure |
+| `Planner` | Exhaustive search, up to 5 nodes | 2,000 graphs | Not measured | Not tried | No failure, weak evidence |
+
 ## When a property fails
 
 - Within the remaining scope and budget, reproduce the failure and find the first divergence. Suspect the reference model, mapping and comparison as much as the implementation.

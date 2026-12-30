@@ -26,14 +26,4 @@ A relevant failure shows what the edit protects. A build failure may show only t
 
 For example, removing either of two input checks may leave all tests green because the other still rejects invalid input. Removing both may let it through. Test each candidate from the same baseline, then test the combined removal separately. Check whether any caller bypasses the remaining check.
 
-Report the candidate, versions, check, observed difference and remaining uncertainty. Recommend keeping, removing or investigating further.
-
-```markdown
-**[Keep, Remove or Investigate]** [candidate]: [what it protects, why the check would have caught a loss, or why the experiment stopped]
-- Check: `[command]` on [base revision and diff], [inputs]
-- With it: [result, cases run]
-- Without it: [result, cases run, or not run and why]
-- Uncertain: [callers, formats or timing the check can't see]
-```
-
-On every exit, clean up only the temporary resources you created.
+Report the candidate, versions, check, observed difference and remaining uncertainty. Recommend keeping, removing or investigating further. On every exit, clean up only the temporary resources you created.

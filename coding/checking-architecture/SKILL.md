@@ -26,16 +26,6 @@ Group rules that rely on the same evidence. For each group, lead with the verdic
 - **Pending** — Identify unavailable evidence or conflicting authority and the smallest way to resolve it.
 - **Out of scope** — Explain why the rule does not apply. If no rule applies, say what you checked.
 
-For example:
-
-> **Revise: cancellation fees are also decided in the CLI.**
-> - Source: ADR-12 assigns fees to Billing.
-> - Checked: implementation at `3f2a91c`.
-> - Trace: both commands call Billing on success, but `cli/cancel#offline` applies a local percentage on timeout.
-> - Consequence: a rate change would leave that path stale.
-> - Earliest fault: the code, because the plan prohibits local arithmetic.
-> - Closes when: a timeout test shows the offline path using Billing's fee.
-
-If the design had specified that fallback, the design would be the earliest fault. For a Pass, the source, revision and trace usually fit in one line.
+**Example.** ADR-12 assigns fees to Billing. Both commands call Billing on success, but `cli/cancel#offline` applies a local percentage on timeout. A rate change would leave that path stale. Return the code for correction if the plan prohibits local arithmetic. Return the design if it specifies that fallback.
 
 Your own design preferences can't justify a Revise verdict, so list them separately as suggestions. If assigned by another agent, send it the findings. Do not edit the artifact, approve exceptions, launch another review or issue a merge verdict.

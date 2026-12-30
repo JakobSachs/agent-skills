@@ -17,10 +17,4 @@ For review alone, report findings and leave fixes to the implementer. Start with
 
 For a coverage review, compare the [promised outcomes](../planning-changes/references/acceptance.md) and any test map with the actual assertions and run results at the reviewed revision. Inspect the failure path and distinguish a missing requirement, a missing test and an unrun check. If a fixture bypasses production wiring, report which guarantee remains unverified.
 
-Report which criterion the evidence supports, disproves or leaves open. For more than two or three criteria, use a table with the gaps first:
-
-| Criterion | Evidence at [revision] | Verdict | Gap |
-|---|---|---|---|
-| AC1: a failed import changes nothing | `rollback_on_write_error` ran and passed, but its fixture rolls back every test | Open | Test bypasses the production commit |
-
-Before recommending [removal of duplicate tests](../reviewing-changes/references/deletion.md), identify the distinct failure each test catches. For a bounded search or generator calibration, see [proptest-praxis](../proptest-praxis/SKILL.md).
+Report which criterion the evidence supports, disproves or leaves open. Before recommending [removal of duplicate tests](../reviewing-changes/references/deletion.md), identify the distinct failure each test catches. For a bounded search or generator calibration, see [proptest-praxis](../proptest-praxis/SKILL.md).

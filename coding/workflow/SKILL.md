@@ -37,4 +37,4 @@ For a bug, repeat the safe failure case against the fix. Check the assembled cha
 
 When stopping work another person or session will resume, [hand off](references/handoff.md) the revision, changes, disproved explanations, failed repairs and next action. For a required review still pending, include the [brief](../reviewing-changes/references/brief.md) with the exact snapshot, review question and checks run.
 
-Report results, evidence and gaps. If tools prevent edits or checks, distinguish proposed work from observed results. Publishing, merging and deployment require their own authorization. So do discarding work you didn't create, rewriting shared history and deleting data.
+Report results, evidence and gaps in the final report shape from the `communicating` skill. If tools prevent edits or checks, distinguish proposed work from observed results. Publishing, merging and deployment require their own authorization. So do discarding work you didn't create, rewriting shared history and deleting data.

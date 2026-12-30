@@ -4,19 +4,15 @@ Write a record when a person or agent will have to reconstruct a decision, unfin
 
 Record the smallest amount that changes what the next person does. Link the authoritative design and plan, and any brief or report files the next step depends on. Include any uncommitted changes the next person needs to see, including untracked files, which `git diff` leaves out. A commit alone cannot identify a dirty checkout.
 
-Use the labels below so the next session knows where to look, and drop any with nothing to say. If one sentence is enough to resume from, write the sentence.
-
 > **Example handoff**
 >
-> **Goal and limits:** Import the entire CSV or leave storage unchanged. JSON behavior stays as it is. Stop after independent review.
+> Import the entire CSV or leave storage unchanged. JSON behavior stays as it is. Stop after independent review.
 >
-> **State:** On `csv-import` at `a13ef20`, the uncommitted adapter and test are in the attached patch. ADR-17 gives the service ownership of rollback. Phase 1 verified this for direct calls.
+> On `csv-import` at `a13ef20`, the uncommitted adapter and test are in the attached patch. ADR-17 gives the service ownership of rollback. Phase 1 verified this for direct calls.
 >
-> **Open:** Phase 2. The CLI test returns the expected error on row 8 but a second connection still sees seven rows. Independent review is outstanding.
+> Phase 2 is open. The CLI test returns the expected error on row 8 but a second connection still sees seven rows. Buffering in the CLI fixed malformed input only. A storage error after validation still reproduces the failure.
 >
-> **Failed repairs (1):** Buffering in the CLI fixed malformed input only. A storage error after validation still reproduces the failure.
->
-> **Next:** Trace how the CLI opens the transaction before another repair. Recheck both errors from a new connection.
+> Trace how the CLI opens the transaction before another repair. Recheck both errors from a new connection. Independent review is outstanding.
 
 ## Resume
 

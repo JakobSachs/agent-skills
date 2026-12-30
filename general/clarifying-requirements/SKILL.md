@@ -19,6 +19,6 @@ Follow dependent choices in order. With a shared inbox, settle whether a message
 
 ## Know when to move on
 
-Use the [decision rule](../designing-module-interfaces/references/decisions.md) for a single unresolved choice. Keep routine, reversible details with the agent. If the user delegates judgment, state consequential assumptions and respect the scope of that delegation.
+Use the decision rule (`references/decisions.md` in the `designing-module-interfaces` skill) for a single unresolved choice. Keep routine, reversible details with the agent. If the user delegates judgment, state consequential assumptions and respect the scope of that delegation.
 
 End an interview with the agreed behavior, exclusions, a failure example and remaining choices. For work already authorized, continue once the answers needed for the next step are clear. A discussion alone authorizes no implementation.

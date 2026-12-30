@@ -32,7 +32,7 @@ For candidates alone, stop here. If the user selected a candidate or delegated t
 
 ## 3. Explore the chosen candidate
 
-Work through the chosen design. Use [clarifying-requirements](../clarifying-requirements/SKILL.md) only for unresolved choices.
+Work through the chosen design. Use the `clarifying-requirements` skill only for unresolved choices.
 
 - When a new or sharpened domain term comes up, offer to add it to the project's glossary; write it only with the user's OK.
 - If the user rejects a candidate for a reason a future review would need, offer to record it as a [decision](../designing-module-interfaces/references/decisions.md#preserve-the-answer), so it isn't suggested again. Skip temporary reasons such as "not now".

@@ -9,7 +9,7 @@ Start with a request the agent mishandled or instructions the user keeps repeati
 
 ## Put the rule where it can work
 
-Check what the target host actually loads, when it loads it and what tools the reader has. Keep a one-off constraint in the task, a local build convention in [project guidance](../writing-documentation/references/agent-context.md) and a reusable procedure in a skill. Put instructions for a worker in its brief. Enforce access limits through host controls where available. A sentence in a skill can't grant access or enforce isolation.
+Check what the target host actually loads, when it loads it and what tools the reader has. Keep a one-off constraint in the task, a local build convention in project guidance (`references/agent-context.md` in the `writing-documentation` skill) and a reusable procedure in a skill. Put instructions for a worker in its brief. Enforce access limits through host controls where available. A sentence in a skill can't grant access or enforce isolation.
 
 ## Make the skill recognizable
 

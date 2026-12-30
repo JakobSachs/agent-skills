@@ -7,7 +7,7 @@ description: "Implement, fix, resume or hand off a code change, including making
 
 Start with the outcome, exclusions and stopping point. What would the user try, and what would convince them it worked? For a diagnosis, [design or plan](../planning-changes/SKILL.md), explanation or review alone, stop at the requested result. If assigned one part, return evidence for that part.
 
-If the outcome itself is unclear, [work through the requirements](../clarifying-requirements/SKILL.md). Check what the repository can settle before asking the user.
+If the outcome itself is unclear, work through the requirements (the `clarifying-requirements` skill). Check what the repository can settle before asking the user.
 
 ## Find the decision that changes the work
 
@@ -18,7 +18,7 @@ Trace the affected caller. If the behavior already works, show the evidence. Fin
 For a low-risk local edit with a clear check, make the change, run the check and inspect the diff. This can include a small feature. For shared or consequential changes, work through these questions before editing.
 
 - **Where does the rule belong?** [Trace the existing rule](../investigating-a-codebase/SKILL.md). If responsibility changes, [sketch a call](../designing-module-interfaces/SKILL.md) and walk a failure through it. Bring [choices reserved for the user](../designing-module-interfaces/references/decisions.md) to them before depending on an answer.
-- **What has to work first?** [Plan](../planning-changes/SKILL.md) when sequencing, recovery or a handoff matters. Prove a new pattern on one real path before spreading it. [Delegate](../delegating-work/SKILL.md) when separate work can progress independently and the host permits it.
+- **What has to work first?** [Plan](../planning-changes/SKILL.md) when sequencing, recovery or a handoff matters. Prove a new pattern on one real path before spreading it. Delegate (the `delegating-work` skill) when separate work can progress independently and the host permits it.
 - **What could pass unnoticed?** Name a shortcut that would pass the obvious test. Choose a [check](../writing-tests/SKILL.md) that would expose it. For permissions, durable writes or rollout changes, include what must remain protected if the operation fails. Seek [review](../reviewing-changes/SKILL.md) while a consequential mistake is still cheap to correct.
 
 For example, adding CSV input to an existing importer may take one adapter and an integration test. If the importer commits each row and CSV must be atomic, settle who owns rollback before adding the adapter.

@@ -4,7 +4,7 @@ Check whether the request, an active decision or a project rule already settles 
 
 When the user has explicitly delegated a choice, use that judgment within its stated limits and report consequential assumptions. Otherwise, pause the affected work and ask when choosing would change the promised behavior, widen the agreed scope, reopen an accepted decision, commit several consumers to a hard-to-reverse contract or cross a protected boundary. If another agent assigned your work, bring the question to it. Obtain any missing authorization separately. Resolve factual uncertainty from the repository first. Continue independent work.
 
-Show the smallest caller or failure case where the options differ. Recommend one option, state its cost and ask the one question whose answer changes the work. For a larger discussion use [clarifying-requirements](../../clarifying-requirements/SKILL.md). Never infer permission from silence.
+Show the smallest caller or failure case where the options differ. Recommend one option, state its cost and ask the one question whose answer changes the work. For a larger discussion use the `clarifying-requirements` skill. Never infer permission from silence.
 
 > If row 8 fails, should rows 1–7 be visible? I recommend rolling back the batch because clients currently retry the whole file. Keeping earlier rows would require a retry token. Which behavior should clients rely on?
 

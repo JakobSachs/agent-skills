@@ -13,7 +13,7 @@ Read the nearest project instructions, domain terms, current decisions and relev
 
 - **Existing precedent.** Show what to reuse and why. Name one tempting example to avoid if it conflicts with an accepted decision. Before recommending a precedent, check that it serves the same contract as the new work.
 - **No precedent.** Identify the smallest real caller and failure case that could set one. Hand the example to [designing-module-interfaces](../designing-module-interfaces/SKILL.md) for a sketch. Flag this first slice for verification before anyone repeats it.
-- **Uncertain behavior.** Find the cheapest observation that would distinguish the options. Use [diagnosing-failures](../diagnosing-failures/SKILL.md) for a reproducible surprise. For a dependency or service guarantee, [check the external claim](../checking-external-claims/SKILL.md) against the version in use.
+- **Uncertain behavior.** Find the cheapest observation that would distinguish the options. Use [diagnosing-failures](../diagnosing-failures/SKILL.md) for a reproducible surprise. For a dependency or service guarantee, check the external claim (the `checking-external-claims` skill) against the version in use.
 
 Before reporting an absence, search by behavior as well as by name, including alternate entry points. Identify the scope searched and anything inaccessible. A partial search can establish where you looked. It rarely rules out another implementation.
 

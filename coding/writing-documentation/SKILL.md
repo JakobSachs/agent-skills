@@ -9,4 +9,4 @@ Start with what the reader can do. Give the commands and examples they need, che
 
 When a contract changes, check the instructions readers and agents rely on. Update affected documents within scope. For [project guidance](references/agent-context.md), keep durable local rules near the code they govern.
 
-Keep change history in the PR or [commit message](references/commits.md) and design rationale in the [decision record](../designing-module-interfaces/references/decisions.md#preserve-the-answer). Mention history in living docs only when it explains a current constraint. Give substantial drafts a [prose pass](../writing-naturally/SKILL.md). Skip that pass for a typo or command update.
+Keep change history in the PR or [commit message](references/commits.md) and design rationale in the [decision record](../designing-module-interfaces/references/decisions.md#preserve-the-answer). Mention history in living docs only when it explains a current constraint. Give substantial drafts a prose pass (the `writing-naturally` skill). Skip that pass for a typo or command update.

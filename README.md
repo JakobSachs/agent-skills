@@ -1,6 +1,6 @@
 # Agent skills
 
-Agent Skills for coding agents. Start with [workflow](workflow/SKILL.md) for a code change, or ask for a specialist by name.
+Agent Skills for coding agents. Start with [workflow](coding/workflow/SKILL.md) for a code change, or ask for a specialist by name.
 
 ## Install
 
@@ -9,21 +9,18 @@ Clone this repository as `~/.agents/skills`, which Codex and Pi read. Claude Cod
 ```sh
 cd ~/.agents/skills
 mkdir -p ~/.claude/skills
-for f in */SKILL.md */*/SKILL.md; do ln -sfn "$PWD/${f%/SKILL.md}" ~/.claude/skills/; done
+for f in */*/SKILL.md */*/*/SKILL.md; do ln -sfn "$PWD/${f%/SKILL.md}" ~/.claude/skills/; done
 ```
 
 Then `git pull` updates every harness. After pulling new skills, rerun the loop to link them. If you copy the skills instead, keep the directory layout, including the subfolders, because skills link to each other's files.
 
 ## Skills
 
-- **Code changes:** workflow, clarifying-requirements, investigating-a-codebase, checking-external-claims, diagnosing-failures, designing-module-interfaces
-- **Planning and review:** checking-architecture, planning-changes, delegating-work, reviewing-changes, improving-codebase-architecture, deslop-please
-- **Testing:** writing-tests, testing-deletions, proptest-praxis, auditing-security
-- **Languages**, in `languages/`: rust-house-style, python-house-style
-- **UI**, in `ui/`: building-frontends, designing-for-interrupted-attention, ui-council
-- **Diagrams:** drawing-technical-diagrams
-- **Writing:** communicating, writing-comments, writing-documentation, writing-merge-requests, writing-naturally, writing-skills
-- **Adapted from other people's skills:** retro, wayfinder, wizard, librarian, summarize and web-browser, in [yoinked/](yoinked/README.md)
+- **`coding/`:** workflow, investigating-a-codebase, diagnosing-failures, designing-module-interfaces, checking-architecture, planning-changes, reviewing-changes, improving-codebase-architecture, deslop-please, writing-tests, testing-deletions, proptest-praxis, auditing-security, writing-comments, writing-documentation, writing-merge-requests
+  - `languages/`: rust-house-style, python-house-style
+  - `ui/`: building-frontends, designing-for-interrupted-attention, ui-council
+- **`general/`**, not necessarily about code: clarifying-requirements, checking-external-claims, delegating-work, communicating, writing-naturally, writing-skills, drawing-technical-diagrams
+- **`yoinked/`**, [adapted from other people's skills](yoinked/README.md): retro, wayfinder, wizard, librarian, summarize, web-browser
 
 ## Credits
 

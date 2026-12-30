@@ -9,7 +9,7 @@ For a brief alone, return the brief and stop. Before assigning implementation, a
 
 ## Decide what can progress independently
 
-Do the work yourself when it's within your assignment and delegating is unavailable or would cost more than it saves. For an unavailable required independent review, return a populated [review brief](../reviewing-changes/references/brief.md) and leave the verdict pending.
+Do the work yourself when it's within your assignment and delegating is unavailable or would cost more than it saves. For an unavailable required independent review, return a populated review brief (`references/brief.md` in the `reviewing-changes` skill) and leave the verdict pending.
 
 Delegate when permitted and a separate perspective, specialized capability or parallel work would help. As coordinator, bring reserved choices to the user or to whoever assigned your work, settle shared contracts within the authority given and check each worker's result yourself.
 
@@ -17,7 +17,7 @@ Give one worker a decision and its callers. If two workers would need to invent 
 
 ## Give the worker a bounded outcome
 
-Supply the original goal, starting revision, workspace, applicable decisions, authority, exclusions and a way to observe success. Include the relevant skill or plan section and confirm that the worker can reach the inputs. For replacements name what should disappear and what must survive. For [independent review](../reviewing-changes/references/brief.md), give the requirement without coaching the verdict.
+Supply the original goal, starting revision, workspace, applicable decisions, authority, exclusions and a way to observe success. Include the relevant skill or plan section and confirm that the worker can reach the inputs. For replacements name what should disappear and what must survive. For independent review (`references/brief.md` in the `reviewing-changes` skill), give the requirement without coaching the verdict.
 
 > Implement the CSV adapter, starting from `csv-import` at `a13ef20` in your own worktree. You may edit the adapter and its tests, not the service. ADR-17 gives the import service ownership of atomicity. Show which production call passes a whole batch. Seed an unrelated record, fail write 8 and verify that a fresh connection sees exactly the original data. Leave JSON untouched. Return the diff, checks and any conflict with the service contract.
 

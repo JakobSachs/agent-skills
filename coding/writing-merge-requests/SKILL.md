@@ -27,7 +27,7 @@ Skip a visual if it would only repeat the text, and draw only structure the chan
 | Performance | Table of measured numbers, in % with the base |
 | Config | Table: environment, before, after |
 
-In a visual comparison the difference should be visible with the labels covered. If only a value changed, use a table. Mirror both sides so they come out the same size. Mermaid kit, SVG templates and screenshots: [visuals](references/visuals.md). Render and upload commands for GitLab and GitHub: [forges](references/forges.md). General diagram rules, apart from its choice of format: [drawing-technical-diagrams](../drawing-technical-diagrams/SKILL.md).
+In a visual comparison the difference should be visible with the labels covered. If only a value changed, use a table. Mirror both sides so they come out the same size. Mermaid kit, SVG templates and screenshots: [visuals](references/visuals.md). Render and upload commands for GitLab and GitHub: [forges](references/forges.md). General diagram rules, apart from its choice of format: the `drawing-technical-diagrams` skill.
 
 ## Wording
 
@@ -38,7 +38,7 @@ Write for someone who knows the product but not this week's work. Name things by
 - Don't restate the diff. No `@` mentions, no names of managers or escalations. Add AI attribution only if the repository requires it.
 - Every fold summary is `<b>Name</b>` plus the takeaway or a count, so a fully folded MR still reads as a list of findings. Drop empty sections. Don't fold two tests or fewer. Put blank lines around `<details>` and `---`.
 
-For the prose pass, use [writing-naturally](../writing-naturally/SKILL.md). Keep the required order, fold labels and placeholders, and edit the prose inside them.
+For the prose pass, use the `writing-naturally` skill. Keep the required order, fold labels and placeholders, and edit the prose inside them.
 
 ## Before uploading or posting
 

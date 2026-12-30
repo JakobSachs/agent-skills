@@ -19,4 +19,10 @@ Use the [upstream reference](references/upstream-security-review.md) for its sec
 
 1. **Find.** Learn the context first: frameworks, existing sanitization and authorization patterns, and who the attacker is. Then trace data from untrusted inputs to sensitive operations. Record each candidate with its location, category and exploit path. Keep unsupported concerns apart from candidates.
 2. **Filter.** Check each candidate against the exclusions and score its confidence. When an independent filter is permitted, give it the scope, the snapshot, the reference's FALSE POSITIVE FILTERING section and the scale, and tell it to read the code without running the project or writing files. For each candidate, pass only the file, line, category and a one-line claim. Leave out your exploit narrative so it judges the code rather than your argument. Group candidates by file or area to keep the number of filters small. Use the score it returns, or reread the code and explain any change in the report. Without a filter, finish step 1 first, then reread each candidate as if someone else had found it. A filter only checks your candidates, so it doesn't count as an independent reviewer. If the request requires an independent reviewer and none is available, return the populated [brief](../reviewing-changes/references/brief.md), label your own checks and leave the independent verdict pending.
-3. **Report.** Keep HIGH and MEDIUM findings with confidence of at least 8. Report each in the reference format and add its confidence score. Report scope, revisions, limits and how many candidates were dropped. Distinguish an incomplete review from a completed review with no findings.
+3. **Report.** Keep HIGH and MEDIUM findings with confidence of at least 8. Report each in the reference format and add its confidence score. Report scope, revisions, limits and how many candidates were dropped. Distinguish an incomplete review from a completed review with no findings. Put this summary above the findings and leave out Limits if there are none:
+
+   ```markdown
+   **[Complete, or Incomplete: what wasn't reviewed].** [n] findings, [n] candidates dropped.
+   Scope: [files or area]. Revisions: [base and head, or snapshot].
+   Limits: [missing context, stale refs, no independent filter]
+   ```

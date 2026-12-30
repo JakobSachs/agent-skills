@@ -18,7 +18,7 @@ Then `git pull` updates every harness. If you copy skills instead, copy whole di
 - **Code changes:** workflow, clarifying-requirements, investigating-a-codebase, checking-external-claims, diagnosing-failures, designing-module-interfaces
 - **Planning and review:** checking-architecture, planning-changes, delegating-work, reviewing-changes, improving-codebase-architecture, deslop-please
 - **Testing:** writing-tests, testing-deletions, proptest-praxis, auditing-security
-- **Conventions, UI and diagrams:** rust-house-style, python-house-style, designing-for-interrupted-attention, ui-council, drawing-technical-diagrams
+- **Conventions, UI and diagrams:** rust-house-style, python-house-style, building-frontends, designing-for-interrupted-attention, ui-council, drawing-technical-diagrams
 - **Writing:** communicating, writing-comments, writing-documentation, writing-merge-requests, writing-naturally, writing-skills
 
 ## Credits

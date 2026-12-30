@@ -17,7 +17,7 @@ For an interaction, trace one example exchange and give the system's own steps a
 - **Standalone SVG:** a static diagram to embed in documentation.
 - **Standalone HTML with inline SVG:** several drawings with short text between them, or a diagram with controls. It must open without a server or external assets.
 
-Default to static. Add controls iff the user asks or there are too many states or layers to show side by side. Controls must work by keyboard and let the reader step through without motion. Time animation to the explanation.
+Default to static. Add controls only if the user asks or there are too many states or layers to show side by side. Controls must work by keyboard and let the reader step through without motion. Time animation to the explanation.
 
 ## Check the result
 

@@ -41,4 +41,4 @@ Write a ticket once you can state its question precisely, even if blocked. Until
 4. Write the answer, close the ticket and add its line to the map. Project keeps decision records → link the record, don't copy it.
 5. Update what the answer changed. Turn newly clear questions into tickets and remove them from **Not yet clear**. Close tickets it put out of scope, and reopen or correct decisions it contradicts.
 
-Tickets remain ∧ all claimed or blocked → report what they're waiting for. 0 tickets ∧ **Not yet clear** non-empty → work through it with the user. Both empty → summarize the route and hand it to the `planning-changes` skill or whatever the destination calls for.
+Tickets remain ∧ each is claimed or blocked → report what they're waiting for. 0 tickets ∧ **Not yet clear** non-empty → work through it with the user. Both empty → summarize the route and hand it to the `planning-changes` skill or whatever the destination calls for.

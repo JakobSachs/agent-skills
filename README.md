@@ -8,7 +8,8 @@ Clone this repository as `~/.agents/skills`, which Codex and Pi read. Claude Cod
 
 ```sh
 cd ~/.agents/skills
-for d in */; do ln -s "$PWD/${d%/}" ~/.claude/skills/; done
+mkdir -p ~/.claude/skills
+for f in */SKILL.md yoinked/*/SKILL.md; do ln -s "$PWD/${f%/SKILL.md}" ~/.claude/skills/; done
 ```
 
 Then `git pull` updates every harness. If you copy skills instead, copy whole directories. Skills link to each other's files, so install them all side by side.
@@ -20,6 +21,7 @@ Then `git pull` updates every harness. If you copy skills instead, copy whole di
 - **Testing:** writing-tests, testing-deletions, proptest-praxis, auditing-security
 - **Conventions, UI and diagrams:** rust-house-style, python-house-style, designing-for-interrupted-attention, ui-council, drawing-technical-diagrams
 - **Writing:** communicating, writing-comments, writing-documentation, writing-merge-requests, writing-naturally, writing-skills
+- **Adapted from other people:** retro, wayfinder, wizard, librarian, summarize and web-browser, in [yoinked/](yoinked/README.md)
 
 ## Credits
 

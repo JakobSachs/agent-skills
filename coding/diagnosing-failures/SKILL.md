@@ -25,7 +25,7 @@ Unless the user asked for changes, keep reproductions and instrumentation in a d
 
 - Read relevant design records and local code first. Search history, remote refs, running systems or external sources only to resolve a live uncertainty.
 - State what you checked; separate observation from inference. A local checkout ≠ the remote default branch: identify the ref before claiming what's on it.
-- Same conditions, both pass and fail → [intermittent tests](../writing-tests/references/flaky.md). Passing rerun ≠ settled cause.
+- Same conditions, both pass and fail → intermittent tests (`references/flaky.md` in the `writing-tests` skill). Passing rerun ≠ settled cause.
 - Access restrictions apply to read-only inspection too. Keep secrets and restricted customer content out of the report.
 
 ## Report

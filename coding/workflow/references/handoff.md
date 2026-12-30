@@ -4,7 +4,7 @@ Write a record when someone must reconstruct a decision, unfinished work or evid
 
 Record only what changes the next person's actions. Link the authoritative design, plan and any brief or report the next step needs. Include needed uncommitted changes and untracked files, which `git diff` omits. A commit alone cannot identify a dirty checkout.
 
-When someone else or another session will resume, hand off the revision, changes, disproved explanations, failed repairs and next action. For a pending required review, include the [brief](../../reviewing-changes/references/brief.md) with the exact snapshot, review question and checks run.
+When someone else or another session will resume, hand off the revision, changes, disproved explanations, failed repairs and next action. For a pending required review, include the brief (`references/brief.md` in the `reviewing-changes` skill) with the exact snapshot, review question and checks run.
 
 > **Example handoff**
 >

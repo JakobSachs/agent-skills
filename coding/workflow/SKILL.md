@@ -27,7 +27,7 @@ First establish the outcome, exclusions, stopping point, what the user would try
 
 - **Where does the rule belong?** [Trace the existing rule](../investigating-a-codebase/SKILL.md). Responsibility changes → [sketch a call](../designing-module-interfaces/SKILL.md) and walk a failure through it. Get the user's answer on [choices reserved for them](../designing-module-interfaces/references/decisions.md) before depending on it.
 - **What has to work first?** Sequencing, recovery or a handoff matters → [plan](../planning-changes/SKILL.md). Prove a new pattern on one real path before spreading it. Independent work → `delegating-work` skill, if the host permits.
-- **What could pass unnoticed?** Name a shortcut that would pass the obvious test, and a [check](../writing-tests/SKILL.md) that exposes it. Permissions, durable writes or rollout → include what must stay protected on failure. Seek [review](../reviewing-changes/SKILL.md) while a consequential mistake is still cheap to correct.
+- **What could pass unnoticed?** Name a shortcut that would pass the obvious test, and a check (`writing-tests` skill) that exposes it. Permissions, durable writes or rollout → include what must stay protected on failure. Seek review (`reviewing-changes` skill) while a consequential mistake is still cheap to correct.
 
 Example: CSV import looks like one adapter and an integration test. But the importer commits per row and CSV must be atomic → settle who owns rollback first.
 

@@ -16,7 +16,8 @@ for f in */*/SKILL.md */*/*/SKILL.md; do ln -sfn "$PWD/${f%/SKILL.md}" ~/.claude
 
 ## Skills
 
-- **`coding/`:** workflow, investigating-a-codebase, diagnosing-failures, designing-module-interfaces, checking-architecture, planning-changes, reviewing-changes, improving-codebase-architecture, deslop-please, writing-tests, testing-deletions, proptest-praxis, auditing-security, writing-comments, writing-documentation, writing-merge-requests
+- **`coding/`:** workflow, investigating-a-codebase, diagnosing-failures, designing-module-interfaces, planning-changes, improving-codebase-architecture, deslop-please, writing-comments, writing-documentation, writing-merge-requests
+  - `review/`, challenging a change: reviewing-changes, checking-architecture, auditing-security, writing-tests, proptest-praxis, testing-deletions
   - `languages/`: rust-house-style, python-house-style
   - `ui/`: building-frontends, designing-for-interrupted-attention, ui-council
 - **`general/`**, not necessarily about code: clarifying-requirements, checking-external-claims, delegating-work, communicating, writing-naturally, writing-skills, drawing-technical-diagrams

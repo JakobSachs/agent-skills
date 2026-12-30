@@ -16,7 +16,7 @@ bash checkout.sh git@github.com:mitsuhiko/minijinja.git --path-only
 
 `owner/repo` means GitHub. Checkouts follow the default branch, even for GitHub file, issue and pull request links, so a pull request link doesn't give you the proposed change. On other hosts, pass the project's own URL, not a link inside it.
 
-Checkouts live in `~/.cache/checkouts/<host>/<org>/<repo>` (`LIBRARIAN_CACHE_ROOT` changes the root). After five minutes, reuse fetches and fast-forwards if clean. `--force-update` does so now. Omit `--path-only` to see whether the update succeeded.
+Checkouts live in `~/.cache/checkouts/<host>/<org>/<repo>` (`LIBRARIAN_CACHE_ROOT` changes the root). Reusing a checkout more than five minutes old fetches it, and fast-forwards it if it's clean. `--force-update` does so now. Omit `--path-only` to see whether the update succeeded.
 
 ## Read the right version
 

@@ -1,10 +1,10 @@
 # Code decisions
 
 ## State
-- Give each piece of state one obvious owner. Compute derived values instead of storing copies. An effect or watcher that copies state usually marks a missing owner.
+- Give each piece of state one obvious owner. Compute derived values instead of storing copies. An effect or watcher that copies state into other state usually marks a missing owner.
 - Make impossible states unrepresentable, using the data library's own states where it has them. Keep usable data visible during a refresh or after one fails.
 - Make state global only when distant parts of the app need it. Keep server data distinct from local UI state.
-- Put what someone would reload, go back to or share in the URL: the selected item, a search, a page.
+- Put what someone would reload, go back to or share in the URL, such as the selected item, a search or a page.
 
 ## Async
 - Handle loading, empty, failed and success. A failed mutation must reach the user, not only `console.error`.

@@ -9,7 +9,7 @@ Work read-only on the requested revision. Check the original goal and binding de
 
 If there is no accepted decision, test the proposed caller and failure case against the user’s constraints, and label new policy as a proposal. If a decision source is unavailable, state what remains pending.
 
-For each applicable rule, pick a plausible future change that should stay inside one module. Name that module, what callers may know and which behavior must remain independent. Then look for a path where the change would leak.
+For each applicable rule, pick a plausible future change the rule says should stay inside one module. Name that module, what callers may know and which behavior must remain independent. Then look for a path where the change would leak.
 
 | Artifact | Check |
 |---|---|

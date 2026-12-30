@@ -17,7 +17,7 @@ Instead of filtering most cases away, build related values with proptest's `prop
 
 ## Is the harness able to fail?
 
-A history must reach the faulty code, corrupt state and let an assertion observe the effect. Reading after each step can warm the cache and hide a bug that needs a cold read, so include histories with late reads.
+To detect a latent state error, a history must reach the faulty code, corrupt state and let an assertion observe the effect. Reading after each step can warm the cache and hide a bug that needs a cold read, so include histories with late reads.
 
 - **Measure behaviour.** Count successful mutations, overwrites, stale-handle attempts, cache hits after mutation, depth reached, and rejection rate. Look for mostly empty states and no-ops. Use code coverage to find missed branches. More cases won't fix a generator that rarely builds the interaction.
 - **Calibrate with mutations.** Only in an authorized disposable copy, skip an index update or remove a cache invalidation. If the harness misses it, inspect the generator, activation, propagation and oracle. Discard the mutation whether the test passes, fails or stops early, and check the original version before continuing.

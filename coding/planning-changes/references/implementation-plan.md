@@ -32,4 +32,4 @@ Combined checks, affected caller trace and what the next phase can rely on.
 
 For [coordinated work](../../workflow/SKILL.md), keep review results, unresolved attempts and the [next action](../../workflow/references/handoff.md) with the plan.
 
-Map each acceptance criterion, including failure cases, to a phase or task, a check and an expected result, inline or in the project's coverage file. Explain human checks. Confirm each dependency is scheduled before its consumers.
+Map each acceptance criterion, including failure cases, to an owning phase or task, a check and an expected result, inline or in the project's coverage file. Explain human checks. Confirm each dependency is scheduled before its consumers.

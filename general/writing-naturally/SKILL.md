@@ -32,7 +32,7 @@ Look for these patterns:
 - turning a paragraph into a template
 - carrying over chat or work notes
 
-When revising or critiquing, open the [example library](references/dos-and-donts.md) for a before and after of each, plus further patterns.
+When drafting, revising or critiquing, open the [example library](references/dos-and-donts.md) for a before and after of each, plus further patterns.
 
 Before cutting an instance, check what it does. Keep contrasts that correct a real misunderstanding, uncertainty that affects the claim and lists that help someone scan. “The worker retries twice, but a lost reply can still leave the result unknown” needs both halves if the reader is deciding whether to repeat the operation.
 

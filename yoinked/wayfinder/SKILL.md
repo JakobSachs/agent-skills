@@ -30,7 +30,8 @@ Write a ticket once you can state its question precisely, even if blocked. Until
 1. Settle the destination with the user first, because it sets the scope.
 2. Collect open decisions across the whole effort before exploring any in depth. If they'd fit in one session, say no map is needed and suggest the `planning-changes` skill.
 3. Write the map and tickets following [creating the files](references/new-map.md), which has both file templates and the order to fill them in.
-4. Show the user the map and stop, leaving other tickets for later sessions.
+4. Resolve research tickets now if useful; they're independent, so delegate them with the `delegating-work` skill where the host permits, one ticket file per worker.
+5. Show the user the map and stop, leaving other tickets for later sessions.
 
 ## Continue a map
 
@@ -40,4 +41,4 @@ Write a ticket once you can state its question precisely, even if blocked. Until
 4. Write the answer, close the ticket and add its line to the map. If the project keeps decision records, link the record, don't copy it.
 5. Update what the answer changed. Turn newly clear questions into tickets and remove them from **Not yet clear**. Close tickets it put out of scope, and reopen or correct decisions it contradicts.
 
-If every remaining ticket is claimed or blocked, report what they're waiting for. If none remain but **Not yet clear** has entries, work through those with the user. When both are empty, summarize the route and hand it to the `planning-changes` skill or whatever the destination calls for.
+If tickets remain but all are claimed or blocked, report what they're waiting for. If none remain but **Not yet clear** has entries, work through those with the user. When both are empty, summarize the route and hand it to the `planning-changes` skill or whatever the destination calls for.

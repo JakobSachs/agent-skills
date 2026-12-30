@@ -25,7 +25,7 @@ A gesture can fall under both. See [Understanding SC 2.5.1](https://www.w3.org/W
 
 ## Keep status and intent distinct
 
-In 15 workplace interviews, Outlook users reported marking mail unread, flagging it, or leaving it in the inbox to return later. In two weeks of enterprise Outlook web logs from 40,000 active users, flags and mark-as-unread were more common for messages classed as deferred. That class required a reply or forward in a later session, so it missed other follow-ups. Sarrafzadeh et al. (2019), [Characterizing and Predicting Email Deferral Behavior](https://doi.org/10.1145/3289600.3291028), [full text](https://arxiv.org/html/1901.04375), §§2.1, 2.3, 3.1, 3.3.
+In 15 workplace interviews, Outlook users reported marking mail unread, flagging it, or leaving it in the inbox to return later. In two weeks of enterprise Outlook web logs from 40,000 active users, flags and mark-as-unread were more common for messages classed as deferred. That class required a reply or forward in a later session, so it missed follow-ups without such an action. Sarrafzadeh et al. (2019), [Characterizing and Predicting Email Deferral Behavior](https://doi.org/10.1145/3289600.3291028), [full text](https://arxiv.org/html/1901.04375), §§2.1, 2.3, 3.1, 3.3.
 
 Read state alone is not a reliable task queue. Follow-up reasons, deferral controls, checkbox timing, and how to show counts and selection scope are design choices to test.
 

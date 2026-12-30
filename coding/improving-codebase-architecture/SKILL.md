@@ -32,4 +32,4 @@ If asked only for candidates, stop here. If the user selected one or delegated t
 
 ## 3. Explore the chosen candidate
 
-Once a candidate is selected, follow [exploring a candidate](references/chosen-candidate.md) for open questions, comparing interfaces, recording a rejection and moving to a plan or implementation. Write glossary terms and decision records only with the user's OK.
+Once a candidate is selected, follow [exploring a candidate](references/chosen-candidate.md) for open questions, comparing interfaces, recording a rejection and moving to a plan or implementation. Write glossary terms only with the user's OK.

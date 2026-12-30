@@ -14,7 +14,7 @@ Build machinery that explores many inputs and operation histories, so the CPU do
 - A campaign request covers writing models, generators and harness code. Keep them in a disposable copy or scratch location on the requested revision unless edits to the checkout are authorized, and say where they are.
 - If asked only to run existing checks, run just those, report the results and stop.
 - Respect write limits on test artifacts, including automatically saved examples. If the runner can't honor them, say so and don't run it until the user decides.
-- For investigation alone, return the smallest reproducible failures, commands and evidence. Separate ambiguous expectations from confirmed violations and ask the user about them instead of inventing a specification.
+- For investigation alone, return the smallest reproducible failures, commands and evidence. Separate ambiguous expectations from confirmed violations and ask the user about the ambiguous ones instead of inventing a specification.
 - Keep reports local unless the user authorizes sharing. Even then, security-relevant material goes only through the project's private disclosure channel, not a public tracker.
 
 ## Choosing targets

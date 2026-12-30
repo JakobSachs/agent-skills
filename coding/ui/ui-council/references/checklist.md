@@ -26,7 +26,7 @@ Common failures:
 - **Colored edges:** does a colored border communicate state or merely decorate the card?
 - **Cognitive load:** what must the user scan, remember or reconstruct for the next common action?
 - **Unnecessary UI:** what does each prominent label, icon, header, footer and status communicate or enable? Should it be persistent, contextual or absent? Flag decoration that takes persistent space, but don't hide actionable errors, important status or recovery in transient pop-ups.
-- **Text as default:** would grouping, position, familiar icons, progressive disclosure or direct interaction say it better? Keep useful text, accessible names and essential context.
+- **Text as default:** would grouping, position, familiar icons, progressive disclosure or direct interaction say it better? Keep useful text, essential information, accessibility (including accessible names) and essential context.
 
 ## Project constraints
 

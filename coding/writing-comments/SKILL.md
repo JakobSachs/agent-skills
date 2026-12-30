@@ -5,7 +5,7 @@ description: "Add, edit or review source-code comments and docstrings: contracts
 
 # Writing code comments
 
-Explain intent, invariants, assumptions or failure behavior the code alone leaves unclear, most fully for central abstractions and costly failure cases. Put the comment beside its subject and use the project's terms ([examples](references/examples.md)).
+Explain intent, invariants, assumptions or failure behavior the code alone leaves unclear. Give central abstractions and costly failure cases the explanation they need. Put the comment beside its subject and use the project's terms ([examples](references/examples.md)).
 
 Omit commentary that restates syntax, repeats a nearby explanation or records temporary history.
 

@@ -19,7 +19,7 @@ For each screen, name the user's goal and most important action. Settle the empt
 
 Keep a small edit small. Apply the decisions to what you touch; mention nearby problems without fixing them.
 
-Exercise what the edit could affect in a browser, or run the other checks if you have none. A label change that can't affect layout or behavior needs only a read of the diff.
+Exercise what the edit could affect in a browser. Without a browser, run the other checks and list what remains unobserved. A label change that can't affect layout or behavior needs only a read of the diff.
 
 - **Data flows:** in a development instance, simulate slow requests and failures with HTML or empty bodies. Then let requests succeed and check that the user can carry on without reloading.
 - **Layout:** try the longest realistic content at the supported screen sizes, including a phone. Check that the user can reach all of it, not just that the page fits.

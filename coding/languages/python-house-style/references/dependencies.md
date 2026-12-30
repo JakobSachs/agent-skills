@@ -9,7 +9,7 @@ Defaults by need, not a starter manifest. Keep an existing project's toolchain u
 | HTTP client | HTTPX |
 | SQL | SQLAlchemy Core with explicit SQL and transactions; no ORM-mapped domain objects |
 | External input and settings | Pydantic at the boundary |
-| Typed data conversion | `cattrs` when it pays for itself |
+| Typed data conversion | `cattrs` when structuring and unstructuring records pays for itself |
 | Immutable mappings | `frozendict` when useful |
 | Structured logging | `structlog` |
 | CLI | `argparse` if small, Typer when it reduces command wiring |

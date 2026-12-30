@@ -10,7 +10,7 @@ Defaults for new code where the project has no established convention. In a loca
 ## Toolchain and dependencies
 
 - Forbid `unsafe` in first-party code. Use `nix` or another safe syscall wrapper.
-- Before creating a project, adding or updating crates, or changing CI or release settings, open [dependencies and build checks](references/dependencies.md): edition, version rules, features, default crates and CI gates.
+- Before creating a project, adding or updating crates, changing or reviewing `Cargo.toml`, or changing CI or release settings, open [dependencies and build checks](references/dependencies.md): edition, version rules, features, default crates and CI gates.
 
 ## Types and errors
 

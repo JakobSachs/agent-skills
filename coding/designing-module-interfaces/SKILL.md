@@ -35,4 +35,4 @@ To explore more broadly with the user, see [alternative interfaces](../improving
 
 ## Check the implemented interface
 
-When implementation is in scope, trace a real caller to the module that now owns the behavior. Check for a second implementation behind a matching interface. Compare the caller with the sketch and justify any extra knowledge, ordering or error handling against the goal; syntax may differ. Keep the example as a test when it captures the contract.
+When implementation is in scope, trace a real caller to the module that now owns the behavior. Check for a second implementation behind a matching interface. Compare the caller with the sketch and account for every difference against the goal, including knowledge, ordering and error handling; syntax may differ. Keep the example as a test when it captures the contract.

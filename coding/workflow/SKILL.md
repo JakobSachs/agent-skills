@@ -5,7 +5,7 @@ description: "Implement, fix, resume or hand off a code change, including making
 
 # Coordinating a code change
 
-Establish the outcome, exclusions, stopping point and what would convince the user it worked. If asked only for a diagnosis, [design or plan](../planning-changes/SKILL.md), explanation or review, stop there. If assigned one part, return evidence for that part.
+Establish the outcome, exclusions, stopping point, what the user would try and what would convince them it worked. If asked only for a diagnosis, [design or plan](../planning-changes/SKILL.md), explanation or review, stop there. If assigned one part, return evidence for that part.
 
 For an unclear outcome, use the `clarifying-requirements` skill. Check what the repository can settle before asking the user.
 

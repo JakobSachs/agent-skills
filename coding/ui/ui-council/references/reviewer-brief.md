@@ -31,6 +31,6 @@ Inspect native-size images for typography/legibility and every consequential vis
 3. **Design diagnosis:** the character and quality of the whole experience, what feels generic or inconsistent, and its strongest qualities. Recommend keep, refine or rethink, using evidence from the main journeys. Answer the checklist's unscored Signature, Strongest opportunity and Lived-in test prompts, with reasons for the last.
 4. **Highest-impact design opportunities** across the main journeys: concrete changes to composition, hierarchy, typography, color and materials, density and state treatment. Explain how they work together and which evidence supports them. Apply the checklist's unnecessary-UI and text-as-default questions. Include an ambitious but feasible direction when warranted. Respect fixed requirements, not incidental current styling.
 5. **Issues ranked by impact and frequency.** Separate demonstrated defects, inferred risks and personal preference. There is no minimum number.
-6. **Limits:** inspected and inaccessible evidence, and untested behavior.
+6. **Limits:** inspected and inaccessible evidence. Separate rendered observations, source inference and untested behavior.
 
 Include a report location only if you used one.

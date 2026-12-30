@@ -21,13 +21,13 @@ First read the diff, commits, ticket and any earlier description.
 
 - **Typo or version bump:** the change and how to check it.
 - **One bug:** symptom, cause and verification.
-- **Larger change:** the [description template](references/structure.md). Open it for the section order, what must stay visible and what to fold.
+- **Larger change, or any description with folds:** the [description template](references/structure.md). Open it for the section order, what must stay visible and what to fold.
 
 ## When a visual helps
 
 Draw only structure the change actually has, and only when it is easier to see than to describe. Skip a visual that repeats the text.
 
-For a UI change, refactor, race, lifecycle, access rule, measured performance or config change, open Visuals to pick the picture before drafting one.
+When a change is easier to see than to describe, open [Visuals](references/visuals.md) to pick the picture before drafting one.
 
 - [Visuals](references/visuals.md): which picture fits which change, Mermaid kit, SVG templates, screenshots.
 - [Forges](references/forges.md): GitLab and GitHub render and upload commands.
@@ -43,7 +43,7 @@ Write for someone who knows the product but not this week's work.
 - Bold at most one fact per section: the outcome, key number or risk. Code formatting only for what the reader types or searches.
 - Don't restate the diff. No `@` mentions, no names of managers or escalations. AI attribution only if the repository requires it.
 
-For the prose pass, use the `writing-naturally` skill, but keep the required order, fold labels and placeholders.
+For the prose pass, use the `writing-naturally` skill, but keep the required order, fold labels and placeholders, and edit only the prose inside them.
 
 ## Before uploading or posting
 

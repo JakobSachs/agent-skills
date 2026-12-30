@@ -8,7 +8,7 @@ Examples for the patterns in the [main skill](../SKILL.md#what-to-check), then f
 | Setting up a contrast nobody needs | “This isn't about a longer test suite. It's about covering retries.” | “Make sure the test suite covers retries.” |
 | Pretending to have a revelation | “The question I keep coming back to is who owns the lock.” | “Who owns the lock?” |
 | Inflating an ordinary fact | “In a pivotal shift, failed health checks now trigger rollback.” | “Failed health checks now trigger rollback.” |
-| Padding a list | “The report is clear, concise, and easy to understand. It lists failed jobs.” | “The report lists failed jobs.” |
+| Padding a list | “The report is clear, concise, and easy to understand. It lists failed jobs and links to their logs.” | “The report lists failed jobs and links to their logs.” |
 | Claiming evidence the text doesn't give | “Early results suggest the new cache is faster.” (No results are given.) | Flag the missing evidence. If the writer meant a hypothesis: “The new cache may be faster.” |
 | Turning a paragraph into a template | “**Status:** The build passed. **Next step:** Try the import. **Takeaway:** Ready for testing.” | “The build passed. Try the import.” |
 | Carrying over chat or work notes | “Happy to help! Per phase 2, this is ready. Let me know if you want more detail.” | State what is ready, if the draft says. Otherwise flag the missing detail. |
@@ -66,6 +66,8 @@ After:
 "In connection with" stays because the source doesn't say how the concerts relate to the celebrations.
 
 ## Use the structure the content needs
+
+Cutting must not add detail or keep unsupported claims: if the source doesn't say when something happens or that it got faster, neither does the rewrite. Drop bold labels that only repeat their line.
 
 ### Repeat the same opening
 

@@ -18,7 +18,7 @@ Name the moment each candidate cost something. "The agent edited the generated c
 
 - **Slow to find something.** Would a pointer from where the agent looked first have helped? Must files change together with nothing saying so?
 - **A mistake a tool could catch.** Read the project's check commands and CI before proposing anything. A check that is broken or never runs is the finding, as is a project where nothing runs checks before a merge.
-- **A mistake review missed.** Turn a fixed pattern, such as a banned API or import shape, into a lint rule, hook or CI job. Write guidance only for judgment calls, where the project's reviewers already look.
+- **A mistake review missed.** Turn a fixed pattern, such as a banned API or import shape, into a lint rule, hook or CI job. Write guidance only for judgment calls a tool can't make, and put it where the project's reviewers already look.
 - **Missing information.** Could the agent have had the dev server log, or read-only access to the service it was guessing about?
 - **Expensive tool use.** Which call returned far too much, and what narrower command would have worked?
 - **Guidance that doesn't help.** Suggest removing or moving always-loaded instructions that changed nothing, contradicted each other or repeat what a check enforces.

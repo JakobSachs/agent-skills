@@ -6,4 +6,4 @@ Use a temporary database for persistence or constraints, and a fake for failures
 
 For mirrored implementations, run one representative corpus through both and compare each with an independent expected result. Record accepted differences. Avoid growing a second validator when the source can expose a validation endpoint.
 
-Use fresh data and unique names. Clean up created resources or use temporary storage.
+Keep tests isolated with fresh data and unique names. Clean up created resources or use temporary storage.

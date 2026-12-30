@@ -39,5 +39,4 @@ Blocked by: <links to tickets, or none>
 
 ## Order
 
-1. Write the map and the tickets you can phrase now, then add blocking links once every ticket has a file.
-2. Resolve research tickets now if useful. They're independent, so you can delegate them with the `delegating-work` skill where the host permits, one ticket file per worker.
+Write the map and the tickets you can phrase now, then add blocking links once every ticket has a file.

@@ -11,7 +11,7 @@ If given a report, start there. Identify its version, scope and exclusions, and 
 
 Before running a scan or interpreting a report's warnings, read [scanning](references/scanning.md): the command, exit codes, which rules to look at first per language and what each misreads.
 
-Before trusting an empty report, verify that the scan included a known dependency, or report coverage as unknown.
+Before trusting an empty report, verify that the scan included a known dependency (using `--write-ir` if needed), or report coverage as unknown.
 
 ## Compare the design
 

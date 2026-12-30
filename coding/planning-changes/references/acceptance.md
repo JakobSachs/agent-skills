@@ -15,4 +15,4 @@ Ask these when planning and reviewing. For a small change, one example can answe
 
 The service owns the transaction. An adapter that prevalidates every row could pass a malformed-file test and still commit seven records. In `rollback_on_write_error`, seed an unrelated record, force a storage error after seven successful writes and confirm the fault fired. Afterwards, a fresh connection must see exactly the original records. Asserting only the returned error leaves AC1 open.
 
-A fixture that wraps the test in a transaction can hide leaked writes during cleanup. Use the project's isolated database fixture or observe committed state before cleanup.
+A fixture that wraps the test in a transaction can hide leaked writes during cleanup. Use the project's isolated database fixture or add a way to observe committed state before cleanup.

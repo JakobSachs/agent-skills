@@ -1,6 +1,6 @@
 ---
 name: writing-documentation
-description: "Write, update or review guides, customer documentation, project instructions such as AGENTS.md, or commit messages. Check commands and claims against the project, and update instructions a behavior change makes stale. For code comments, use writing-comments. For PR or MR text, use writing-merge-requests."
+description: "Write, update or review guides, customer documentation, project instructions such as AGENTS.md, decision records, or commit messages. Check commands and claims against the project, and update instructions a behavior change makes stale. For code comments, use writing-comments. For PR or MR text, use writing-merge-requests."
 ---
 
 # Writing documentation

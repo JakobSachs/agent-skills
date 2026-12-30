@@ -23,7 +23,7 @@ For a low-risk local edit with a clear check, make the change, run the check and
 
 For example, adding CSV input to an existing importer may take one adapter and an integration test. If the importer commits each row and CSV must be atomic, settle who owns rollback before adding the adapter.
 
-On either path, follow the project's conventions. Where it has none, write new Rust or Python in the [Rust](../rust-house-style/SKILL.md) or [Python](../python-house-style/SKILL.md) house style.
+On either path, follow the project's conventions. Where it has none, write new Rust or Python in the [Rust](../rust-house-style/SKILL.md) or [Python](../python-house-style/SKILL.md) house style. For web UI work, use [building-frontends](../building-frontends/SKILL.md).
 
 ## Finish the work
 

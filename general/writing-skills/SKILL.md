@@ -27,6 +27,8 @@ Describe the goal, not a shared activity such as reading code: “Trace producti
 
 ## Write for decisions
 
+Use `iff`, ∀, ∧, ≥ and ⊆ where they are exact and shorter. Keep permission limits in words: "only if" is not `iff`.
+
 Make the first decision clear. Specify the inputs that matter, the evidence to return and when to stop. Prescribe an order only where changing it costs something. Where judgment matters, give a reason and a contrasting example.
 
 Distinguish a preference from a condition of success. Another renderer might show that a diagram fits, but a self-check can't replace a requested independent review. Say what remains possible when a tool is absent. In a portable skill, name the capability needed and give tool-specific instructions only as examples.

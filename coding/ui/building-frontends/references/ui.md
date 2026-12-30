@@ -19,7 +19,7 @@ Don't expose database columns, internal IDs, raw enums, API concepts or workflow
 - Match tab order to visual order.
 
 ## Feedback
-- Every meaningful action visibly shows pending, success or failure. Long operations show status.
+- ∀ meaningful action: visibly show pending, success or failure. Long operations show status.
 - A blocked or ignored action says why.
 - Where the system can already reverse an action, offer undo instead of a confirmation. Otherwise confirm and name what will be lost. Don't add a restore feature unasked.
 

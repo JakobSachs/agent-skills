@@ -6,7 +6,7 @@ license: MIT
 
 # Mapping the decisions in a large effort
 
-Map the decisions needed to reach a **destination**, such as a spec to hand off, a decision to lock or a migration to schedule. Each **ticket** is one question whose answer is a decision. The map is finished when nothing is left to decide before the work.
+Map the decisions needed to reach a **destination**, such as a spec to hand off, a decision to lock or a migration to schedule. Each **ticket** is one question whose answer is a decision. The map is finished iff nothing is left to decide before the work.
 
 Leave building to a later task unless the user asked for it and the map's notes say so. If you're tempted to build, check whether the map is already finished.
 

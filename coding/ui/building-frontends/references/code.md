@@ -3,7 +3,7 @@
 ## State
 - Give each piece of state one obvious owner. Compute derived values instead of storing copies. An effect or watcher that copies state into other state usually marks a missing owner.
 - Make impossible states unrepresentable, using the data library's own states where it has them. Keep usable data visible during a refresh or after one fails.
-- Make state global only when distant parts of the app need it. Keep server data distinct from local UI state.
+- Make state global iff distant parts of the app need it. Keep server data distinct from local UI state.
 - Put what someone would reload, go back to or share in the URL, such as the selected item, a search or a page.
 
 ## Async
@@ -13,7 +13,7 @@
 - A slow earlier response must not overwrite a newer one.
 - Run independent requests concurrently.
 - Keep one recognizable way to fetch, cache and report errors.
-- Enforce permissions on the server for every protected operation. Client checks only shape the UI.
+- ∀ protected operation: enforce permissions on the server. Client checks only shape the UI.
 - Validate untrusted data where it enters. A type annotation on a response checks nothing.
 - Contain failures so one broken widget doesn't take down the page.
 

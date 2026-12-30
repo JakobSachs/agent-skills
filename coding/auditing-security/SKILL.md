@@ -30,7 +30,7 @@ If the reference is unavailable, disclose the gap before claiming conformance.
    - When an independent filter is permitted, brief it as described in [independent filter](references/independent-filter.md), which says what to pass it and what to withhold.
    - Without a filter, finish step 1 first, then reread each candidate as if someone else had found it.
    - A filter doesn't count as an independent reviewer, since it only checks your candidates. If the request requires one and none is available, return the populated [brief](../reviewing-changes/references/brief.md), label your own checks and leave the independent verdict pending.
-3. **Report.** Keep HIGH and MEDIUM findings with confidence of at least 8. Report each in the reference format plus its confidence score. Report scope, revisions, limits and how many candidates were dropped. Distinguish an incomplete review from a completed one with no findings. Put this summary above the findings, omitting Limits if there are none:
+3. **Report.** Keep HIGH and MEDIUM findings with confidence ≥ 8. Report each in the reference format plus its confidence score. Report scope, revisions, limits and how many candidates were dropped. Distinguish an incomplete review from a completed one with no findings. Put this summary above the findings, omitting Limits if there are none:
 
    ```markdown
    **[Complete, or Incomplete: what wasn't reviewed].** [n] findings, [n] candidates dropped.

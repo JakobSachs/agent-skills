@@ -70,7 +70,7 @@ flowchart TB
 
 ## Decision flow
 
-Use diamonds for questions and hexagons for outcomes, one path per case. Every rule in the How, including deny paths and exemptions, gets its branch.
+Use diamonds for questions and hexagons for outcomes, one path per case. ∀ rule in the How, including deny paths and exemptions: draw its branch.
 
 ```
 flowchart LR

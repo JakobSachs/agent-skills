@@ -24,6 +24,6 @@ If no independent reviewer can participate, prepare the evidence and brief for a
 
 ## Gates
 
-By default, every reviewer the request asks for must give at least 9.0/10 on each of the six axes in [the checklist](references/checklist.md), with no unresolved material inconsistency in typography, spacing, materials, states or responsive rules. The same gate applies when one reviewer satisfies the request. The user can change it. If two consecutive rounds don't raise a failing axis, stop and bring the user the scores, the remaining disagreement and a recommendation.
+By default, ∀ reviewer the request asks for and ∀ of the six axes: score ≥ 9.0/10, with no unresolved material inconsistency in typography, spacing, materials, states or responsive rules. The six axes are in [the checklist](references/checklist.md). The same gate applies when one reviewer satisfies the request. The user can change it. If two consecutive rounds don't raise a failing axis, stop and bring the user the scores, the remaining disagreement and a recommendation.
 
 Accessibility is a separate, evidence-based check. Screenshots and source don't certify keyboard, touch, contrast or screen-reader behavior, so list what was untested. Missing scores, evidence or checks mean not yet accepted.

@@ -13,7 +13,7 @@ List the units yourself with the host's file, symbol or outline tools. Give each
 For `n` workers, cut the set into `n` slices balanced by size, not unit count.
 
 - **One slice per worker.** Each unit is read once. Use this when each unit answers the question on its own, such as whether every file carries a licence header.
-- **Overlapping slices.** Give each worker `r` consecutive slices, wrapping from the last back to the first, so exactly `r` workers read each unit. Reading cost also grows `r` times. Use this when findings sit between neighbors, such as two adjacent tests that rely on one fixture in conflicting ways. `r = 2` is usual. Raise it for an adversarial pass, but keep it below `n` so workers' slices differ.
+- **Overlapping slices.** Give each worker `r` consecutive slices, wrapping from the last back to the first, so ∀ unit: exactly `r` workers read it. Reading cost also grows `r` times. Use this when findings sit between neighbors, such as two adjacent tests that rely on one fixture in conflicting ways. `r = 2` is usual. Raise it for an adversarial pass, but keep `r < n` so workers' slices differ.
 
 With 12 files, 3 workers and `r = 2`, each slice holds 4 files. Worker 1 takes files 1–8, worker 2 takes files 5–12, and worker 3 takes files 9–12 and 1–4.
 

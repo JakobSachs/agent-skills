@@ -18,6 +18,6 @@ Keep project names recognizable. When the analysis depends on a distinction belo
 
 - Depth belongs to the interface. A deep module can be built from small swappable parts that aren't part of its interface. Internal seams stay private to the module and its own tests.
 - The interface is the test surface. If tests regularly need to reach past it, the module probably has the wrong shape.
-- Add a seam only where something varies across it. One adapter makes it hypothetical; two, such as production and test, make it real.
+- Add a seam only where something varies across it. It is real iff ≥ 2 adapters use it, such as production and test; with one it is hypothetical.
 - Dependencies point inward: the domain core defines its ports and never imports an adapter, framework, or driver. That keeps it testable without I/O.
 - Don't measure depth as implementation lines per interface line; that rewards padding.

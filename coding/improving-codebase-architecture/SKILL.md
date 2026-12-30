@@ -20,7 +20,7 @@ Walk the code, delegating independent searches only when permitted and useful. L
 - domain rules hard to exercise in isolation because they depend on I/O
 - code that is untested or hard to test through its interface
 
-Apply the deletion test to each suspect: a module earns its keep if deleting it only moves complexity into callers, and is a pass-through if the complexity disappears.
+Apply the deletion test to each suspect: a module is a pass-through iff deleting it makes the complexity disappear instead of moving into callers.
 
 ## 2. Rank the candidates
 

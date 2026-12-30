@@ -39,7 +39,7 @@ impl<T> Store<T> {
 }
 ```
 
-Use a store and handles when many parts of the program refer to mutable objects without owning them. Include a generation only if slots are reused and stale references could name a new object; a never-reused ID or ordinary borrow needs none. Advance the generation before reusing a slot, and test that the previous handle no longer resolves.
+Use a store and handles when many parts of the program refer to mutable objects without owning them. Include a generation iff slots are reused ∧ a stale reference could name a new object; a never-reused ID or ordinary borrow needs none. Advance the generation before reusing a slot, and test that the previous handle no longer resolves.
 
 ## Runtime state and typestate
 

@@ -38,7 +38,7 @@ When a change is easier to see than to describe, open [Visuals](references/visua
 Write for someone who knows the product but not this week's work.
 
 - Name things by what they are ("the nightly cleanup job", not `sweep_v2`). Introduce a new term once in plain words and keep it, including in the title.
-- Leave out file, function and class names unless the reader acts on them, such as a setting, command or log line to search. Link a file that matters with words, pinned to a commit.
+- Name a file, function or class iff the reader acts on it, such as a setting, command or log line to search. Link a file that matters with words, pinned to a commit.
 - Title in the repository's commit style or, if none is visible, an imperative sentence in sentence case.
 - Bold at most one fact per section: the outcome, key number or risk. Code formatting only for what the reader types or searches.
 - Don't restate the diff. No `@` mentions, no names of managers or escalations. AI attribution only if the repository requires it.

@@ -1,0 +1,56 @@
+---
+name: geizhals-price-history
+description: "Fetch Geizhals price history for one product or a filtered category, compute average price development and plot it. Use for Geizhals price charts, average prices of a product group such as 1TB M.2 SSDs, or bulk price aggregation. Not for product recommendations, current stock checks or other retailers."
+---
+
+# Geizhals price history
+
+Use the bundled `scripts/geizhals_prices.py` from this skill's directory. It uses only Python's standard library, reads Geizhals listing pages, discovers product ids, fetches each product's daily price history and stores it in SQLite.
+
+## Answer a price-development request
+
+Keep one SQLite database at `~/.local/share/geizhals-prices/geizhals.sqlite`. Write the CSV and SVG plot into the workspace under `artifacts/geizhals-price-history/`.
+
+For a question such as "plot the last 3 months of 1TB M.2 SSD average prices":
+
+```sh
+python3 scripts/geizhals_prices.py query \
+  --category hdssd --text '1TB M.2 SSDs' \
+  --days 91 --loc de \
+  --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
+  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d.csv \
+  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d.svg \
+  --title 'Geizhals average price: 1TB M.2 SSDs'
+```
+
+Map the requested period to the API window: `7`, `31`, `91`, `183`, `365` or `9999`. Use `91` for three months and `365` for a year. Use `all` for all stored history. The locale is `de` by default; use `at`, `eu`, `pl` or `uk` for another Geizhals market.
+
+If the user supplies a category or filter URL, pass it with `--url` instead of `--category` and `--text`. Use `--url` when simple filter words do not resolve or the request needs filters that do not match Geizhals labels. The script prints the resolved filter tokens before fetching. For `1TB M.2 SSDs` it resolves `1TB` to `8250_1TB (960-1024GB)` and `M.2` to `7176_M.2`.
+
+## Present the result
+
+The plot shows the daily arithmetic mean of available positive prices, with the latest average labelled. The CSV has these columns:
+
+```
+date,average_price,median_price,min_price,max_price,product_count
+```
+
+`product_count` is the number of matched products with a positive price on that day. Products without an offer are excluded from that day's average. Report the date range, the latest average, the change across the range and any substantial change in sample size. Link or embed the SVG plot and mention the CSV. Keep the answer short.
+
+## Reuse stored data
+
+Each query records a collection id and prints it. Recompute or replot without fetching again:
+
+```sh
+python3 scripts/geizhals_prices.py aggregate \
+  --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
+  --collection-id 1 --days 91 \
+  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d.csv \
+  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d.svg
+```
+
+List stored collections with `collections --db ...` and individual products with `list --db ...`. Use `fetch` for one product URL or id when the user asks about a single product rather than a group.
+
+## Limits and timing
+
+Requests run sequentially with a 1.5 second delay by default. A filter matching hundreds of products takes several minutes; read the progress on stderr and allow enough time. Use `--max-products` or `--max-pages` only for a quick trial, not for the final answer. If Geizhals returns a Cloudflare challenge, retry later rather than lowering the delay. The price-history endpoint is public but undocumented, so its response shape may change.

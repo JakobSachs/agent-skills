@@ -1,0 +1,38 @@
+{
+  "ssd-1tb-m2": {
+    "label": "1TB M.2 SSDs",
+    "category": "hdssd",
+    "filters": ["8250_1TB (960-1024GB)", "7176_M.2"],
+    "description": "1TB (960-1024GB) M.2 SSDs, PCIe and SATA"
+  },
+  "ssd-4tb-m2": {
+    "label": "4TB M.2 SSDs",
+    "category": "hdssd",
+    "filters": ["8250_4TB (3.84-4TB)", "7176_M.2"],
+    "description": "4TB (3.84-4TB) M.2 SSDs, PCIe and SATA"
+  },
+  "hdd-1tb": {
+    "label": "1TB 3.5-inch HDDs",
+    "category": "hd",
+    "filters": ["5744_>=1TB", "5745_<=1TB", "5717_SATA 6Gb/s", "5704_3.5\""],
+    "description": "1TB 3.5-inch SATA 6Gb/s hard drives"
+  },
+  "hdd-4tb": {
+    "label": "4TB 3.5-inch HDDs",
+    "category": "hd",
+    "filters": ["5744_>=4TB", "5745_<=4TB", "5717_SATA 6Gb/s", "5704_3.5\""],
+    "description": "4TB 3.5-inch SATA 6Gb/s hard drives"
+  },
+  "ram-16gb-ddr4": {
+    "label": "16GB DDR4 sticks",
+    "category": "ram",
+    "filters": ["7569_16GB", "7500_DDR4", "7568_1", "7761_UDIMM Non-ECC"],
+    "description": "16GB single-module UDIMM non-ECC DDR4 desktop RAM"
+  },
+  "ram-16gb-ddr5": {
+    "label": "16GB DDR5 sticks",
+    "category": "ram",
+    "filters": ["7569_16GB", "7500_DDR5", "7568_1", "7761_UDIMM Non-ECC"],
+    "description": "16GB single-module UDIMM non-ECC DDR5 desktop RAM"
+  }
+}

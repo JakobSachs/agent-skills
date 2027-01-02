@@ -1,17 +1,39 @@
 ---
 name: geizhals-price-history
-description: "Fetch Geizhals price history for one product or a filtered category, compute average price development and plot it. Use for Geizhals price charts, average prices of a product group such as 1TB M.2 SSDs, or bulk price aggregation. Not for product recommendations, current stock checks or other retailers."
+description: "Fetch Geizhals price history for one product or a filtered product group, compute median or average price development and plot it. Includes premade market presets for 1TB/4TB M.2 SSDs, 1TB/4TB HDDs and 16GB DDR4/DDR5 RAM sticks. Use for Geizhals price charts, market trends or bulk price aggregation. Not for product recommendations, current stock checks or other retailers."
 ---
 
 # Geizhals price history
 
 Use the bundled `scripts/geizhals_prices.py` from this skill's directory. It uses only Python's standard library, reads Geizhals listing pages, discovers product ids, fetches each product's daily price history and stores it in SQLite.
 
-## Answer a price-development request
+## Premade market presets
+
+Use `--preset <name>` for standard product groups. The definitions live in `presets.json` and `presets` lists them:
+
+- `ssd-1tb-m2`: 1TB (960-1024GB) M.2 SSDs, PCIe and SATA
+- `ssd-4tb-m2`: 4TB (3.84-4TB) M.2 SSDs, PCIe and SATA
+- `hdd-1tb`: 1TB 3.5-inch SATA 6Gb/s HDDs
+- `hdd-4tb`: 4TB 3.5-inch SATA 6Gb/s HDDs
+- `ram-16gb-ddr4`: 16GB single-module UDIMM non-ECC DDR4 sticks
+- `ram-16gb-ddr5`: 16GB single-module UDIMM non-ECC DDR5 sticks
+
+For a broad market question such as "plot the last year of 4TB M.2 SSD prices":
+
+```sh
+python3 scripts/geizhals_prices.py query \
+  --preset ssd-4tb-m2 --days 365 --bucket week --metric median \
+  --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
+  --out artifacts/geizhals-price-history/ssd-4tb-m2-365d-median.csv \
+  --plot-out artifacts/geizhals-price-history/ssd-4tb-m2-365d-median.svg \
+  --title 'Geizhals median price: 4TB M.2 SSDs'
+```
 
 Keep one SQLite database at `~/.local/share/geizhals-prices/geizhals.sqlite`. Write the CSV and SVG plot into the workspace under `artifacts/geizhals-price-history/`.
 
-For a question such as "plot the last 3 months of 1TB M.2 SSD average prices":
+## Answer a price-development request
+
+For a filtered product group without a preset, use `--category` and `--text`, or `--url` for a supplied Geizhals filter URL. For a question such as "plot the last 3 months of 1TB M.2 SSD average prices":
 
 ```sh
 python3 scripts/geizhals_prices.py query \
@@ -37,7 +59,7 @@ The plot shows the selected daily statistic of available positive prices, with t
 date,average_price,median_price,min_price,max_price,product_count
 ```
 
-`product_count` is the number of matched products with a positive price on that day. Products without an offer are excluded from that day's average. Report the date range, the latest average, the change across the range and any substantial change in sample size. Link or embed the SVG plot and mention the CSV. Keep the answer short.
+`product_count` is the number of matched products with a positive price on that day. Products without an offer are excluded from that day's average. Report the date range, the latest value, the change across the range and any substantial change in sample size. For all-history plots, mention that early periods are based on today's surviving product set and can have very few products. Link or embed the plot and mention the CSV. Keep the answer short.
 
 ## Reuse stored data
 
@@ -55,4 +77,4 @@ List stored collections with `collections --db ...` and individual products with
 
 ## Limits and timing
 
-History requests run in parallel with 8 workers by default, and each worker waits 1.5 seconds between its own requests. Each request returns the full selected days window for one product; the Geizhals endpoint does not accept several products in one history request. A filter matching hundreds of products takes a couple of minutes; read the progress on stderr and allow enough time. Use `--workers` or `--delay` to adjust concurrency and spacing. Use `--max-products` or `--max-pages` only for a quick trial, not for the final answer. If Geizhals returns a Cloudflare challenge, reduce `--workers` or raise `--delay` rather than retrying aggressively. The price-history endpoint is public but undocumented, so its response shape may change.
+History requests run in parallel with 8 workers by default, and each worker waits 1.5 seconds between its own requests. Preset definitions are in `presets.json`; add new product groups there with their Geizhals category and filter tokens. Each request returns the full selected days window for one product; the Geizhals endpoint does not accept several products in one history request. A filter matching hundreds of products takes a couple of minutes; read the progress on stderr and allow enough time. Use `--workers` or `--delay` to adjust concurrency and spacing. Use `--max-products` or `--max-pages` only for a quick trial, not for the final answer. If Geizhals returns a Cloudflare challenge, reduce `--workers` or raise `--delay` rather than retrying aggressively. The price-history endpoint is public but undocumented, so its response shape may change.

@@ -52,6 +52,7 @@ HOST_BY_LOC = {
     "pl": "geizhals.pl",
     "uk": "geizhals.co.uk",
 }
+PRESETS_PATH = Path(__file__).resolve().parent.parent / "presets.json"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS products (
@@ -273,6 +274,25 @@ def resolve_phrases(page, phrases):
             tokens.append(token)
         print("  filter {} -> {}".format(alias, token), file=sys.stderr)
     return tokens
+
+
+def load_presets():
+    with open(PRESETS_PATH, "r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def preset_url(preset, loc):
+    host = HOST_BY_LOC.get(loc, "geizhals.de")
+    query = parse.urlencode(
+        {
+            "cat": preset["category"],
+            "xf": "~".join(preset["filters"]),
+            "pagesize": "30",
+            "sort": "p",
+            "promode": "true",
+        }
+    )
+    return "https://{}/?{}".format(host, query)
 
 
 def category_url(category, loc):
@@ -1089,7 +1109,18 @@ def cmd_query(args):
     loc = args.loc or (infer_loc(args.url) if args.url else "de")
     conn = connect(args.db)
     client = Client(args.delay, args.timeout, args.retries)
-    if args.url:
+    if args.preset:
+        presets = load_presets()
+        if args.preset not in presets:
+            raise ScrapeError(
+                "unknown preset {!r}; use the presets command to list them".format(
+                    args.preset
+                )
+            )
+        preset = presets[args.preset]
+        url = preset_url(preset, loc)
+        label = preset.get("label", args.preset)
+    elif args.url:
         url = args.url
         label = None
     else:
@@ -1201,6 +1232,23 @@ def cmd_aggregate(args):
     return 0
 
 
+def cmd_presets(args):
+    presets = load_presets()
+    if args.format == "json":
+        print(json.dumps(presets, indent=2, ensure_ascii=False))
+        return 0
+    for name, preset in presets.items():
+        print("{}: {}".format(name, preset.get("label", name)))
+        if preset.get("description"):
+            print("  {}".format(preset["description"]))
+        print(
+            "  cat={} xf={}".format(
+                preset["category"], "~".join(preset["filters"])
+            )
+        )
+    return 0
+
+
 def cmd_collections(args):
     conn = connect(args.db)
     rows = conn.execute(
@@ -1283,6 +1331,7 @@ def build_parser():
     source = query.add_mutually_exclusive_group(required=True)
     source.add_argument("--url", help="Geizhals category or filter listing URL")
     source.add_argument("--category", help="Geizhals category, for example hdssd")
+    source.add_argument("--preset", help="named preset from presets.json")
     query.add_argument(
         "--text", help="filter words resolved against a category, for example '1TB M.2'"
     )
@@ -1335,6 +1384,10 @@ def build_parser():
     collections.add_argument("--db", default="geizhals_prices.sqlite")
     collections.add_argument("--format", choices=("text", "csv"), default="text")
     collections.set_defaults(func=cmd_collections)
+
+    presets = subparsers.add_parser("presets", help="list premade product-group presets")
+    presets.add_argument("--format", choices=("text", "json"), default="text")
+    presets.set_defaults(func=cmd_presets)
     return parser
 
 

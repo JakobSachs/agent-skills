@@ -25,7 +25,7 @@ python3 scripts/geizhals_prices.py query \
 
 For a filtered product group, use `--metric median` by default because a few high-priced outliers can distort the arithmetic mean. Use `--metric average` when the user explicitly asks for the mean, or `min`/`max` when requested. The CSV always includes all statistics; `--metric` chooses which one is plotted. Match the plot title and subtitle to the selected metric.
 
-Map the requested period to the API window: `7`, `31`, `91`, `183`, `365` or `9999`. Use `91` for three months and `365` for a year. Use `all` for all stored history. The locale is `de` by default; use `at`, `eu`, `pl` or `uk` for another Geizhals market.
+Map the requested period to the API window: `7`, `31`, `91`, `183`, `365` or `9999`. Use `91` for three months, `365` for a year and `all` or `9999` for all retained history. For a long period, reduce plot clutter with `--bucket week` or `--bucket month`. The CSV then has one row per bucket, using the bucket end date. The locale is `de` by default; use `at`, `eu`, `pl` or `uk` for another Geizhals market.
 
 If the user supplies a category or filter URL, pass it with `--url` instead of `--category` and `--text`. Use `--url` when simple filter words do not resolve or the request needs filters that do not match Geizhals labels. The script prints the resolved filter tokens before fetching. For `1TB M.2 SSDs` it resolves `1TB` to `8250_1TB (960-1024GB)` and `M.2` to `7176_M.2`.
 
@@ -55,4 +55,4 @@ List stored collections with `collections --db ...` and individual products with
 
 ## Limits and timing
 
-History requests run in parallel with 4 workers by default, and each worker waits 1.5 seconds between its own requests. A filter matching hundreds of products takes a couple of minutes; read the progress on stderr and allow enough time. Use `--workers` or `--delay` to adjust concurrency and spacing. Use `--max-products` or `--max-pages` only for a quick trial, not for the final answer. If Geizhals returns a Cloudflare challenge, reduce `--workers` or raise `--delay` rather than retrying aggressively. The price-history endpoint is public but undocumented, so its response shape may change.
+History requests run in parallel with 8 workers by default, and each worker waits 1.5 seconds between its own requests. Each request returns the full selected days window for one product; the Geizhals endpoint does not accept several products in one history request. A filter matching hundreds of products takes a couple of minutes; read the progress on stderr and allow enough time. Use `--workers` or `--delay` to adjust concurrency and spacing. Use `--max-products` or `--max-pages` only for a quick trial, not for the final answer. If Geizhals returns a Cloudflare challenge, reduce `--workers` or raise `--delay` rather than retrying aggressively. The price-history endpoint is public but undocumented, so its response shape may change.

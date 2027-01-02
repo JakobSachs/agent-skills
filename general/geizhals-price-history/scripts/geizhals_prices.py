@@ -821,7 +821,39 @@ def days_cutoff(days):
     ).isoformat()
 
 
-def aggregate_collection(conn, collection_id, loc, days):
+def bucket_key(day_text, bucket):
+    day = datetime.strptime(day_text, "%Y-%m-%d").date()
+    if bucket == "week":
+        iso = day.isocalendar()
+        return iso[0], iso[1]
+    if bucket == "month":
+        return day.year, day.month
+    return day_text
+
+
+def resample_rows(rows, bucket):
+    if bucket == "day":
+        return rows
+    groups = defaultdict(list)
+    for row in rows:
+        groups[bucket_key(row[0], bucket)].append(row)
+    result = []
+    for key in sorted(groups):
+        group = groups[key]
+        result.append(
+            (
+                group[-1][0],
+                round(statistics.fmean(float(row[1]) for row in group), 4),
+                round(statistics.median(float(row[2]) for row in group), 4),
+                round(min(float(row[3]) for row in group), 4),
+                round(max(float(row[4]) for row in group), 4),
+                round(statistics.fmean(int(row[5]) for row in group)),
+            )
+        )
+    return result
+
+
+def aggregate_collection(conn, collection_id, loc, days, bucket="day"):
     cutoff = days_cutoff(days)
     rows = conn.execute(
         """
@@ -853,7 +885,7 @@ def aggregate_collection(conn, collection_id, loc, days):
                 len(prices),
             )
         )
-    return result
+    return resample_rows(result, bucket)
 
 
 def write_table(columns, rows, output_format, out_path):
@@ -903,7 +935,7 @@ def nice_ticks(vmin, vmax, count=5):
     return ticks, step
 
 
-def write_svg(rows, out_path, title, metric="average"):
+def write_svg(rows, out_path, title, metric="average", bucket="day"):
     if not rows:
         raise ScrapeError("no aggregate rows to plot")
     width = 1000
@@ -952,7 +984,17 @@ def write_svg(rows, out_path, title, metric="average"):
     start_day = dates[0]
     end_day = dates[-1]
     latest_count = rows[-1][5] if len(rows[-1]) > 5 else None
-    phrase = METRIC_PHRASES.get(metric, METRIC_PHRASES["average"])
+    if bucket == "day":
+        phrase = METRIC_PHRASES.get(metric, METRIC_PHRASES["average"])
+    else:
+        metric_label = {
+            "average": "mean",
+            "median": "median",
+            "min": "minimum",
+            "max": "maximum",
+        }.get(metric, "mean")
+        prefix = "Weekly" if bucket == "week" else "Monthly"
+        phrase = "{} {} of daily prices".format(prefix, metric_label)
     subtitle = "{}, {} to {}".format(phrase, start_day, end_day)
     if latest_count is not None:
         subtitle += ", {} products on latest day".format(latest_count)
@@ -1075,7 +1117,7 @@ def cmd_query(args):
         file=sys.stderr,
     )
     failures = fetch_histories_parallel(conn, products, loc, days, args)
-    rows = aggregate_collection(conn, collection_id, loc, days)
+    rows = aggregate_collection(conn, collection_id, loc, days, args.bucket)
     write_table(
         [
             "date",
@@ -1096,11 +1138,11 @@ def cmd_query(args):
             if label
             else "Geizhals {} price history".format(metric_word)
         )
-        write_svg(rows, args.plot_out, plot_title, args.metric)
+        write_svg(rows, args.plot_out, plot_title, args.metric, args.bucket)
         print("plot: {}".format(args.plot_out), file=sys.stderr)
     if rows:
         print(
-            "collection {}: {} products, {} days, {} to {}".format(
+            "collection {}: {} products, {} points, {} to {}".format(
                 collection_id, len(products), len(rows), rows[0][0], rows[-1][0]
             ),
             file=sys.stderr,
@@ -1123,7 +1165,7 @@ def cmd_aggregate(args):
         raise ScrapeError("collection {} not found".format(args.collection_id))
     loc = args.loc or selected[0]
     days = days or selected[1]
-    rows = aggregate_collection(conn, args.collection_id, loc, days)
+    rows = aggregate_collection(conn, args.collection_id, loc, days, args.bucket)
     write_table(
         [
             "date",
@@ -1144,11 +1186,11 @@ def cmd_aggregate(args):
             if selected[2]
             else "Geizhals {} price history".format(metric_word)
         )
-        write_svg(rows, args.plot_out, plot_title, args.metric)
+        write_svg(rows, args.plot_out, plot_title, args.metric, args.bucket)
         print("plot: {}".format(args.plot_out), file=sys.stderr)
     if rows:
         print(
-            "collection {}: {} days, {} to {}".format(
+            "collection {}: {} points, {} to {}".format(
                 args.collection_id, len(rows), rows[0][0], rows[-1][0]
             ),
             file=sys.stderr,
@@ -1259,7 +1301,10 @@ def build_parser():
     query.add_argument(
         "--metric", choices=("average", "median", "min", "max"), default="average"
     )
-    query.add_argument("--workers", type=int, default=4, help="parallel history requests")
+    query.add_argument(
+        "--bucket", choices=("day", "week", "month"), default="day", help="resample the aggregate"
+    )
+    query.add_argument("--workers", type=int, default=8, help="parallel history requests")
     query.add_argument("--delay", type=float, default=1.5, help="seconds between requests per worker")
     query.add_argument("--timeout", type=float, default=30.0)
     query.add_argument("--retries", type=int, default=3)
@@ -1280,6 +1325,9 @@ def build_parser():
     aggregate.add_argument("--title", help="plot title")
     aggregate.add_argument(
         "--metric", choices=("average", "median", "min", "max"), default="average"
+    )
+    aggregate.add_argument(
+        "--bucket", choices=("day", "week", "month"), default="day", help="resample the aggregate"
     )
     aggregate.set_defaults(func=cmd_aggregate)
 

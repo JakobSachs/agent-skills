@@ -5,7 +5,7 @@ description: "Fetch Geizhals price history for one product or a filtered product
 
 # Geizhals price history
 
-Use the bundled `scripts/geizhals_prices.py` from this skill's directory. It uses only Python's standard library, reads Geizhals listing pages, discovers product ids, fetches each product's daily price history and stores it in SQLite.
+Use the bundled `scripts/geizhals_prices.py` from this skill's directory. It uses only Python's standard library, reads Geizhals listing pages, discovers product ids, fetches each product's daily price history and stores it in SQLite. For charts, run `scripts/plot_chart.py`, which uses seaborn and pandas. Run it with `uv run --with seaborn python3 scripts/plot_chart.py ...` so dependencies stay outside the system Python, or use any environment where seaborn and pandas are installed. The main script's `--plot-out` SVG is a no-dependency fallback; prefer the seaborn PNG for answers.
 
 ## Premade market presets
 
@@ -24,8 +24,10 @@ For a broad market question such as "plot the last year of 4TB M.2 SSD prices":
 python3 scripts/geizhals_prices.py query \
   --preset ssd-4tb-m2 --days 365 --bucket week --metric median \
   --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
-  --out artifacts/geizhals-price-history/ssd-4tb-m2-365d-median.csv \
-  --plot-out artifacts/geizhals-price-history/ssd-4tb-m2-365d-median.svg \
+  --out artifacts/geizhals-price-history/ssd-4tb-m2-365d-median.csv
+uv run --with seaborn python3 scripts/plot_chart.py \
+  artifacts/geizhals-price-history/ssd-4tb-m2-365d-median.csv \
+  --metric median --bucket week --out artifacts/geizhals-price-history/ssd-4tb-m2-365d-median.png \
   --title 'Geizhals median price: 4TB M.2 SSDs'
 ```
 
@@ -40,10 +42,14 @@ python3 scripts/geizhals_prices.py query \
   --category hdssd --text '1TB M.2 SSDs' \
   --days 91 --loc de --metric median \
   --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
-  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv \
-  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.svg \
+  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv
+uv run --with seaborn python3 scripts/plot_chart.py \
+  artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv \
+  --metric median --bucket day --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.png \
   --title 'Geizhals median price: 1TB M.2 SSDs'
 ```
+
+To compare several saved CSVs, pass them together with `--grid` and repeat `--title` for each file. The plotter uses seaborn's whitegrid style, a shared colour, filled area, a highlighted latest point and compact date ticks.
 
 For a filtered product group, use `--metric median` by default because a few high-priced outliers can distort the arithmetic mean. Use `--metric average` when the user explicitly asks for the mean, or `min`/`max` when requested. The CSV always includes all statistics; `--metric` chooses which one is plotted. Match the plot title and subtitle to the selected metric.
 
@@ -59,7 +65,7 @@ The plot shows the selected daily statistic of available positive prices, with t
 date,average_price,median_price,min_price,max_price,product_count
 ```
 
-`product_count` is the number of matched products with a positive price on that day. Products without an offer are excluded from that day's average. Report the date range, the latest value, the change across the range and any substantial change in sample size. For all-history plots, mention that early periods are based on today's surviving product set and can have very few products. Link or embed the plot and mention the CSV. Keep the answer short.
+`product_count` is the number of matched products with a positive price on that day. Products without an offer are excluded from that day's average. Report the date range, the latest value, the change across the range and any substantial change in sample size. For all-history plots, mention that early periods are based on today's surviving product set and can have very few products. Link or embed the PNG plot and mention the CSV. Keep the answer short.
 
 ## Reuse stored data
 
@@ -69,8 +75,10 @@ Each query records a collection id and prints it. Recompute or replot without fe
 python3 scripts/geizhals_prices.py aggregate \
   --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
   --collection-id 1 --days 91 --metric median \
-  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv \
-  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.svg
+  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv
+uv run --with seaborn python3 scripts/plot_chart.py \
+  artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv \
+  --metric median --bucket day --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.png
 ```
 
 List stored collections with `collections --db ...` and individual products with `list --db ...`. Use `fetch` for one product URL or id when the user asks about a single product rather than a group.

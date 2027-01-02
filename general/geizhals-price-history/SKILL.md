@@ -16,12 +16,14 @@ For a question such as "plot the last 3 months of 1TB M.2 SSD average prices":
 ```sh
 python3 scripts/geizhals_prices.py query \
   --category hdssd --text '1TB M.2 SSDs' \
-  --days 91 --loc de \
+  --days 91 --loc de --metric median \
   --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
-  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d.csv \
-  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d.svg \
-  --title 'Geizhals average price: 1TB M.2 SSDs'
+  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv \
+  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.svg \
+  --title 'Geizhals median price: 1TB M.2 SSDs'
 ```
+
+For a filtered product group, use `--metric median` by default because a few high-priced outliers can distort the arithmetic mean. Use `--metric average` when the user explicitly asks for the mean, or `min`/`max` when requested. The CSV always includes all statistics; `--metric` chooses which one is plotted. Match the plot title and subtitle to the selected metric.
 
 Map the requested period to the API window: `7`, `31`, `91`, `183`, `365` or `9999`. Use `91` for three months and `365` for a year. Use `all` for all stored history. The locale is `de` by default; use `at`, `eu`, `pl` or `uk` for another Geizhals market.
 
@@ -29,7 +31,7 @@ If the user supplies a category or filter URL, pass it with `--url` instead of `
 
 ## Present the result
 
-The plot shows the daily arithmetic mean of available positive prices, with the latest average labelled. The CSV has these columns:
+The plot shows the selected daily statistic of available positive prices, with the latest value labelled. The CSV has these columns:
 
 ```
 date,average_price,median_price,min_price,max_price,product_count
@@ -44,13 +46,13 @@ Each query records a collection id and prints it. Recompute or replot without fe
 ```sh
 python3 scripts/geizhals_prices.py aggregate \
   --db "$HOME/.local/share/geizhals-prices/geizhals.sqlite" \
-  --collection-id 1 --days 91 \
-  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d.csv \
-  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d.svg
+  --collection-id 1 --days 91 --metric median \
+  --out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.csv \
+  --plot-out artifacts/geizhals-price-history/ssd-1tb-m2-91d-median.svg
 ```
 
 List stored collections with `collections --db ...` and individual products with `list --db ...`. Use `fetch` for one product URL or id when the user asks about a single product rather than a group.
 
 ## Limits and timing
 
-Requests run sequentially with a 1.5 second delay by default. A filter matching hundreds of products takes several minutes; read the progress on stderr and allow enough time. Use `--max-products` or `--max-pages` only for a quick trial, not for the final answer. If Geizhals returns a Cloudflare challenge, retry later rather than lowering the delay. The price-history endpoint is public but undocumented, so its response shape may change.
+History requests run in parallel with 4 workers by default, and each worker waits 1.5 seconds between its own requests. A filter matching hundreds of products takes a couple of minutes; read the progress on stderr and allow enough time. Use `--workers` or `--delay` to adjust concurrency and spacing. Use `--max-products` or `--max-pages` only for a quick trial, not for the final answer. If Geizhals returns a Cloudflare challenge, reduce `--workers` or raise `--delay` rather than retrying aggressively. The price-history endpoint is public but undocumented, so its response shape may change.

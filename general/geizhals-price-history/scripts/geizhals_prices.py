@@ -4,12 +4,14 @@ import csv
 import html
 import json
 import math
+import queue
 import re
 import sqlite3
 import statistics
 import sys
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -22,6 +24,19 @@ USER_AGENT = (
 )
 VALID_DAYS = ("7", "31", "91", "183", "365", "9999")
 VALID_LOCS = ("at", "de", "eu", "pl", "uk")
+METRIC_COLUMNS = {"average": 1, "median": 2, "min": 3, "max": 4}
+METRIC_TITLES = {
+    "average": "average",
+    "median": "median",
+    "min": "minimum",
+    "max": "maximum",
+}
+METRIC_PHRASES = {
+    "average": "Daily mean of available prices",
+    "median": "Daily median of available prices",
+    "min": "Daily minimum of available prices",
+    "max": "Daily maximum of available prices",
+}
 LOC_BY_HOST = (
     ("geizhals.at", "at"),
     ("geizhals.de", "de"),
@@ -517,25 +532,94 @@ def product_exists(conn, product_id):
     return row is not None
 
 
-def fetch_history(conn, client, product_id, loc, days):
+def request_history(client, product_id, loc, days):
     payload = {
         "id": [product_id],
         "params": {"days": str(days), "loc": loc},
     }
-    try:
-        status, data = client.post_json(API_URL, payload)
-    except ScrapeError as exc:
-        log_fetch(conn, product_id, loc, str(days), "error", None, 0, str(exc))
-        raise
+    status, data = client.post_json(API_URL, payload)
     points = data.get("response") or []
+    current_best = data.get("meta", {}).get("current_best")
+    return status, points, current_best
+
+
+def store_history_result(conn, product_id, loc, days, status, points, current_best):
     fetched_at = utc_now()
     stored = store_points(conn, product_id, loc, points, fetched_at)
     log_fetch(conn, product_id, loc, str(days), "ok", status, stored, None)
     if points:
         first = day_from_ms(int(points[0][0]))
         last = day_from_ms(int(points[-1][0]))
-        return stored, first, last, data.get("meta", {}).get("current_best")
-    return 0, None, None, data.get("meta", {}).get("current_best")
+        return stored, first, last, current_best
+    return 0, None, None, current_best
+
+
+def fetch_history(conn, client, product_id, loc, days):
+    try:
+        status, points, current_best = request_history(client, product_id, loc, days)
+    except ScrapeError as exc:
+        log_fetch(conn, product_id, loc, str(days), "error", None, 0, str(exc))
+        raise
+    return store_history_result(
+        conn, product_id, loc, days, status, points, current_best
+    )
+
+
+def fetch_histories_parallel(conn, products, loc, days, args):
+    worker_count = max(1, args.workers)
+    clients = queue.Queue()
+    for _ in range(worker_count):
+        clients.put(Client(args.delay, args.timeout, args.retries))
+
+    def task(product):
+        product_id = product["product_id"]
+        client = clients.get()
+        try:
+            status, points, current_best = request_history(
+                client, product_id, loc, days
+            )
+            return product_id, status, points, current_best, None
+        except ScrapeError as exc:
+            return product_id, None, None, None, str(exc)
+        finally:
+            clients.put(client)
+
+    failures = 0
+    completed = 0
+    total = len(products)
+    with ThreadPoolExecutor(max_workers=worker_count) as executor:
+        futures = [executor.submit(task, product) for product in products]
+        for future in as_completed(futures):
+            product_id, status, points, current_best, error_text = future.result()
+            completed += 1
+            if error_text is not None:
+                log_fetch(conn, product_id, loc, str(days), "error", None, 0, error_text)
+                conn.commit()
+                failures += 1
+                print(
+                    "  [{}/{}] {} failed: {}".format(
+                        completed, total, product_id, error_text
+                    ),
+                    file=sys.stderr,
+                )
+            else:
+                stored, first, last, current_best = store_history_result(
+                    conn, product_id, loc, days, status, points, current_best
+                )
+                conn.commit()
+                print(
+                    "  [{}/{}] {}: {} points, {} to {}, current best {}".format(
+                        completed,
+                        total,
+                        product_id,
+                        stored,
+                        first,
+                        last,
+                        current_best,
+                    ),
+                    file=sys.stderr,
+                )
+    return failures
 
 
 def fetch_one(conn, client, product_id, url, loc, days, metadata, refresh_metadata):
@@ -819,7 +903,7 @@ def nice_ticks(vmin, vmax, count=5):
     return ticks, step
 
 
-def write_svg(rows, out_path, title):
+def write_svg(rows, out_path, title, metric="average"):
     if not rows:
         raise ScrapeError("no aggregate rows to plot")
     width = 1000
@@ -830,8 +914,9 @@ def write_svg(rows, out_path, title):
     bottom = 64
     plot_width = width - left - right
     plot_height = height - top - bottom
+    value_index = METRIC_COLUMNS.get(metric, 1)
     dates = [row[0] for row in rows]
-    values = [float(row[1]) for row in rows]
+    values = [float(row[value_index]) for row in rows]
     vmin = min(values)
     vmax = max(values)
     if vmax - vmin < 1e-9:
@@ -867,7 +952,8 @@ def write_svg(rows, out_path, title):
     start_day = dates[0]
     end_day = dates[-1]
     latest_count = rows[-1][5] if len(rows[-1]) > 5 else None
-    subtitle = "Daily mean of available prices, {} to {}".format(start_day, end_day)
+    phrase = METRIC_PHRASES.get(metric, METRIC_PHRASES["average"])
+    subtitle = "{}, {} to {}".format(phrase, start_day, end_day)
     if latest_count is not None:
         subtitle += ", {} products on latest day".format(latest_count)
     escaped_title = html.escape(title)
@@ -979,31 +1065,16 @@ def cmd_query(args):
     print("found {} products".format(len(products)), file=sys.stderr)
     product_ids = [product["product_id"] for product in products]
     collection_id = create_collection(conn, url, label, loc, days, product_ids)
+    for product in products:
+        upsert_listing_product(
+            conn, product["product_id"], product["url"], product["name"]
+        )
     conn.commit()
-    failures = 0
-    for index, product in enumerate(products, 1):
-        product_id = product["product_id"]
-        upsert_listing_product(conn, product_id, product["url"], product["name"])
-        try:
-            stored, first, last, current_best = fetch_history(
-                conn, client, product_id, loc, days
-            )
-            conn.commit()
-            print(
-                "  [{}/{}] {}: {} points, {} to {}, current best {}".format(
-                    index, len(products), product_id, stored, first, last, current_best
-                ),
-                file=sys.stderr,
-            )
-        except ScrapeError as exc:
-            conn.commit()
-            failures += 1
-            print(
-                "  [{}/{}] {} failed: {}".format(
-                    index, len(products), product_id, exc
-                ),
-                file=sys.stderr,
-            )
+    print(
+        "fetching histories with {} workers".format(max(1, args.workers)),
+        file=sys.stderr,
+    )
+    failures = fetch_histories_parallel(conn, products, loc, days, args)
     rows = aggregate_collection(conn, collection_id, loc, days)
     write_table(
         [
@@ -1019,10 +1090,13 @@ def cmd_query(args):
         args.out,
     )
     if args.plot_out:
+        metric_word = METRIC_TITLES.get(args.metric, args.metric)
         plot_title = args.title or (
-            "Geizhals average price: " + label if label else "Geizhals average price history"
+            "Geizhals {} price: {}".format(metric_word, label)
+            if label
+            else "Geizhals {} price history".format(metric_word)
         )
-        write_svg(rows, args.plot_out, plot_title)
+        write_svg(rows, args.plot_out, plot_title, args.metric)
         print("plot: {}".format(args.plot_out), file=sys.stderr)
     if rows:
         print(
@@ -1064,12 +1138,13 @@ def cmd_aggregate(args):
         args.out,
     )
     if args.plot_out:
+        metric_word = METRIC_TITLES.get(args.metric, args.metric)
         plot_title = args.title or (
-            "Geizhals average price: " + selected[2]
+            "Geizhals {} price: {}".format(metric_word, selected[2])
             if selected[2]
-            else "Geizhals average price history"
+            else "Geizhals {} price history".format(metric_word)
         )
-        write_svg(rows, args.plot_out, plot_title)
+        write_svg(rows, args.plot_out, plot_title, args.metric)
         print("plot: {}".format(args.plot_out), file=sys.stderr)
     if rows:
         print(
@@ -1181,7 +1256,11 @@ def build_parser():
     query.add_argument("--out", default="-", help="aggregate output path, default stdout")
     query.add_argument("--plot-out", help="write the aggregate as an SVG plot")
     query.add_argument("--title", help="plot title")
-    query.add_argument("--delay", type=float, default=1.5, help="seconds between requests")
+    query.add_argument(
+        "--metric", choices=("average", "median", "min", "max"), default="average"
+    )
+    query.add_argument("--workers", type=int, default=4, help="parallel history requests")
+    query.add_argument("--delay", type=float, default=1.5, help="seconds between requests per worker")
     query.add_argument("--timeout", type=float, default=30.0)
     query.add_argument("--retries", type=int, default=3)
     query.add_argument("--max-pages", type=int)
@@ -1199,6 +1278,9 @@ def build_parser():
     aggregate.add_argument("--out", default="-", help="aggregate output path, default stdout")
     aggregate.add_argument("--plot-out", help="write the aggregate as an SVG plot")
     aggregate.add_argument("--title", help="plot title")
+    aggregate.add_argument(
+        "--metric", choices=("average", "median", "min", "max"), default="average"
+    )
     aggregate.set_defaults(func=cmd_aggregate)
 
     collections = subparsers.add_parser("collections", help="list stored collections")
